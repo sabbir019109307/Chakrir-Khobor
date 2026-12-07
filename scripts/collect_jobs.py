@@ -630,7 +630,7 @@ def main() -> None:
         "updates": bpsc_updates,
         "note": "শুধু BPSC-এর অফিসিয়াল নোটিশ পৃষ্ঠা থেকে পরীক্ষার সময়সূচি, প্রবেশপত্র ও ফলাফল সংক্রান্ত তথ্য সংগ্রহ করা হয়। আবেদন বা পরীক্ষার চূড়ান্ত তথ্য মূল নোটিশে যাচাই করুন।",
     }
-    UPDATES_OUTPUT.write_text(json.dumps(updates_payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    UPDATES_OUTPUT.write_text(json.dumps(updates_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Collected {len(payload['jobs'])} job notices and {len(bpsc_updates)} BPSC updates.")
 
 
