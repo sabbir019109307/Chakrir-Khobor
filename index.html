@@ -89,6 +89,43 @@
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;applyFilter(f==='government'||f==='private'?f:'all');$('jobs').scrollIntoView({behavior:'smooth'});}));
     $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('jobs').scrollIntoView({behavior:'smooth'});applyFilter($('typeSelect').value);if($('keyword').value.trim()){$('emptyDesc').textContent=language==='bn'?'“'+$('keyword').value.trim()+'” খোঁজার জন্য এখনো কোনো বিজ্ঞপ্তি প্রকাশ করা হয়নি।':'No circulars have been published yet for “'+$('keyword').value.trim()+'”.';}});
     $('today').textContent=new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date());$('year').textContent=new Date().getFullYear();$('statSaved').textContent=localStorage.getItem('chakri-saved-count')||'০';
+    const JOBS_URL='./jobs.json';
+    let allJobs=[];
+    const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const dateValue=value=>{if(!value)return null;const d=new Date(value);return Number.isNaN(d.getTime())?null:d;};
+    const fmtDate=value=>{const d=dateValue(value);return d?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(d):(language==='bn'?'তারিখ পাওয়া যায়নি':'Date unavailable');};
+    const timeLeft=value=>{const d=dateValue(value);if(!d)return '';const ms=d.getTime()-Date.now();if(ms<=0)return language==='bn'?'আবেদনের সময় শেষ':'Application closed';const days=Math.floor(ms/86400000),hours=Math.floor((ms%86400000)/3600000);return language==='bn'?(days>0?days+' দিন '+hours+' ঘণ্টা বাকি':hours+' ঘণ্টা বাকি'):(days>0?days+'d '+hours+'h left':hours+'h left');};
+    function jobCard(job,showCountdown=false){
+      const title=escapeHTML(job.title||'চাকরির বিজ্ঞপ্তি'),org=escapeHTML(job.organization||job.source_name||'প্রতিষ্ঠানের নাম পাওয়া যায়নি');
+      const deadline=dateValue(job.deadline),source=escapeHTML(job.source_name||'মূল উৎস');
+      const isNew=dateValue(job.new_until)&&dateValue(job.new_until)>new Date();
+      return '<article class="priority-job"><strong>'+title+(isNew?' <span class="new-tag">NEW</span>':'')+'</strong><small>'+org+' · '+(language==='bn'?'প্রকাশ: ':'Published: ')+fmtDate(job.published_at)+'</small>'+(deadline?'<div class="countdown">'+(language==='bn'?'শেষ তারিখ: ':'Deadline: ')+fmtDate(job.deadline)+(showCountdown?' · '+timeLeft(job.deadline):'')+'</div>':'')+'<div style="margin-top:9px"><a class="viewall" href="'+escapeHTML(job.source_url)+'" target="_blank" rel="noopener noreferrer">'+(language==='bn'?'মূল বিজ্ঞপ্তি দেখুন':'View original notice')+' ↗</a> <small>('+source+')</small></div></article>';
+    }
+    function renderAutomaticJobs(){
+      const now=new Date();
+      const valid=allJobs.filter(j=>j&&j.title&&j.source_url&&/^https:\/\//i.test(j.source_url));
+      const upcoming=valid.filter(j=>{const d=dateValue(j.deadline);return d&&d>now;}).sort((a,b)=>dateValue(a.deadline)-dateValue(b.deadline)).slice(0,5);
+      const recent=valid.filter(j=>{const until=dateValue(j.new_until);const pub=dateValue(j.published_at);return (until&&until>now)||(pub&&now-pub<14*86400000);}).sort((a,b)=>(dateValue(b.published_at)||dateValue(b.first_seen)||new Date(0))-(dateValue(a.published_at)||dateValue(a.first_seen)||new Date(0))).slice(0,6);
+      $('deadlineList').innerHTML=upcoming.map(j=>jobCard(j,true)).join('');
+      $('deadlineList').hidden=upcoming.length===0;$('deadlineEmpty').hidden=upcoming.length>0;
+      $('newJobsList').innerHTML=recent.map(j=>jobCard(j,false)).join('');
+      $('newJobsList').hidden=recent.length===0;$('newJobsEmpty').hidden=recent.length>0;
+      const list=activeFilter==='saved'?[]:valid.filter(j=>activeFilter==='all'||j.category===activeFilter);
+      $('jobList').innerHTML=list.slice(0,30).map(j=>jobCard(j,!!dateValue(j.deadline))).join('');
+      $('jobList').hidden=list.length===0;$('emptyState').hidden=list.length>0;
+      if(list.length){$('emptyTitle').textContent=language==='bn'?'স্বয়ংক্রিয়ভাবে পাওয়া বিজ্ঞপ্তি':'Automatically collected notices';$('emptyDesc').textContent=language==='bn'?'মূল উৎসের লিংকসহ বিজ্ঞপ্তি দেখুন। আবেদন করার আগে মূল বিজ্ঞপ্তি যাচাই করুন।':'Notices with source links. Verify the original circular before applying.';}
+    }
+    async function loadAutomaticJobs(){
+      try{const response=await fetch(JOBS_URL+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Job feed unavailable');const data=await response.json();allJobs=Array.isArray(data.jobs)?data.jobs:[];renderAutomaticJobs();}
+      catch(error){console.warn('Automatic job feed could not be loaded:',error);}
+    }
+    const originalApplyFilter=applyFilter;
+    applyFilter=function(filter){originalApplyFilter(filter);renderAutomaticJobs();};
+    const oldSetLang=setLang;
+    setLang=function(lang){oldSetLang(lang);if(allJobs.length)renderAutomaticJobs();};
+    loadAutomaticJobs();
+    setInterval(loadAutomaticJobs,5*60*1000);
+
   </script>
 </body>
 </html>
