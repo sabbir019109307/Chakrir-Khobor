@@ -596,18 +596,35 @@ def main() -> None:
         bpsc_updates = collect_bpsc_updates(today)
         print(f"Collected {len(bpsc_updates)} BPSC exam/result updates.")
     except Exception as exc:
-        bpsc_updates = []
         errors.append(f"BPSC exam/result updates: {type(exc).__name__}: {exc}")
         print(f"WARNING {errors[-1]}")
+        try:
+            previous_updates = json.loads(UPDATES_OUTPUT.read_text(encoding="utf-8")).get("updates", [])
+        except (OSError, json.JSONDecodeError):
+            previous_updates = []
+        bpsc_updates = previous_updates
+
+    # Never erase a working feed just because every upstream job source failed
+    # or temporarily returned an empty response.
+    job_source_errors = [error for error in errors if not error.startswith("BPSC exam/result updates:")]
+    if not found and previous and job_source_errors:
+        print("WARNING All job sources failed; preserving the previous jobs feed.")
+        found = {item.get("id"): item for item in previous if item.get("id")}
 
     jobs = []
     for item in found.values():
         old = previous_by_id.get(item["id"], {})
         first_seen = old.get("first_seen") or now.isoformat()
         item["first_seen"] = first_seen
-        first_seen_date = parse_date(first_seen)
-        # Mark genuinely new items for seven days; preserve existing first_seen.
-        item["new_until"] = old.get("new_until") or (now + timedelta(days=7)).isoformat()
+        # A missing new_until is calculated from first_seen, not the current run,
+        # so an old job cannot become "new" again on every scheduled collection.
+        try:
+            first_seen_dt = datetime.fromisoformat(str(first_seen).replace("Z", "+00:00"))
+            if first_seen_dt.tzinfo is None:
+                first_seen_dt = first_seen_dt.replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            first_seen_dt = now
+        item["new_until"] = old.get("new_until") or (first_seen_dt + timedelta(days=7)).isoformat()
         jobs.append(item)
 
     jobs.sort(key=lambda item: item.get("published_at") or item.get("first_seen") or "", reverse=True)
