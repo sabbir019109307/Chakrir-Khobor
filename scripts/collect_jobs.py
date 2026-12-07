@@ -836,7 +836,8 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
                 timeout=40,
             )
             candidate.raise_for_status()
-            final_host = (urlparse(candidate.url).hostname or "").lower().rstrip(".")
+            final_url = getattr(candidate, "url", careers_url)
+            final_host = (urlparse(final_url).hostname or "").lower().rstrip(".")
             if final_host not in {"rsc-bd.org", "www.rsc-bd.org"}:
                 raise ValueError("RSC careers redirected outside the official host")
             response = candidate
@@ -849,7 +850,7 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
     matches = 0
     seen = set()
     for anchor in soup.find_all("a", href=True):
-        source_url = urljoin(response.url, anchor["href"]).split("#", 1)[0]
+        source_url = urljoin(getattr(response, "url", RSC_CAREERS_URL), anchor["href"]).split("#", 1)[0]
         if not same_employer_job_url(source_url, "rsc-bd.org", "/") and not same_employer_job_url(source_url, "www.rsc-bd.org", "/"):
             continue
         if urlparse(source_url).path.rstrip("/") in {"/", "/career"} or source_url in seen:
