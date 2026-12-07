@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Collect recent recruitment notices from Teletalk Alljobs.
+"""Collect active government jobs and recruitment notices from Teletalk Alljobs.
 
-Only notices with a clear recruitment-related title are included.
-The original Teletalk URL is retained. Unknown application deadlines
-are deliberately left blank rather than guessed.
+The collector deliberately avoids inventing deadlines. It keeps original source
+links, de-duplicates by source URL/job ID, and preserves first_seen metadata.
 """
 from __future__ import annotations
 
@@ -11,30 +10,40 @@ import json
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://alljobs.teletalk.com.bd"
+JOBS_URL = BASE + "/jobs?keyword=&orgid=1&posted=YES"
 NOTICE_URL = BASE + "/general-notices"
 OUTPUT = Path("jobs.json")
 HEADERS = {
-    "User-Agent": "ChakrirKhoborBot/1.0 (+https://github.com/sabbir019109307/Chakrir-Khobor)",
+    "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbir019109307/Chakrir-Khobor)",
     "Accept": "text/html,application/xhtml+xml",
 }
+BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+DATE_RE = re.compile(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})")
+JOB_ID_RE = re.compile(r"\bGJOB\d{3,}\b", re.I)
 RECRUITMENT = re.compile(
     r"নিয়োগ বিজ্ঞপ্তি|নিয়োগ বিজ্ঞপ্তি|জনবল নিয়োগ|জনবল নিয়োগ|নিয়োগের বিজ্ঞপ্তি|"
-    r"recruitment notice|job circular|recruitment circular|vacancy announcement",
+    r"শূন্য পদে|পদে নিয়োগ|recruitment notice|job circular|recruitment circular|vacancy",
     re.I,
 )
-DATE_RE = re.compile(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})")
-BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+EXCLUDE_NOTICE = re.compile(
+    r"পরীক্ষা|ফলাফল|রেজাল্ট|স্থগিত|সময়সূচি|সময়সূচি|প্রবেশপত্র|"
+    r"মৌখিক|ব্যবহারিক|লিখিত|exam|result|admit card|viva|schedule|postponed",
+    re.I,
+)
+
+
+def clean(value: str) -> str:
+    return " ".join(value.split())
 
 
 def parse_date(text: str):
-    text = text.translate(BANGLA_DIGITS)
-    match = DATE_RE.search(text)
+    match = DATE_RE.search(text.translate(BANGLA_DIGITS))
     if not match:
         return None
     try:
@@ -43,115 +52,193 @@ def parse_date(text: str):
         return None
 
 
-def fetch(url: str) -> str:
-    response = requests.get(url, headers=HEADERS, timeout=30)
+def fetch_soup(url: str) -> BeautifulSoup:
+    response = requests.get(url, headers=HEADERS, timeout=40)
     response.raise_for_status()
-    return response.text
+    return BeautifulSoup(response.text, "html.parser")
 
 
-def main() -> None:
-    html = fetch(NOTICE_URL)
-    soup = BeautifulSoup(html, "html.parser")
-    all_links = soup.find_all("a", href=True)
-    print(f"DEBUG html_bytes={len(html.encode('utf-8'))} anchors={len(all_links)} headings={len(soup.find_all(['h1','h2','h3','h4']))}")
-    today = datetime.now(timezone.utc).date()
-    cutoff = today - timedelta(days=45)
-    found: dict[str, dict] = {}
-    try:
-        previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("jobs", [])
-    except (OSError, json.JSONDecodeError):
-        previous = []
-    previous_by_id = {item.get("id"): item for item in previous if item.get("id")}
+def same_source(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme in ("http", "https") and parsed.netloc.endswith("teletalk.com.bd")
 
-    # Teletalk's rendered page may expose cards in HTML with nested headings.
-    # Include all card text, since link labels can be empty/icon-only.
-    for link in soup.find_all("a", href=True):
-        label = " ".join(link.get_text(" ", strip=True).split())
-        if not re.search(r"view\s+notice|বিজ্ঞপ্তি দেখুন|দেখুন", label, re.I):
+
+def nearest_card(node, marker: str):
+    current = node
+    best = node
+    for _ in range(8):
+        if current.parent is None:
+            break
+        current = current.parent
+        text = clean(current.get_text(" ", strip=True))
+        if marker.lower() in text.lower():
+            best = current
+            # Prefer the smallest ancestor that also contains a link.
+            if current.find("a", href=True):
+                return current
+    return best
+
+
+def collect_live_jobs(found: dict[str, dict], today: date) -> int:
+    soup = fetch_soup(JOBS_URL)
+    matches = 0
+    # The live-jobs result cards expose identifiers such as GJOB15637.
+    for text_node in soup.find_all(string=JOB_ID_RE):
+        job_id_match = JOB_ID_RE.search(str(text_node))
+        if not job_id_match:
             continue
-
-        container = link
-        for _ in range(5):
-            if container.parent:
-                container = container.parent
-            text = " ".join(container.get_text(" ", strip=True).split())
-            if len(text) > 45:
-                break
-
+        job_code = job_id_match.group(0).upper()
+        card = nearest_card(text_node.parent, job_code)
+        card_text = clean(card.get_text(" ", strip=True))
         title = ""
-        for node in container.find_all(["h1", "h2", "h3", "h4", "strong", "b"]):
-            candidate = " ".join(node.get_text(" ", strip=True).split())
-            if candidate and RECRUITMENT.search(candidate):
+        for node in card.find_all(["h1", "h2", "h3", "h4", "h5", "strong"]):
+            candidate = clean(node.get_text(" ", strip=True))
+            if candidate and candidate.upper() != job_code and len(candidate) < 180:
                 title = candidate
                 break
         if not title:
-            # Fallback: choose a meaningful sentence in the card.
-            candidates = re.split(r"(?<=[।.!?])\s+", text)
-            title = next((x.strip() for x in candidates if RECRUITMENT.search(x)), "")
-
-        if not title or not RECRUITMENT.search(title):
+            for node in card.find_all("a", href=True):
+                candidate = clean(node.get_text(" ", strip=True))
+                if candidate and candidate.lower() not in {"details", "apply", "view details"} and len(candidate) < 180:
+                    title = candidate
+                    break
+        if not title:
             continue
 
-        published = parse_date(text)
-        if published and (published < cutoff or published > today + timedelta(days=1)):
-            continue
-
-        url = urljoin(NOTICE_URL, link["href"])
-        if not url.startswith(BASE):
-            continue
+        links = []
+        for anchor in card.find_all("a", href=True):
+            url = urljoin(JOBS_URL, anchor["href"])
+            if same_source(url) and urlparse(url).path not in {"/jobs", "/"}:
+                links.append(url)
+        source_url = next((u for u in links if "job" in urlparse(u).path.lower()), None)
+        if not source_url:
+            source_url = JOBS_URL + "&jobid=" + job_code
 
         org = ""
-        headings = container.find_all(["h4", "h5", "h6"])
-        for node in headings:
-            candidate = " ".join(node.get_text(" ", strip=True).split())
-            if candidate and candidate != title and len(candidate) < 140:
+        for node in card.find_all(["h5", "h6", "small"]):
+            candidate = clean(node.get_text(" ", strip=True))
+            if candidate and candidate != title and job_code not in candidate and len(candidate) < 140:
                 org = candidate
                 break
 
-        deadline = None
-        deadline_match = re.search(
-            r"(?:আবেদনের\s*)?(?:শেষ\s*তারিখ|শেষ\s*সময়|আবেদনের\s*শেষ|last\s*date|deadline)"
-            r"[^0-9০-৯]{0,30}([০-৯0-9]{1,2}[-/][০-৯0-9]{1,2}[-/]20[০-৯0-9]{2}|20[০-৯0-9]{2}[-/][০-৯0-9]{1,2}[-/][০-৯0-9]{1,2})",
-            text,
-            re.I,
-        )
-        if deadline_match:
-            deadline = parse_date(deadline_match.group(1))
-            if deadline:
-                deadline = deadline.isoformat()
-
-        key = url.split("?")[0].rstrip("/")
+        published = parse_date(card_text)
+        key = job_code
         found[key] = {
             "id": key,
             "title": title[:240],
             "organization": org[:140],
             "category": "government",
             "published_at": published.isoformat() if published else None,
-            "deadline": deadline,
+            "deadline": None,
             "source_name": "Teletalk Alljobs",
-            "source_url": url,
+            "source_url": source_url,
+            "job_code": job_code,
             "collected_at": datetime.now(timezone.utc).isoformat(),
         }
+        matches += 1
+    print(f"DEBUG live_jobs anchors={len(soup.find_all('a', href=True))} matched={matches}")
+    return matches
 
-    print(f"DEBUG matched_recruitment_notices={len(found)}")
-    jobs = sorted(
-        found.values(),
-        key=lambda item: item.get("published_at") or "0000-00-00",
-        reverse=True,
-    )
+
+def collect_recruitment_notices(found: dict[str, dict], today: date) -> int:
+    soup = fetch_soup(NOTICE_URL)
+    cutoff = today - timedelta(days=45)
+    matches = 0
+    # Search headings first; do not depend on a button's exact label.
+    for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "strong"]):
+        title = clean(heading.get_text(" ", strip=True))
+        if not title or not RECRUITMENT.search(title) or EXCLUDE_NOTICE.search(title):
+            continue
+        card = heading
+        for _ in range(7):
+            if card.parent is None:
+                break
+            card = card.parent
+            card_text = clean(card.get_text(" ", strip=True))
+            if card.find("a", href=True) and len(card_text) > len(title) + 10:
+                break
+        card_text = clean(card.get_text(" ", strip=True))
+        published = parse_date(card_text)
+        if published and (published < cutoff or published > today + timedelta(days=1)):
+            continue
+        links = [
+            urljoin(NOTICE_URL, a["href"])
+            for a in card.find_all("a", href=True)
+            if same_source(urljoin(NOTICE_URL, a["href"]))
+            and urlparse(urljoin(NOTICE_URL, a["href"])).path not in {"/general-notices", "/"}
+        ]
+        if not links:
+            continue
+        source_url = links[0]
+        key = source_url.split("?")[0].rstrip("/")
+        org = ""
+        for node in card.find_all(["h5", "h6"]):
+            candidate = clean(node.get_text(" ", strip=True))
+            if candidate and candidate != title and len(candidate) < 140:
+                org = candidate
+                break
+        found[key] = {
+            "id": key,
+            "title": title[:240],
+            "organization": org[:140],
+            "category": "government",
+            "published_at": published.isoformat() if published else None,
+            "deadline": None,
+            "source_name": "Teletalk Alljobs",
+            "source_url": source_url,
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        matches += 1
+    print(f"DEBUG notices anchors={len(soup.find_all('a', href=True))} matched={matches}")
+    return matches
+
+
+def main() -> None:
+    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
+    try:
+        previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("jobs", [])
+    except (OSError, json.JSONDecodeError):
+        previous = []
+    previous_by_id = {item.get("id"): item for item in previous if item.get("id")}
+    found: dict[str, dict] = {}
+
+    errors = []
+    for label, collector in (
+        ("live jobs", collect_live_jobs),
+        ("recruitment notices", collect_recruitment_notices),
+    ):
+        try:
+            collector(found, today)
+        except Exception as exc:
+            errors.append(f"{label}: {type(exc).__name__}: {exc}")
+            print(f"WARNING {errors[-1]}")
+
+    jobs = []
+    for item in found.values():
+        old = previous_by_id.get(item["id"], {})
+        first_seen = old.get("first_seen") or now.isoformat()
+        item["first_seen"] = first_seen
+        first_seen_date = parse_date(first_seen)
+        # Mark genuinely new items for seven days; preserve existing first_seen.
+        item["new_until"] = old.get("new_until") or (now + timedelta(days=7)).isoformat()
+        jobs.append(item)
+
+    jobs.sort(key=lambda item: item.get("published_at") or item.get("first_seen") or "", reverse=True)
     payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source": NOTICE_URL,
+        "updated_at": now.isoformat(),
+        "source": JOBS_URL,
         "source_name": "Teletalk Alljobs",
         "count": len(jobs),
-        "jobs": jobs[:100],
+        "jobs": jobs[:150],
+        "errors": errors,
         "note": (
-            "Automated public-notice collection. Verify the original source before applying. "
-            "A missing deadline means the source card did not expose a reliably parseable date."
+            "Automatically collected from Teletalk Alljobs. Always open the original source "
+            "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Collected {len(payload['jobs'])} recent recruitment notices from Teletalk.")
+    print(f"Collected {len(payload['jobs'])} items from Teletalk Alljobs.")
 
 
 if __name__ == "__main__":
