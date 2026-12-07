@@ -375,8 +375,12 @@
       try{
         const url=new URL(value);
         const host=url.hostname.toLowerCase();
-        const official=host==='teletalk.com.bd'||host.endsWith('.teletalk.com.bd')||host==='erecruitment.bcc.gov.bd'||host==='bcc.gov.bd';
-        return url.protocol==='https:'&&(official||verifiedCompany===true)&&!url.username&&!url.password;
+        const officialGovernment=host==='teletalk.com.bd'||host.endsWith('.teletalk.com.bd')||host==='erecruitment.bcc.gov.bd'||host==='bcc.gov.bd';
+        // Explicit first-party employer domains: these are verified career-site sources.
+        const officialEmployers=host==='pulsetechltd.com'||host.endsWith('.pulsetechltd.com')||
+          host==='careers.brac.net'||host==='brac.net'||host.endsWith('.brac.net')||
+          host==='rsc-bd.org'||host.endsWith('.rsc-bd.org');
+        return url.protocol==='https:'&&(officialGovernment||officialEmployers||verifiedCompany===true)&&!url.username&&!url.password;
       }catch{return false;}
     }
     function jobCard(job,showCountdown=false){
