@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 BASE = "https://alljobs.teletalk.com.bd"
 JOBS_URL = BASE + "/jobs?keyword=&orgid=1&posted=YES"
 NOTICE_URL = BASE + "/general-notices"
+BCC_HOME = "https://erecruitment.bcc.gov.bd/exam/home?lang=bn"
 OUTPUT = Path("jobs.json")
 DEBUG_INFO: dict[str, dict] = {}
 HEADERS = {
@@ -64,6 +65,11 @@ def fetch_soup(url: str) -> BeautifulSoup:
 def same_source(url: str) -> bool:
     parsed = urlparse(url)
     return parsed.scheme in ("http", "https") and parsed.netloc.endswith("teletalk.com.bd")
+
+
+def same_bcc_source(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme == "https" and parsed.netloc.lower() in {"erecruitment.bcc.gov.bd", "bcc.gov.bd"}
 
 
 def nearest_card(node, marker: str):
@@ -259,6 +265,51 @@ def collect_recruitment_notices(found: dict[str, dict], today: date) -> int:
     return matches
 
 
+
+def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
+    """Collect explicit recruitment notices from Bangladesh Computer Council's official portal."""
+    response = requests.get(BCC_HOME, headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"}, timeout=40)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    DEBUG_INFO["bcc_portal"] = {
+        "status": response.status_code,
+        "html_bytes": len(response.content),
+        "anchors": len(soup.find_all("a", href=True)),
+        "page_title": clean(soup.title.get_text(" ", strip=True)) if soup.title else None,
+    }
+    matches = 0
+    for anchor in soup.find_all("a", href=True):
+        title = clean(anchor.get_text(" ", strip=True))
+        if not title or not re.search(r"নিয়োগ বিজ্ঞপ্তি|নিয়োগ বিজ্ঞপ্তি|recruitment notice|job circular", title, re.I):
+            continue
+        if re.search(r"পরীক্ষা|ফলাফল|রেজাল্ট|admit|exam result|internship", title, re.I):
+            continue
+        source_url = urljoin(BCC_HOME, anchor["href"])
+        if not same_bcc_source(source_url):
+            continue
+        if source_url.rstrip("/") in {BCC_HOME.rstrip("/"), "https://erecruitment.bcc.gov.bd/exam/home"}:
+            continue
+        key = "bcc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url).strip("-")[-100:]
+        context = clean(anchor.parent.get_text(" ", strip=True)) if anchor.parent else title
+        published = parse_date(context)
+        if published and published > today + timedelta(days=1):
+            published = None
+        found[key] = {
+            "id": key,
+            "title": title[:240],
+            "organization": "বাংলাদেশ কম্পিউটার কাউন্সিলের ই-রিক্রুটমেন্ট পোর্টাল",
+            "category": "government",
+            "published_at": published.isoformat() if published else None,
+            "deadline": None,
+            "source_name": "BCC e-Recruitment",
+            "source_url": source_url,
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        matches += 1
+    print(f"DEBUG BCC portal anchors={len(soup.find_all('a', href=True))} matched={matches}")
+    return matches
+
+
 def main() -> None:
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc)
@@ -274,6 +325,7 @@ def main() -> None:
         ("published jobs API", collect_api_jobs),
         ("live jobs", collect_live_jobs),
         ("recruitment notices", collect_recruitment_notices),
+        ("BCC e-recruitment notices", collect_bcc_notices),
     ):
         try:
             collector(found, today)
@@ -301,7 +353,7 @@ def main() -> None:
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
-            "Automatically collected from Teletalk Alljobs. Always open the original source "
+            "Automatically collected from official Teletalk Alljobs and BCC e-Recruitment notices where available. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
