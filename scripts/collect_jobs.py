@@ -519,7 +519,7 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
 
 
 
-BRAC_JOBS_URL = "https://careers.brac.net/jobs?job_search="
+BRAC_JOBS_URL = "https://careers.brac.net/jobs?search=2026"
 BRAC_HOST = "careers.brac.net"
 
 
