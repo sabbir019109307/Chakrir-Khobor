@@ -1,6 +1,11 @@
 name: Collect Bangladesh job notices
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/collect-jobs.yml'
+      - 'scripts/collect_jobs.py'
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
