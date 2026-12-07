@@ -294,7 +294,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 "title": title[:240],
                 "organization": org[:140],
                 "category": "government",
-                "division": infer_division(" ".join(str(job.get(k) or "") for k in ("org_name", "org_name_bn", "district", "district_name", "location", "job_location", "job_title", "job_title_bn", "application_site_url"))),
+                "division": infer_division(" ".join(str(job.get(k) or "") for k in ("org_name", "org_name_bn", "district", "district_name", "location", "job_location", "application_site_url"))),
                 "published_at": published.isoformat() if published else None,
                 "deadline": deadline.isoformat() if deadline else None,
                 "source_name": "Teletalk Alljobs",
