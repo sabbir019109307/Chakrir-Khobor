@@ -283,7 +283,7 @@
     $('clearDivision').addEventListener('click',()=>{activeDivision='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.remove('active'));renderAutomaticJobs();$('jobs').scrollIntoView({behavior:'smooth'});});
     $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('jobs').scrollIntoView({behavior:'smooth'});applyFilter($('typeSelect').value);searchTerm=normaliseText($('keyword').value);renderAutomaticJobs();});
      $('sortJobs').addEventListener('change',e=>{activeSort=e.target.value;renderAutomaticJobs();});
-    $('today').textContent=new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date());$('year').textContent=new Date().getFullYear();$('statSaved').textContent=savedJobIds().length.toLocaleString(language==='bn'?'bn-BD':'en-US');
+    $('today').textContent=new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date());$('year').textContent=new Date().getFullYear();$('statSaved').textContent='০';
     const JOBS_URL='./jobs.json';
     let allJobs=[],feedUpdatedAt=null,activeSort='latest';
     const savedJobIds=()=>{try{return JSON.parse(localStorage.getItem('chakri-saved-jobs')||'[]')}catch{return []}};
