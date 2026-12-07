@@ -1,9 +1,27 @@
 {
-  "updated_at": "2026-12-07T07:58:25.864377+00:00",
+  "updated_at": "2026-12-07T08:00:55.829357+00:00",
   "source": "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1&posted=YES",
   "source_name": "Teletalk Alljobs",
   "count": 0,
   "jobs": [],
   "errors": [],
+  "diagnostics": {
+    "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1&posted=YES": {
+      "status": 200,
+      "html_bytes": 1691,
+      "anchors": 0,
+      "headings": 0,
+      "job_codes": 0,
+      "page_title": "Alljobs by Teletalk | Bridging Aspirations with Excellence"
+    },
+    "https://alljobs.teletalk.com.bd/general-notices": {
+      "status": 200,
+      "html_bytes": 1691,
+      "anchors": 0,
+      "headings": 0,
+      "job_codes": 0,
+      "page_title": "Alljobs by Teletalk | Bridging Aspirations with Excellence"
+    }
+  },
   "note": "Automatically collected from Teletalk Alljobs. Always open the original source and verify application status and deadline before applying. Unknown deadlines are not guessed."
 }
