@@ -128,6 +128,8 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 source_url = "https://" + source_url[len("http://"): ]
             published_raw = str(job.get("published_date") or job.get("publish_date") or job.get("created_at") or "")
             published = parse_date(published_raw) if published_raw else None
+            if published and published > today + timedelta(days=1):
+                published = None
             key = "teletalk-" + job_id
             found[key] = {
                 "id": key,
