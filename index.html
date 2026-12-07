@@ -343,6 +343,14 @@
     const fmtDate=value=>{const d=dateValue(value);return d?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(d):(language==='bn'?'তারিখ পাওয়া যায়নি':'Date unavailable');};
     const timeLeft=value=>{const d=deadlineValue(value);if(!d)return '';const ms=d.getTime()-Date.now();if(ms<=0)return language==='bn'?'আবেদনের সময় শেষ':'Application closed';const days=Math.floor(ms/86400000),hours=Math.floor((ms%86400000)/3600000);return language==='bn'?(days>0?days+' দিন '+hours+' ঘণ্টা বাকি':hours+' ঘণ্টা বাকি'):(days>0?days+'d '+hours+'h left':hours+'h left');};
     function updateFeedStatus(){const updated=dateValue(feedUpdatedAt);$('feedStatus').textContent=(language==='bn'?'সর্বশেষ আপডেট: ':'Last updated: ')+(updated?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(updated):'—')+' · '+allJobs.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices')+' · '+(language==='bn'?'প্রতি ৬ ঘণ্টায় সংগ্রহ':'Collected every 6 hours');}
+    function trustedJobSource(value){
+      try{
+        const url=new URL(value);
+        const host=url.hostname.toLowerCase();
+        const trusted=host==='teletalk.com.bd'||host.endsWith('.teletalk.com.bd')||host==='erecruitment.bcc.gov.bd'||host==='bcc.gov.bd';
+        return url.protocol==='https:'&&trusted&&!url.username&&!url.password;
+      }catch{return false;}
+    }
     function jobCard(job,showCountdown=false){
       const title=escapeHTML(job.title||'চাকরির বিজ্ঞপ্তি'),org=escapeHTML(job.organization||job.source_name||'প্রতিষ্ঠানের নাম পাওয়া যায়নি');
       const vacancy=job.vacancy?escapeHTML(job.vacancy):'',jobCode=job.job_code?escapeHTML(job.job_code):'';
@@ -352,7 +360,7 @@
     }
     function renderAutomaticJobs(){
       const now=new Date();
-      const valid=allJobs.filter(j=>j&&j.title&&j.source_url&&/^https:\/\//i.test(j.source_url));
+      const valid=allJobs.filter(j=>j&&j.title&&trustedJobSource(j.source_url));
       const upcoming=valid.filter(j=>{const d=deadlineValue(j.deadline);return d&&d>now;}).sort((a,b)=>dateValue(a.deadline)-dateValue(b.deadline)).slice(0,5);
       $('deadlineChip').textContent=upcoming.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি চাকরি':' jobs');
       const recent=valid.filter(j=>{const until=dateValue(j.new_until);const pub=dateValue(j.published_at);return (until&&until>now)||(pub&&now-pub<14*86400000);}).sort((a,b)=>(dateValue(b.published_at)||dateValue(b.first_seen)||new Date(0))-(dateValue(a.published_at)||dateValue(a.first_seen)||new Date(0))).slice(0,6);
