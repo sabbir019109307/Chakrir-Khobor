@@ -287,6 +287,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
             job_id = str(job.get("job_primary_id") or "").strip()
             title = clean(str(job.get("job_title_bn") or job.get("job_title") or ""))
             org = clean(str(job.get("org_name_bn") or job.get("org_name") or ""))
+            org = org.replace("Feni Distric", "Feni District")
             if not job_id or not title:
                 continue
             deadline_raw = str(job.get("deadline_date") or "").strip()
@@ -300,7 +301,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 source_url = "https://" + source_url[len("http://"): ]
             published_raw = str(job.get("published_date") or job.get("publish_date") or job.get("created_at") or "")
             published = parse_date(published_raw) if published_raw else None
-            if published and published > today + timedelta(days=1):
+            if published and published > today:
                 published = None
             key = "teletalk-" + job_id
             found[key] = {
