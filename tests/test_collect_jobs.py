@@ -167,8 +167,6 @@ class CollectorSafetyTests(unittest.TestCase):
         )
 
     @patch("scripts.collect_jobs.requests.get")
-
-    @patch("scripts.collect_jobs.requests.get")
     def test_brac_collector_retries_keyword_listing_when_first_response_is_empty(self, mocked_get):
         mocked_get.side_effect = [
             FakeResponse("<html><body></body></html>"),
@@ -186,6 +184,7 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertIn("brac-field-officer-999", found)
         self.assertEqual(mocked_get.call_count, 2)
 
+    @patch("scripts.collect_jobs.requests.get")
     def test_brac_collector_adds_private_job_and_skips_expired(self, mocked_get):
         mocked_get.return_value = FakeResponse("""
         <html><body><table>
