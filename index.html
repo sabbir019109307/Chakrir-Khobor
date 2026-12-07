@@ -337,8 +337,26 @@
     function applyFilter(f){activeFilter=f;activeDivision='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.jobfilter===f));$('emptyTitle').textContent=translations[language].emptyTitle;$('emptyDesc').textContent=translations[language].emptyDesc;renderAutomaticJobs();}
     document.querySelectorAll('[data-jobfilter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.jobfilter)));
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;applyFilter(f);$('jobs').scrollIntoView({behavior:'smooth'});}));
-    document.querySelectorAll('[data-division]').forEach(b=>b.addEventListener('click',()=>{activeDivision=b.dataset.division;activeFilter='all';searchTerm='';$('keyword').value='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.jobfilter==='all'));renderAutomaticJobs();$('jobs').scrollIntoView({behavior:'smooth'});}));
-    $('clearDivision').addEventListener('click',()=>{activeDivision='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.remove('active'));renderAutomaticJobs();$('jobs').scrollIntoView({behavior:'smooth'});});
+    const divisionLabels={dhaka:'ঢাকা',chattogram:'চট্টগ্রাম',rajshahi:'রাজশাহী',khulna:'খুলনা',barishal:'বরিশাল',sylhet:'সিলেট',rangpur:'রংপুর',mymensingh:'ময়মনসিংহ'};
+    function scrollToDivisionResults(){
+      const target=$('resultCount');
+      if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function updateDivisionHeading(){
+      const label=divisionLabels[activeDivision]||activeDivision;
+      $('jobsTitle').textContent=activeDivision?(language==='bn'?label+' বিভাগের চাকরি':label+' Division Jobs'):(translations[language].jobsTitle|| (language==='bn'?'সর্বশেষ চাকরির বিজ্ঞপ্তি':'Latest job circulars'));
+      $('jobsDesc').textContent=activeDivision?(language==='bn'?label+' বিভাগের সব পাওয়া চাকরি নিচে দেখুন।':'Browse all available jobs in '+label+' division below.'):(translations[language].jobsDesc|| (language==='bn'?'নতুন প্রকাশিত নিয়োগ বিজ্ঞপ্তিগুলো এখানে দেখুন':'Browse newly published job circulars here'));
+    }
+    document.querySelectorAll('[data-division]').forEach(b=>b.addEventListener('click',()=>{
+      activeDivision=b.dataset.division;activeFilter='all';searchTerm='';$('keyword').value='';
+      document.querySelectorAll('[data-division]').forEach(x=>x.classList.toggle('active',x===b));
+      document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.jobfilter==='all'));
+      updateDivisionHeading();renderAutomaticJobs();scrollToDivisionResults();
+    }));
+    $('clearDivision').addEventListener('click',()=>{
+      activeDivision='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.remove('active'));
+      updateDivisionHeading();renderAutomaticJobs();$('jobs').scrollIntoView({behavior:'smooth',block:'start'});
+    });
     $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('jobs').scrollIntoView({behavior:'smooth'});applyFilter($('typeSelect').value);searchTerm=normaliseText($('keyword').value);renderAutomaticJobs();});
      $('sortJobs').addEventListener('change',e=>{activeSort=e.target.value;renderAutomaticJobs();});
     updateToday();$('year').textContent=new Date().getFullYear();$('statSaved').textContent='০';
