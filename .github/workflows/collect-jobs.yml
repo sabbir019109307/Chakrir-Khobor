@@ -37,13 +37,13 @@ jobs:
 
       - name: Commit updated job data
         run: |
-          if git diff --quiet -- jobs.json; then
+          if git diff --quiet -- jobs.json updates.json; then
             echo "No job-data changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add jobs.json
+          git add jobs.json updates.json
           git commit -m "Update automatically collected job notices"
           # Rebase if a dashboard/code commit lands while the collector is running.
           for attempt in 1 2 3; do
