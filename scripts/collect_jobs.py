@@ -54,7 +54,7 @@ def main() -> None:
     soup = BeautifulSoup(html, "html.parser")
     today = datetime.now(timezone.utc).date()
     cutoff = today - timedelta(days=45)
-    found: dict[str, dict] = {}
+    found: dict[str, dict] = {}\n    try:\n        previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("jobs", [])\n    except (OSError, json.JSONDecodeError):\n        previous = []\n    previous_by_id = {item.get("id"): item for item in previous if item.get("id")}
 
     # Teletalk labels each notice with a "View Notice" link. Walk up the
     # nearest content container to associate the title, organization and date.
