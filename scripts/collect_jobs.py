@@ -281,24 +281,37 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
     }
     matches = 0
     for anchor in soup.find_all("a", href=True):
-        title = clean(anchor.get_text(" ", strip=True))
-        if not title or not re.search(r"নিয়োগ বিজ্ঞপ্তি|নিয়োগ বিজ্ঞপ্তি|recruitment notice|job circular", title, re.I):
-            continue
-        if re.search(r"পরীক্ষা|ফলাফল|রেজাল্ট|admit|exam result|internship", title, re.I):
-            continue
         source_url = urljoin(BCC_HOME, anchor["href"])
         if not same_bcc_source(source_url):
             continue
         if source_url.rstrip("/") in {BCC_HOME.rstrip("/"), "https://erecruitment.bcc.gov.bd/exam/home"}:
             continue
+        title = clean(anchor.get_text(" ", strip=True))
+        context_node = anchor
+        context = title
+        # The portal often puts the notice title beside a generic "details" link.
+        for _ in range(4):
+            if context_node.parent is None:
+                break
+            context_node = context_node.parent
+            candidate = clean(context_node.get_text(" ", strip=True))
+            if re.search(r"নিয়োগ বিজ্ঞপ্তি|নিয়োগ বিজ্ঞপ্তি|recruitment notice|job circular", candidate, re.I):
+                context = candidate
+                break
+        if not re.search(r"নিয়োগ বিজ্ঞপ্তি|নিয়োগ বিজ্ঞপ্তি|recruitment notice|job circular", context, re.I):
+            continue
+        if re.search(r"পরীক্ষা|ফলাফল|রেজাল্ট|admit|exam result|internship", context, re.I):
+            continue
+        # Prefer the Bangla notice wording; strip generic action labels.
+        title = re.sub(r"\\s*(বিস্তারিত|দেখুন|read more|details)\\s*$", "", context, flags=re.I).strip()
+        title = title[:240] or context[:240]
         key = "bcc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url).strip("-")[-100:]
-        context = clean(anchor.parent.get_text(" ", strip=True)) if anchor.parent else title
         published = parse_date(context)
         if published and published > today + timedelta(days=1):
             published = None
         found[key] = {
             "id": key,
-            "title": title[:240],
+            "title": title,
             "organization": "বাংলাদেশ কম্পিউটার কাউন্সিলের ই-রিক্রুটমেন্ট পোর্টাল",
             "category": "government",
             "published_at": published.isoformat() if published else None,
