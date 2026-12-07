@@ -594,8 +594,8 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
         deadline = None
         for value in cells[2:] + [context]:
             match = re.search(
-                r"(?:Last Date of Application|Deadline|Apply by)?\\s*:?\\s*"
-                r"([A-Za-z]{3,9}\\s+\\d{1,2},\\s+20\\d{2})",
+                r"(?:Last Date of Application|Deadline|Apply by)?\s*:?\s*"
+                r"([A-Za-z]{3,9}\s+\d{1,2},\s+20\d{2})",
                 value,
                 re.I,
             )
@@ -609,7 +609,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
         location = cells[1] if len(cells) > 1 else ""
         published = None
         published_match = re.search(
-            r"Date Posted\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},\\s+20\\d{2})",
+            r"Date Posted\s*:?\s*([A-Za-z]{3,9}\s+\d{1,2},\s+20\d{2})",
             context,
             re.I,
         )
@@ -699,24 +699,24 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
             candidate = clean(node.get_text(" ", strip=True))
             if title in candidate and len(candidate) <= 1800:
                 context = candidate
-                if re.search(r"\\b(?:20\\d{2})\\b", candidate) or "Dhaka" in candidate or "Bangladesh" in candidate:
+                if re.search(r"\b(?:20\d{2})\b", candidate) or "Dhaka" in candidate or "Bangladesh" in candidate:
                     break
         deadline = None
         deadline_match = re.search(
-            r"(?:Closes at the end of|Apply by|Deadline|Closing date)\\s*(?:of)?\\s*"
-            r"(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+20\\d{2}|[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+20\\d{2})",
+            r"(?:Closes at the end of|Apply by|Deadline|Closing date)\s*(?:of)?\s*"
+            r"(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
             context,
             re.I,
         )
         if deadline_match:
             raw_date = deadline_match.group(1)
             deadline = parse_english_date(raw_date) or parse_english_date(
-                re.sub(r"^(\\d{1,2})\\s+([A-Za-z]+)\\s+(20\\d{2})$", r"\\2 \\1, \\3", raw_date)
+                re.sub(r"^(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})$", r"\2 \1, \3", raw_date)
             )
         if deadline and deadline < today:
             continue
         location_match = re.search(
-            r"(Head Office,\\s*Dhaka|Anywhere in Bangladesh|Anywhere in Dhaka|Dhaka|Chattogram|Chittagong|Sylhet|Rajshahi|Khulna|Barishal|Rangpur|Mymensingh)",
+            r"(Head Office,\s*Dhaka|Anywhere in Bangladesh|Anywhere in Dhaka|Dhaka|Chattogram|Chittagong|Sylhet|Rajshahi|Khulna|Barishal|Rangpur|Mymensingh)",
             context,
             re.I,
         )
@@ -780,8 +780,8 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
                 if re.search(r"(?:Deadline|Apply by|Closing date)", candidate, re.I):
                     break
         deadline_match = re.search(
-            r"(?:Deadline|Apply by|Closing date)\\s*:?\\s*"
-            r"(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+20\\d{2}|[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+20\\d{2})",
+            r"(?:Deadline|Apply by|Closing date)\s*:?\s*"
+            r"(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
             context,
             re.I,
         )
@@ -789,7 +789,7 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
         if deadline_match:
             raw_date = deadline_match.group(1)
             deadline = parse_english_date(raw_date) or parse_english_date(
-                re.sub(r"^(\\d{1,2})\\s+([A-Za-z]+)\\s+(20\\d{2})$", r"\\2 \\1, \\3", raw_date)
+                re.sub(r"^(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})$", r"\2 \1, \3", raw_date)
             )
         if deadline and deadline < today:
             continue
