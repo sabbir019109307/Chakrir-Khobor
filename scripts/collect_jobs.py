@@ -67,6 +67,164 @@ def same_source(url: str) -> bool:
     return parsed.scheme in ("http", "https") and parsed.netloc.endswith("teletalk.com.bd")
 
 
+
+DIVISION_DISTRICTS = {
+  "dhaka": [
+    "dhaka",
+    "ঢাকা",
+    "faridpur",
+    "ফরিদপুর",
+    "gazipur",
+    "গাজীপুর",
+    "gopalganj",
+    "গোপালগঞ্জ",
+    "kishoreganj",
+    "কিশোরগঞ্জ",
+    "madaripur",
+    "মাদারীপুর",
+    "manikganj",
+    "মানিকগঞ্জ",
+    "munshiganj",
+    "মুন্সীগঞ্জ",
+    "narayanganj",
+    "নারায়ণগঞ্জ",
+    "narsingdi",
+    "নরসিংদী",
+    "rajbari",
+    "রাজবাড়ী",
+    "shariatpur",
+    "শরীয়তপুর",
+    "tangail",
+    "টাঙ্গাইল"
+  ],
+  "chattogram": [
+    "chattogram",
+    "চট্টগ্রাম",
+    "bandarban",
+    "বান্দরবান",
+    "brahmanbaria",
+    "ব্রাহ্মণবাড়িয়া",
+    "chandpur",
+    "চাঁদপুর",
+    "cumilla",
+    "কুমিল্লা",
+    "কক্সবাজার",
+    "cox's bazar",
+    "feni",
+    "ফেনী",
+    "khagrachhari",
+    "খাগড়াছড়ি",
+    "lakshmipur",
+    "লক্ষ্মীপুর",
+    "noakhali",
+    "নোয়াখালী",
+    "rangamati",
+    "রাঙ্গামাটি"
+  ],
+  "rajshahi": [
+    "rajshahi",
+    "রাজশাহী",
+    "bogura",
+    "বগুড়া",
+    "chapainawabganj",
+    "চাঁপাইনবাবগঞ্জ",
+    "joypurhat",
+    "জয়পুরহাট",
+    "naogaon",
+    "নওগাঁ",
+    "natore",
+    "নাটোর",
+    "pabna",
+    "পাবনা",
+    "sirajganj",
+    "সিরাজগঞ্জ"
+  ],
+  "khulna": [
+    "khulna",
+    "খুলনা",
+    "bagerhat",
+    "বাগেরহাট",
+    "chuadanga",
+    "চুয়াডাঙ্গা",
+    "jashore",
+    "যশোর",
+    "jhenaidah",
+    "ঝিনাইদহ",
+    "kushtia",
+    "কুষ্টিয়া",
+    "magura",
+    "মাগুরা",
+    "meherpur",
+    "মেহেরপুর",
+    "narail",
+    "নড়াইল",
+    "satkhira",
+    "সাতক্ষীরা"
+  ],
+  "barishal": [
+    "barishal",
+    "বরিশাল",
+    "barguna",
+    "বরগুনা",
+    "bhola",
+    "ভোলা",
+    "jhalokati",
+    "ঝালকাঠি",
+    "patuakhali",
+    "পটুয়াখালী",
+    "pirojpur",
+    "পিরোজপুর"
+  ],
+  "sylhet": [
+    "sylhet",
+    "সিলেট",
+    "habiganj",
+    "হবিগঞ্জ",
+    "moulvibazar",
+    "মৌলভীবাজার",
+    "sunamganj",
+    "সুনামগঞ্জ"
+  ],
+  "rangpur": [
+    "rangpur",
+    "রংপুর",
+    "dinajpur",
+    "দিনাজপুর",
+    "gaibandha",
+    "গাইবান্ধা",
+    "kurigram",
+    "কুড়িগ্রাম",
+    "lalmonirhat",
+    "লালমনিরহাট",
+    "nilphamari",
+    "নীলফামারী",
+    "panchagarh",
+    "পঞ্চগড়",
+    "thakurgaon",
+    "ঠাকুরগাঁও"
+  ],
+  "mymensingh": [
+    "mymensingh",
+    "ময়মনসিংহ",
+    "ময়মনসিংহ",
+    "jamalpur",
+    "জামালপুর",
+    "netrokona",
+    "নেত্রকোনা",
+    "sherpur",
+    "শেরপুর"
+  ]
+}
+
+def infer_division(value: str):
+    """Return a division only when a district/division name is explicitly present."""
+    text = clean(str(value or "")).casefold()
+    for division, names in DIVISION_DISTRICTS.items():
+        for name in names:
+            if name.casefold() in text:
+                return division
+    return None
+
 def same_bcc_source(url: str) -> bool:
     parsed = urlparse(url)
     return parsed.scheme == "https" and parsed.netloc.lower() in {"erecruitment.bcc.gov.bd", "bcc.gov.bd"}
@@ -136,6 +294,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 "title": title[:240],
                 "organization": org[:140],
                 "category": "government",
+                "division": infer_division(" ".join(str(job.get(k) or "") for k in ("org_name", "org_name_bn", "district", "district_name", "location", "job_location", "job_title", "job_title_bn", "application_site_url"))),
                 "published_at": published.isoformat() if published else None,
                 "deadline": deadline.isoformat() if deadline else None,
                 "source_name": "Teletalk Alljobs",
@@ -202,6 +361,7 @@ def collect_live_jobs(found: dict[str, dict], today: date) -> int:
             "title": title[:240],
             "organization": org[:140],
             "category": "government",
+            "division": infer_division(context),
             "published_at": published.isoformat() if published else None,
             "deadline": None,
             "source_name": "Teletalk Alljobs",
