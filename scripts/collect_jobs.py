@@ -480,7 +480,7 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
         if re.search(r"পরীক্ষা|ফলাফল|রেজাল্ট|admit|exam result|internship", context, re.I):
             continue
         # Prefer the Bangla notice wording; strip generic action labels.
-        title = re.sub(r"\\s*(বিস্তারিত|দেখুন|read more|details)\\s*$", "", context, flags=re.I).strip()
+        title = re.sub(r"\s*(বিস্তারিত|দেখুন|read more|details)\s*$", "", context, flags=re.I).strip()
         title = title[:240] or context[:240]
         key = "bcc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url).strip("-")[-100:]
         published = parse_date(context)
@@ -513,7 +513,7 @@ EXAM_RESULT_TERMS = re.compile(r"পরীক্ষা|ফলাফল|রেজ
 
 def parse_bpsc_date(value: str):
     text = str(value or "").translate(BANGLA_DIGITS)
-    match = re.search(r"(?<!\\d)(\\d{1,2})[-/.](\\d{1,2})[-/.](20\\d{2})(?!\\d)", text)
+    match = re.search(r"(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})(?!\d)", text)
     if not match:
         return None
     try:
@@ -546,7 +546,7 @@ def collect_bpsc_updates(today: date) -> list[dict]:
                 continue
             cells = row.find_all(["td", "th"])
             title = clean(cells[1].get_text(" ", strip=True)) if len(cells) > 1 else row_text
-            title = re.sub(r"^\\d+\\s*", "", title).strip()
+            title = re.sub(r"^\d+\s*", "", title).strip()
             if len(title) < 8:
                 continue
             # Ignore administrative leave/transfer notices even if they contain the word notice.
