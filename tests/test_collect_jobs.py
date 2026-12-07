@@ -99,6 +99,12 @@ class CollectorSafetyTests(unittest.TestCase):
         mocked_get.assert_called_once()
 
 
+    def test_brac_collector_uses_searchable_official_listing(self):
+        self.assertEqual(
+            collect_jobs.BRAC_JOBS_URL,
+            "https://careers.brac.net/jobs?search=2026",
+        )
+
     def test_brac_source_validation_is_exact(self):
         self.assertTrue(collect_jobs.same_brac_source(
             "https://careers.brac.net/jobs/sample-role-123"
