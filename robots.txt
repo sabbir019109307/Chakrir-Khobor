@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /candidate.html
-Disallow: /jobs.json
-Disallow: /updates.json
 
 Sitemap: https://chakrir-khobor.pages.dev/sitemap.xml
