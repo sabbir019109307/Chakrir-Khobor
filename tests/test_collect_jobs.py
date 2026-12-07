@@ -148,5 +148,61 @@ class CollectorSafetyTests(unittest.TestCase):
         )
 
 
+    def test_employer_job_url_allowlist_is_exact(self):
+        self.assertTrue(collect_jobs.same_employer_job_url(
+            "https://www.pulsetechltd.com/careers/26-nov-26/executive-finance/",
+            "www.pulsetechltd.com", "/careers/"
+        ))
+        self.assertFalse(collect_jobs.same_employer_job_url(
+            "https://www.pulsetechltd.com.attacker.example/careers/job/",
+            "www.pulsetechltd.com", "/careers/"
+        ))
+        self.assertFalse(collect_jobs.same_employer_job_url(
+            "http://rsc-bd.org/career/job/",
+            "rsc-bd.org", "/"
+        ))
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_pulsetech_collector_adds_private_job_and_skips_expired(self, mocked_get):
+        mocked_get.return_value = FakeResponse("""
+        <html><body>
+          <article>
+            <a href="/careers/26-nov-26/executive-finance-accounts/">
+              Executive - Finance &amp; Accounts
+            </a>
+            <p>Head Office, Dhaka Full-time 2 openings 24 days left 31 Dec 2026</p>
+          </article>
+          <article>
+            <a href="/careers/01-nov-26/expired-role/">Expired Role</a>
+            <p>Dhaka Closes at the end of 01 Dec 2026</p>
+          </article>
+        </body></html>
+        """)
+        found = {}
+        count = collect_jobs.collect_pulsetech_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        job = found["pulsetech-executive-finance-accounts"]
+        self.assertEqual(job["category"], "private")
+        self.assertEqual(job["organization"], "PulseTech")
+        self.assertEqual(job["division"], "dhaka")
+        self.assertEqual(job["deadline"], "2026-12-31")
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_rsc_collector_parses_deadline_and_location(self, mocked_get):
+        mocked_get.return_value = FakeResponse("""
+        <html><body><table>
+          <tr><td><a href="/career/osh-specialist/">OSH Training Program Specialist</a></td>
+              <td>Anywhere in Bangladesh</td><td>10 December 2026</td></tr>
+        </table></body></html>
+        """)
+        found = {}
+        count = collect_jobs.collect_rsc_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        job = found["rsc-osh-specialist"]
+        self.assertEqual(job["category"], "private")
+        self.assertEqual(job["deadline"], "2026-12-10")
+        self.assertIsNone(job["division"])
+
+
 if __name__ == "__main__":
     unittest.main()
