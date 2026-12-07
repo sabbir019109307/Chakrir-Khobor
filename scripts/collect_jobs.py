@@ -502,6 +502,71 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
     return matches
 
 
+
+BPSC_PAGES = {
+    "exam-notices": "https://bpsc.gov.bd/pages/exam-notices",
+    "notices": "https://bpsc.gov.bd/pages/notices",
+}
+UPDATES_OUTPUT = Path("updates.json")
+EXAM_RESULT_TERMS = re.compile(r"পরীক্ষা|ফলাফল|রেজাল্ট|প্রবেশপত্র|আসন বিন্যাস|সময়সূচি|সময়সূচি|লিখিত|মৌখিক|ব্যবহারিক|exam|result|admit card|seat plan|viva|schedule", re.I)
+
+
+def parse_bpsc_date(value: str):
+    text = str(value or "").translate(BANGLA_DIGITS)
+    match = re.search(r"(?<!\\d)(\\d{1,2})[-/.](\\d{1,2})[-/.](20\\d{2})(?!\\d)", text)
+    if not match:
+        return None
+    try:
+        return date(int(match.group(3)), int(match.group(2)), int(match.group(1)))
+    except ValueError:
+        return None
+
+
+def collect_bpsc_updates(today: date) -> list[dict]:
+    """Collect only explicit exam/result notices from official BPSC listing pages."""
+    updates: dict[str, dict] = {}
+    diagnostics = {}
+    for page_key, page_url in BPSC_PAGES.items():
+        response = requests.get(page_url, headers=HEADERS, timeout=40)
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        rows = soup.find_all("tr")
+        diagnostics[page_key] = {"status": response.status_code, "rows": len(rows)}
+        for row in rows:
+            row_text = clean(row.get_text(" ", strip=True))
+            if not row_text or not EXAM_RESULT_TERMS.search(row_text):
+                continue
+            anchor = next((a for a in row.find_all("a", href=True)
+                           if urlparse(urljoin(page_url, a["href"])).netloc.lower() in {"bpsc.gov.bd", "www.bpsc.gov.bd"}
+                           and not a["href"].strip().startswith("#")), None)
+            if not anchor:
+                continue
+            source_url = urljoin(page_url, anchor["href"])
+            if not source_url.startswith("https://"):
+                continue
+            cells = row.find_all(["td", "th"])
+            title = clean(cells[1].get_text(" ", strip=True)) if len(cells) > 1 else row_text
+            title = re.sub(r"^\\d+\\s*", "", title).strip()
+            if len(title) < 8:
+                continue
+            # Ignore administrative leave/transfer notices even if they contain the word notice.
+            if re.search(r"ছুটি|অবমুক্তি|যোগদান|leave|transfer", title, re.I):
+                continue
+            published = parse_bpsc_date(row_text)
+            if published and published > today + timedelta(days=1):
+                published = None
+            category = "result" if re.search(r"ফলাফল|রেজাল্ট|result", title, re.I) else "exam"
+            key = "bpsc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url).strip("-")[-110:]
+            updates[key] = {
+                "id": key, "title": title[:260], "category": category,
+                "published_at": published.isoformat() if published else None,
+                "source_name": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
+                "source_url": source_url,
+            }
+    DEBUG_INFO["bpsc_updates"] = diagnostics
+    return sorted(updates.values(), key=lambda item: item.get("published_at") or "", reverse=True)[:100]
+
+
 def main() -> None:
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc)
@@ -524,6 +589,14 @@ def main() -> None:
         except Exception as exc:
             errors.append(f"{label}: {type(exc).__name__}: {exc}")
             print(f"WARNING {errors[-1]}")
+
+    try:
+        bpsc_updates = collect_bpsc_updates(today)
+        print(f"Collected {len(bpsc_updates)} BPSC exam/result updates.")
+    except Exception as exc:
+        bpsc_updates = []
+        errors.append(f"BPSC exam/result updates: {type(exc).__name__}: {exc}")
+        print(f"WARNING {errors[-1]}")
 
     jobs = []
     for item in found.values():
@@ -550,7 +623,15 @@ def main() -> None:
         ),
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Collected {len(payload['jobs'])} items from Teletalk Alljobs.")
+    updates_payload = {
+        "updated_at": now.isoformat(),
+        "source_name": "বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)",
+        "count": len(bpsc_updates),
+        "updates": bpsc_updates,
+        "note": "শুধু BPSC-এর অফিসিয়াল নোটিশ পৃষ্ঠা থেকে পরীক্ষার সময়সূচি, প্রবেশপত্র ও ফলাফল সংক্রান্ত তথ্য সংগ্রহ করা হয়। আবেদন বা পরীক্ষার চূড়ান্ত তথ্য মূল নোটিশে যাচাই করুন।",
+    }
+    UPDATES_OUTPUT.write_text(json.dumps(updates_payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(f"Collected {len(payload['jobs'])} job notices and {len(bpsc_updates)} BPSC updates.")
 
 
 if __name__ == "__main__":
