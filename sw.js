@@ -1,5 +1,5 @@
-const CACHE_NAME='chakrir-khobor-shell-v1';
-const SHELL=['./','./index.html','./manifest.json','./favicon.svg'];
+const CACHE_NAME='chakrir-khobor-shell-v2';
+const SHELL=['./','./index.html','./manifest.json','./favicon.svg','./app-icon-192.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)).catch(()=>{}));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('chakrir-khobor-shell-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))),clients.claim()]));});
 self.addEventListener('fetch',event=>{
@@ -9,5 +9,5 @@ self.addEventListener('fetch',event=>{
  if(/\\.(json|xml)$/i.test(url.pathname))return;
  event.respondWith(caches.match(request).then(cached=>cached||fetch(request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}return response;})));
 });
-self.addEventListener('push',event=>{let data={title:'চাকরির খবর',body:'আপনার CV-এর সঙ্গে মিলে যাওয়া নতুন চাকরি পাওয়া গেছে।',url:'./candidate.html'};try{data={...data,...event.data.json()}}catch{}event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./favicon.svg',badge:'./favicon.svg',data:{url:data.url||'./candidate.html'},tag:data.tag||'chakrir-khobor-job-alert',renotify:false}))});
+self.addEventListener('push',event=>{let data={title:'চাকরির খবর',body:'আপনার CV-এর সঙ্গে মিলে যাওয়া নতুন চাকরি পাওয়া গেছে।',url:'./candidate.html'};try{data={...data,...event.data.json()}}catch{}event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'./app-icon-192.png',badge:'./app-icon-192.png',data:{url:data.url||'./candidate.html'},tag:data.tag||'chakrir-khobor-job-alert',renotify:false}))});
 self.addEventListener('notificationclick',event=>{event.notification.close();const target=new URL(event.notification.data?.url||'./candidate.html',self.location.origin).href;event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const client of list){if(client.url.startsWith(self.location.origin)&&'focus'in client){client.navigate(target);return client.focus()}}return clients.openWindow(target)}))});
