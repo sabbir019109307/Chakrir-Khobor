@@ -645,6 +645,186 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
     return matches
 
 
+PULSETECH_CAREERS_URL = "https://www.pulsetechltd.com/careers/"
+RSC_CAREERS_URL = "https://rsc-bd.org/career/"
+
+
+def same_employer_job_url(url: str, host: str, path_prefix: str) -> bool:
+    """Strict HTTPS host/path allowlist for employer career pages."""
+    try:
+        parsed = urlparse(url)
+        return (
+            parsed.scheme == "https"
+            and (parsed.hostname or "").lower().rstrip(".") == host
+            and not parsed.username
+            and not parsed.password
+            and parsed.port in (None, 443)
+            and parsed.path.startswith(path_prefix)
+        )
+    except ValueError:
+        return False
+
+
+def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
+    """Collect jobs directly from PulseTech's public official careers page."""
+    response = requests.get(
+        PULSETECH_CAREERS_URL,
+        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+        timeout=40,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    matches = 0
+    seen = set()
+    for anchor in soup.find_all("a", href=True):
+        source_url = urljoin(PULSETECH_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+        if not same_employer_job_url(source_url, "www.pulsetechltd.com", "/careers/"):
+            continue
+        if source_url.rstrip("/") == PULSETECH_CAREERS_URL.rstrip("/") or source_url in seen:
+            continue
+        seen.add(source_url)
+        title = clean(anchor.get_text(" ", strip=True))
+        if not title or len(title) < 3 or len(title) > 180:
+            continue
+        # Only accept links whose URL looks like an individual role, not generic navigation.
+        path_parts = [part for part in urlparse(source_url).path.split("/") if part]
+        if len(path_parts) < 3:
+            continue
+        node = anchor
+        context = title
+        for _ in range(7):
+            if node.parent is None:
+                break
+            node = node.parent
+            candidate = clean(node.get_text(" ", strip=True))
+            if title in candidate and len(candidate) <= 1800:
+                context = candidate
+                if re.search(r"\\b(?:20\\d{2})\\b", candidate) or "Dhaka" in candidate or "Bangladesh" in candidate:
+                    break
+        deadline = None
+        deadline_match = re.search(
+            r"(?:Closes at the end of|Apply by|Deadline|Closing date)\\s*(?:of)?\\s*"
+            r"(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+20\\d{2}|[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+20\\d{2})",
+            context,
+            re.I,
+        )
+        if deadline_match:
+            raw_date = deadline_match.group(1)
+            deadline = parse_english_date(raw_date) or parse_english_date(
+                re.sub(r"^(\\d{1,2})\\s+([A-Za-z]+)\\s+(20\\d{2})$", r"\\2 \\1, \\3", raw_date)
+            )
+        if deadline and deadline < today:
+            continue
+        location_match = re.search(
+            r"(Head Office,\\s*Dhaka|Anywhere in Bangladesh|Anywhere in Dhaka|Dhaka|Chattogram|Chittagong|Sylhet|Rajshahi|Khulna|Barishal|Rangpur|Mymensingh)",
+            context,
+            re.I,
+        )
+        location = location_match.group(1) if location_match else ""
+        key = "pulsetech-" + re.sub(r"[^a-zA-Z0-9]+", "-", path_parts[-1]).strip("-")
+        if not key or key == "pulsetech-":
+            continue
+        found[key] = {
+            "id": key,
+            "title": title[:240],
+            "organization": "PulseTech",
+            "category": "private",
+            "division": infer_division(location),
+            "published_at": None,
+            "deadline": deadline.isoformat() if deadline else None,
+            "source_name": "PulseTech Careers (official)",
+            "source_url": source_url,
+            "location": location[:240],
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        matches += 1
+    DEBUG_INFO["pulsetech_careers"] = {
+        "status": response.status_code,
+        "anchors": len(soup.find_all("a", href=True)),
+        "matched_active_jobs": matches,
+    }
+    print(f"DEBUG PulseTech careers anchors={len(soup.find_all('a', href=True))} matched={matches}")
+    return matches
+
+
+def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
+    """Collect active vacancies from RMG Sustainability Council's official career page."""
+    response = requests.get(
+        RSC_CAREERS_URL,
+        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+        timeout=40,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    matches = 0
+    seen = set()
+    for anchor in soup.find_all("a", href=True):
+        source_url = urljoin(RSC_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+        if not same_employer_job_url(source_url, "rsc-bd.org", "/"):
+            continue
+        if urlparse(source_url).path.rstrip("/") in {"/", "/career"} or source_url in seen:
+            continue
+        seen.add(source_url)
+        title = clean(anchor.get_text(" ", strip=True))
+        if not title or len(title) < 4 or len(title) > 180:
+            continue
+        node = anchor
+        context = title
+        for _ in range(7):
+            if node.parent is None:
+                break
+            node = node.parent
+            candidate = clean(node.get_text(" ", strip=True))
+            if title in candidate and len(candidate) <= 1500:
+                context = candidate
+                if re.search(r"(?:Deadline|Apply by|Closing date)", candidate, re.I):
+                    break
+        deadline_match = re.search(
+            r"(?:Deadline|Apply by|Closing date)\\s*:?\\s*"
+            r"(\\d{1,2}\\s+[A-Za-z]{3,9}\\s+20\\d{2}|[A-Za-z]{3,9}\\s+\\d{1,2},?\\s+20\\d{2})",
+            context,
+            re.I,
+        )
+        deadline = None
+        if deadline_match:
+            raw_date = deadline_match.group(1)
+            deadline = parse_english_date(raw_date) or parse_english_date(
+                re.sub(r"^(\\d{1,2})\\s+([A-Za-z]+)\\s+(20\\d{2})$", r"\\2 \\1, \\3", raw_date)
+            )
+        if deadline and deadline < today:
+            continue
+        location_match = re.search(
+            r"(Anywhere in Bangladesh|Dhaka|Chattogram|Chittagong|Sylhet|Rajshahi|Khulna|Barishal|Rangpur|Mymensingh)",
+            context,
+            re.I,
+        )
+        location = location_match.group(1) if location_match else ""
+        key = "rsc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url.rstrip("/").split("/")[-1]).strip("-")
+        if not key or key == "rsc-":
+            continue
+        found[key] = {
+            "id": key,
+            "title": title[:240],
+            "organization": "RMG Sustainability Council (RSC)",
+            "category": "private",
+            "division": infer_division(location),
+            "published_at": None,
+            "deadline": deadline.isoformat() if deadline else None,
+            "source_name": "RSC Careers (official)",
+            "source_url": source_url,
+            "location": location[:240],
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        matches += 1
+    DEBUG_INFO["rsc_careers"] = {
+        "status": response.status_code,
+        "anchors": len(soup.find_all("a", href=True)),
+        "matched_active_jobs": matches,
+    }
+    print(f"DEBUG RSC careers anchors={len(soup.find_all('a', href=True))} matched={matches}")
+    return matches
+
+
 BPSC_PAGES = {
     "notification-circulars": "https://bpsc.gov.bd/pages/notification-circulars",
     "notices": "https://bpsc.gov.bd/pages/notices",
@@ -728,6 +908,8 @@ def main() -> None:
         ("recruitment notices", collect_recruitment_notices),
         ("BCC e-recruitment notices", collect_bcc_notices),
         ("BRAC private careers", collect_brac_jobs),
+        ("PulseTech private careers", collect_pulsetech_jobs),
+        ("RSC private careers", collect_rsc_jobs),
     ):
         try:
             collector(found, today)
@@ -780,7 +962,7 @@ def main() -> None:
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
-            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment and BRAC Careers where available. Always open the original source "
+            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers and RSC Careers where available. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
