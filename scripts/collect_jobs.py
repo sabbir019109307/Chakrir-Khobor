@@ -553,8 +553,10 @@ def collect_bpsc_updates(today: date) -> list[dict]:
             if re.search(r"ছুটি|অবমুক্তি|যোগদান|leave|transfer", title, re.I):
                 continue
             published = parse_bpsc_date(row_text)
-            if published and published > today + timedelta(days=1):
-                published = None
+            if published and (published > today + timedelta(days=1) or published < today - timedelta(days=180)):
+                continue
+            if re.search(r"কার্যবিবরণী|সভা|meeting minutes", title, re.I):
+                continue
             category = "result" if re.search(r"ফলাফল|রেজাল্ট|result", title, re.I) else "exam"
             key = "bpsc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url).strip("-")[-110:]
             updates[key] = {
