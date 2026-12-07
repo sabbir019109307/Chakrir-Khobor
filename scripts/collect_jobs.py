@@ -686,9 +686,11 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
         title = clean(anchor.get_text(" ", strip=True))
         if not title or len(title) < 3 or len(title) > 180:
             continue
-        # Only accept links whose URL looks like an individual role, not generic navigation.
+        # Only accept individual role-detail pages, never apply buttons or generic navigation.
         path_parts = [part for part in urlparse(source_url).path.split("/") if part]
-        if len(path_parts) < 3:
+        if len(path_parts) < 3 or any(part.lower() in {"apply", "application", "submit"} for part in path_parts[2:]):
+            continue
+        if title.lower().strip() in {"apply", "apply now", "view details", "quick look", "read more"}:
             continue
         node = anchor
         context = title
@@ -699,7 +701,11 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
             candidate = clean(node.get_text(" ", strip=True))
             if title in candidate and len(candidate) <= 1800:
                 context = candidate
-                if re.search(r"\b(?:20\d{2})\b", candidate) or "Dhaka" in candidate or "Bangladesh" in candidate:
+                if re.search(
+                    r"(?:\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
+                    candidate,
+                    re.I,
+                ):
                     break
         deadline = None
         deadline_match = re.search(
