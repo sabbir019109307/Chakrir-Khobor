@@ -217,8 +217,22 @@ DIVISION_DISTRICTS = {
 }
 
 def infer_division(value: str):
-    """Return a division only when a district/division name is explicitly present."""
+    """Return a division only when an explicit district, division or known official subdomain is present."""
     text = clean(str(value or "")).casefold()
+    # Some Teletalk application hosts use abbreviations instead of district names.
+    host_aliases = {
+        "dcfeni": "chattogram",
+        "sylvat": "sylhet",
+        "dcrajshahi": "rajshahi",
+        "dcdhaka": "dhaka",
+        "dckhulna": "khulna",
+        "dcrangpur": "rangpur",
+        "dcmymensingh": "mymensingh",
+        "dcbarishal": "barishal",
+    }
+    for alias, division in host_aliases.items():
+        if alias in text:
+            return division
     for division, names in DIVISION_DISTRICTS.items():
         for name in names:
             if name.casefold() in text:
@@ -294,7 +308,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 "title": title[:240],
                 "organization": org[:140],
                 "category": "government",
-                "division": infer_division(" ".join(str(job.get(k) or "") for k in ("org_name", "org_name_bn", "district", "district_name", "location", "job_location", "application_site_url"))),
+                "division": infer_division(" ".join([title, org, source_url] + [str(job.get(k) or "") for k in ("district", "district_name", "location", "job_location", "address", "org_address")])),
                 "published_at": published.isoformat() if published else None,
                 "deadline": deadline.isoformat() if deadline else None,
                 "source_name": "Teletalk Alljobs",
