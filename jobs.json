@@ -1,8 +1,8 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-07T07:52:46.875577+00:00",
   "source": "https://alljobs.teletalk.com.bd/general-notices",
   "source_name": "Teletalk Alljobs",
   "count": 0,
   "jobs": [],
-  "note": "No notices have been collected yet. The scheduled collector will update this file."
+  "note": "Automated public-notice collection. Verify the original source before applying. A missing deadline means the source card did not expose a reliably parseable date."
 }
