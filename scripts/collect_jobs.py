@@ -590,12 +590,12 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
         js_candidates = []
         # BRAC's Next.js listing is rendered client-side. Inspect its own
         # first-party chunks for documented API routes before attempting any API.
-        for script_url in script_sources[:20]:
+        for script_url in script_sources[:12]:
             try:
                 script_response = requests.get(
                     script_url,
                     headers={**browser_headers, "Accept": "*/*"},
-                    timeout=20,
+                    timeout=8,
                 )
                 script_response.raise_for_status()
                 script_text = script_response.text
