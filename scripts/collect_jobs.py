@@ -361,7 +361,7 @@ def collect_live_jobs(found: dict[str, dict], today: date) -> int:
             "title": title[:240],
             "organization": org[:140],
             "category": "government",
-            "division": infer_division(context),
+            "division": infer_division(" ".join((card_text, title, org, source_url))),
             "published_at": published.isoformat() if published else None,
             "deadline": None,
             "source_name": "Teletalk Alljobs",
