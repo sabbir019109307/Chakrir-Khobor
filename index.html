@@ -331,21 +331,23 @@
     const savedJobIds=()=>{try{return JSON.parse(localStorage.getItem('chakri-saved-jobs')||'[]')}catch{return []}};
     const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const dateValue=value=>{if(!value)return null;const d=new Date(value);return Number.isNaN(d.getTime())?null:d;};
+    // Date-only deadlines mean the whole published calendar day, not 00:00 UTC.
+    const deadlineValue=value=>{if(!value)return null;const match=String(value).match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(!match)return dateValue(value);const d=new Date(Number(match[1]),Number(match[2])-1,Number(match[3]),23,59,59,999);return Number.isNaN(d.getTime())?null:d;};
      const normaliseText=value=>String(value??'').toLocaleLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
     const fmtDate=value=>{const d=dateValue(value);return d?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(d):(language==='bn'?'তারিখ পাওয়া যায়নি':'Date unavailable');};
-    const timeLeft=value=>{const d=dateValue(value);if(!d)return '';const ms=d.getTime()-Date.now();if(ms<=0)return language==='bn'?'আবেদনের সময় শেষ':'Application closed';const days=Math.floor(ms/86400000),hours=Math.floor((ms%86400000)/3600000);return language==='bn'?(days>0?days+' দিন '+hours+' ঘণ্টা বাকি':hours+' ঘণ্টা বাকি'):(days>0?days+'d '+hours+'h left':hours+'h left');};
+    const timeLeft=value=>{const d=deadlineValue(value);if(!d)return '';const ms=d.getTime()-Date.now();if(ms<=0)return language==='bn'?'আবেদনের সময় শেষ':'Application closed';const days=Math.floor(ms/86400000),hours=Math.floor((ms%86400000)/3600000);return language==='bn'?(days>0?days+' দিন '+hours+' ঘণ্টা বাকি':hours+' ঘণ্টা বাকি'):(days>0?days+'d '+hours+'h left':hours+'h left');};
     function updateFeedStatus(){const updated=dateValue(feedUpdatedAt);$('feedStatus').textContent=(language==='bn'?'সর্বশেষ আপডেট: ':'Last updated: ')+(updated?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(updated):'—')+' · '+allJobs.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices')+' · '+(language==='bn'?'প্রতি ৬ ঘণ্টায় সংগ্রহ':'Collected every 6 hours');}
     function jobCard(job,showCountdown=false){
       const title=escapeHTML(job.title||'চাকরির বিজ্ঞপ্তি'),org=escapeHTML(job.organization||job.source_name||'প্রতিষ্ঠানের নাম পাওয়া যায়নি');
       const vacancy=job.vacancy?escapeHTML(job.vacancy):'',jobCode=job.job_code?escapeHTML(job.job_code):'';
-      const deadline=dateValue(job.deadline),source=escapeHTML(job.source_name||'মূল উৎস');
+      const deadline=deadlineValue(job.deadline),source=escapeHTML(job.source_name||'মূল উৎস');
       const isNew=dateValue(job.new_until)&&dateValue(job.new_until)>new Date();
       const id=escapeHTML(job.id||job.job_code||job.source_url),saved=savedJobIds().includes(job.id||job.job_code||job.source_url);return '<article class="priority-job"><strong>'+title+(isNew?' <span class="new-tag">NEW</span>':'')+'</strong><small>'+org+' · '+(language==='bn'?'প্রকাশ: ':'Published: ')+fmtDate(job.published_at)+'</small>'+(vacancy?'<small>'+(language==='bn'?'পদসংখ্যা: ':'Vacancies: ')+vacancy+(jobCode?' · '+(language==='bn'?'বিজ্ঞপ্তি নম্বর: ':'Job ID: ')+jobCode:'')+'</small>':(jobCode?'<small>'+(language==='bn'?'বিজ্ঞপ্তি নম্বর: ':'Job ID: ')+jobCode+'</small>':''))+(deadline?'<div class="countdown">'+(language==='bn'?'শেষ তারিখ: ':'Deadline: ')+fmtDate(job.deadline)+(showCountdown?' · '+timeLeft(job.deadline):'')+'</div>':'')+'<div style="margin-top:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><a class="viewall" href="'+escapeHTML(job.source_url)+'" target="_blank" rel="noopener noreferrer">'+(language==='bn'?'মূল বিজ্ঞপ্তি দেখুন':'View original notice')+' ↗</a><button type="button" class="filter" data-save-job="'+id+'">'+(saved?(language==='bn'?'✓ সংরক্ষিত':'✓ Saved'):(language==='bn'?'☆ সংরক্ষণ':'☆ Save'))+'</button></div><small>('+source+')</small></article>';
     }
     function renderAutomaticJobs(){
       const now=new Date();
       const valid=allJobs.filter(j=>j&&j.title&&j.source_url&&/^https:\/\//i.test(j.source_url));
-      const upcoming=valid.filter(j=>{const d=dateValue(j.deadline);return d&&d>now;}).sort((a,b)=>dateValue(a.deadline)-dateValue(b.deadline)).slice(0,5);
+      const upcoming=valid.filter(j=>{const d=deadlineValue(j.deadline);return d&&d>now;}).sort((a,b)=>dateValue(a.deadline)-dateValue(b.deadline)).slice(0,5);
       $('deadlineChip').textContent=upcoming.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি চাকরি':' jobs');
       const recent=valid.filter(j=>{const until=dateValue(j.new_until);const pub=dateValue(j.published_at);return (until&&until>now)||(pub&&now-pub<14*86400000);}).sort((a,b)=>(dateValue(b.published_at)||dateValue(b.first_seen)||new Date(0))-(dateValue(a.published_at)||dateValue(a.first_seen)||new Date(0))).slice(0,6);
       $('newJobsChip').textContent=recent.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি নতুন চাকরি':' new jobs');
