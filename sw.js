@@ -1,5 +1,5 @@
-const CACHE_NAME='chakrir-khobor-shell-v5';
-const SHELL=['./','./index.html','./manifest.json','./favicon.svg','./app-icon.svg','./app-icon-192.png','./app-icon-512.png','./app-icon-512-maskable.png','./app-icon-192.png?v=2','./app-icon-512.png?v=2','./app-icon-512-maskable.png?v=2','./apple-touch-icon.png','./favicon-32.png'];
+const CACHE_NAME='chakrir-khobor-shell-v6';
+const SHELL=['./','./index.html','./manifest.json?v=3','./favicon.svg','./app-icon.svg','./app-icon-192.png','./app-icon-512.png','./app-icon-512-maskable.png','./app-icon-192.png?v=3','./app-icon-512.png?v=3','./app-icon-512-maskable.png?v=3','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await Promise.allSettled(SHELL.map(path=>cache.add(path)));}));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('chakrir-khobor-shell-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))),clients.claim()]));});
 self.addEventListener('fetch',event=>{
