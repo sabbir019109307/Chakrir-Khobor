@@ -202,6 +202,18 @@
     .sort-control{display:flex;align-items:center;gap:8px}
     .sort-control select{max-width:190px;border:1px solid #dce8df;border-radius:9px;background:#fff;padding:7px 10px;color:#385447}
     @media(max-width:520px){.results-toolbar{align-items:stretch}.sort-control{justify-content:space-between}.sort-control select{flex:1;max-width:none}}
+
+    /* Floating quick navigation for long pages */
+    .quick-dock{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    .quick-dock-btn{width:50px;height:50px;border:0;border-radius:50%;display:grid;place-items:center;background:#087b55;color:#fff;font-size:22px;font-weight:700;box-shadow:0 8px 24px rgba(5,70,45,.28);cursor:pointer}
+    .quick-dock-btn:hover{background:#066044;transform:translateY(-2px)}
+    .quick-dock-btn.top{background:#fff;color:#087b55;border:1px solid #dcebe1}
+    .quick-panel{width:min(245px,calc(100vw - 40px));padding:10px;background:#fff;border:1px solid #e1ece5;border-radius:16px;box-shadow:0 14px 38px rgba(10,55,35,.2);display:grid;gap:4px}
+    .quick-panel[hidden],.quick-dock-btn.top[hidden]{display:none}
+    .quick-panel a{padding:10px 12px;border-radius:10px;color:#284b39;font-weight:600;font-size:14px}
+    .quick-panel a:hover,.quick-panel a:focus{background:#eff8f2;color:#087b55}
+    @media(max-width:560px){.quick-dock{right:12px;bottom:14px;gap:8px}.quick-dock-btn{width:46px;height:46px;font-size:20px}.quick-panel{width:min(230px,calc(100vw - 30px))}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.quick-dock-btn{transition:none}}
   </style>
 </head>
 <body>
@@ -269,6 +281,22 @@
     <section style="padding-top:0"><div class="wrap"><div class="cta"><div><h2 id="ctaTitle">সঠিক তথ্য, ভালো প্রস্তুতি, নতুন সম্ভাবনা</h2><p id="ctaDesc">চাকরির খবরের সঙ্গে থাকুন—আপনার ক্যারিয়ারের পরবর্তী ধাপের জন্য।</p></div><a href="#jobs" id="ctaButton">চাকরি খুঁজুন →</a></div></div></section>
   </main>
   <footer><div class="wrap"><div class="footgrid"><div><div class="footbrand">✓ চাকরির খবর</div><p id="footDesc">বাংলাদেশের সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি, পরীক্ষা ও ফলাফলের তথ্য সহজভাবে পৌঁছে দেওয়াই আমাদের লক্ষ্য।</p></div><div><h4 id="quickTitle">দ্রুত লিংক</h4><div class="footlinks"><a href="#home" id="footHome">হোম</a><a href="#categories" id="footCat">চাকরির বিভাগ</a><a href="#jobs" id="footJobs">সর্বশেষ চাকরি</a></div></div><div><h4 id="infoTitle">তথ্য</h4><div class="footlinks"><a href="#guides" id="footGuide">ক্যারিয়ার গাইড</a><a href="#safety" id="footSafety">নিরাপত্তা পরামর্শ</a><a href="https://github.com/sabbir019109307/Chakrir-Khobor" target="_blank" rel="noopener">GitHub</a></div></div></div><div class="copyright"><span>© <span id="year"></span> চাকরির খবর। সর্বস্বত্ব সংরক্ষিত।</span><span id="footTag">বাংলাদেশের চাকরির তথ্য এক জায়গায়</span></div></div></footer>
+
+  <div class="quick-dock" aria-label="দ্রুত নেভিগেশন">
+    <nav class="quick-panel" id="quickPanel" aria-label="দ্রুত পেজ লিংক" hidden>
+      <a href="#home" data-bn="🏠 হোমে যান" data-en="🏠 Home">🏠 হোমে যান</a>
+      <a href="#deadlineTitle" data-bn="⏳ আবেদনের শেষ সময়" data-en="⏳ Closing deadlines">⏳ আবেদনের শেষ সময়</a>
+      <a href="#newJobsTitle" data-bn="🆕 নতুন চাকরি" data-en="🆕 New jobs">🆕 নতুন চাকরি</a>
+      <a href="#categories" data-bn="🧭 ৮ বিভাগ" data-en="🧭 8 divisions">🧭 ৮ বিভাগ</a>
+      <a href="#jobs" data-bn="📋 সব চাকরি" data-en="📋 All jobs">📋 সব চাকরি</a>
+      <a href="#examUpdates" data-bn="🗓️ পরীক্ষা ও ফলাফল" data-en="🗓️ Exams & results">🗓️ পরীক্ষা ও ফলাফল</a>
+      <a href="#guides" data-bn="📚 ক্যারিয়ার গাইড" data-en="📚 Career guide">📚 ক্যারিয়ার গাইড</a>
+      <a href="#safety" data-bn="🛡️ তথ্যের উৎস" data-en="🛡️ Sources & safety">🛡️ তথ্যের উৎস</a>
+      <a href="#pageEnd" data-bn="⬇️ পেজের একদম নিচে" data-en="⬇️ Bottom of page">⬇️ পেজের একদম নিচে</a>
+    </nav>
+    <button class="quick-dock-btn top" id="backToTop" type="button" aria-label="উপরে যান" title="উপরে যান" hidden>↑</button>
+    <button class="quick-dock-btn" id="quickMenuToggle" type="button" aria-label="দ্রুত মেনু খুলুন" aria-expanded="false" aria-controls="quickPanel" title="দ্রুত মেনু">☰</button>
+  </div>
   <script>
     const $=id=>document.getElementById(id);let language='bn',activeFilter='all',activeDivision='',searchTerm='';
     const translations={
@@ -348,6 +376,14 @@
     loadBpscUpdates();
     setInterval(loadAutomaticJobs,5*60*1000);
     setInterval(loadBpscUpdates,30*60*1000);
+
+    // Quick navigation: jump to page sections without long scrolling.
+    const quickToggle=$('quickMenuToggle'),quickPanel=$('quickPanel'),backToTop=$('backToTop');
+    quickToggle.addEventListener('click',()=>{const open=quickPanel.hidden;quickPanel.hidden=!open;quickToggle.setAttribute('aria-expanded',String(open));quickToggle.setAttribute('aria-label',open?'দ্রুত মেনু বন্ধ করুন':'দ্রুত মেনু খুলুন');quickToggle.textContent=open?'×':'☰';});
+    quickPanel.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{quickPanel.hidden=true;quickToggle.setAttribute('aria-expanded','false');quickToggle.textContent='☰';}));
+    window.addEventListener('scroll',()=>{backToTop.hidden=window.scrollY<350;},{passive:true});
+    backToTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+
 
   </script>
 </body>
