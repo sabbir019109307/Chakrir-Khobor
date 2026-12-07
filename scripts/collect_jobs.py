@@ -118,6 +118,8 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
             source_url = str(job.get("application_site_url") or "").strip()
             if not source_url.startswith(("https://", "http://")) or not same_source(source_url):
                 source_url = "https://alljobs.teletalk.com.bd/"
+            elif source_url.startswith("http://"):
+                source_url = "https://" + source_url[len("http://"): ]
             published_raw = str(job.get("published_date") or job.get("publish_date") or job.get("created_at") or "")
             published = parse_date(published_raw) if published_raw else None
             key = "teletalk-" + job_id
