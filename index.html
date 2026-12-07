@@ -347,8 +347,8 @@
       try{
         const url=new URL(value);
         const host=url.hostname.toLowerCase();
-        const trusted=host==='teletalk.com.bd'||host.endsWith('.teletalk.com.bd')||host==='erecruitment.bcc.gov.bd'||host==='bcc.gov.bd';
-        return url.protocol==='https:'&&trusted&&!url.username&&!url.password;
+        const official=host==='teletalk.com.bd'||host.endsWith('.teletalk.com.bd')||host==='erecruitment.bcc.gov.bd'||host==='bcc.gov.bd';
+        return url.protocol==='https:'&&(official||verifiedCompany===true)&&!url.username&&!url.password;
       }catch{return false;}
     }
     function jobCard(job,showCountdown=false){
