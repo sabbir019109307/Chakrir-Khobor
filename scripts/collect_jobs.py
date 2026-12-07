@@ -708,6 +708,12 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
             context,
             re.I,
         )
+        if not deadline_match:
+            deadline_match = re.search(
+                r"(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
+                context,
+                re.I,
+            )
         if deadline_match:
             raw_date = deadline_match.group(1)
             deadline = parse_english_date(raw_date) or parse_english_date(
@@ -785,6 +791,12 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
             context,
             re.I,
         )
+        if not deadline_match:
+            deadline_match = re.search(
+                r"(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
+                context,
+                re.I,
+            )
         deadline = None
         if deadline_match:
             raw_date = deadline_match.group(1)
