@@ -86,7 +86,7 @@
     $('langBtn').addEventListener('click',()=>setLang(language==='bn'?'en':'bn'));$('menuBtn').addEventListener('click',()=>$('navlinks').classList.toggle('open'));document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>$('navlinks').classList.remove('open')));
     function applyFilter(f){activeFilter=f;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.jobfilter===f));$('emptyTitle').textContent=translations[language].emptyTitle;$('emptyDesc').textContent=translations[language].emptyDesc;renderAutomaticJobs();}
     document.querySelectorAll('[data-jobfilter]').forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.jobfilter)));
-    document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;applyFilter(f==='government'||f==='private'?f:'all');$('jobs').scrollIntoView({behavior:'smooth'});}));
+    document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;applyFilter(f);$('jobs').scrollIntoView({behavior:'smooth'});}));
     $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('jobs').scrollIntoView({behavior:'smooth'});applyFilter($('typeSelect').value);searchTerm=$('keyword').value.trim().toLocaleLowerCase();renderAutomaticJobs();});
     $('today').textContent=new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date());$('year').textContent=new Date().getFullYear();$('statSaved').textContent=localStorage.getItem('chakri-saved-count')||'০';
     const JOBS_URL='./jobs.json';
