@@ -602,7 +602,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
             except requests.RequestException:
                 continue
             for match in re.finditer(
-                r"""(?i)(?:https?://[^"'\\s<>]+|["'](?:/|\\.\\./)[^"'\\s<>]*(?:api|job)[^"'\\s<>]*["'])""",
+                r"""(?i)(?:https?://[^"'\s<>]+|["'](?:/|\\.\\./)[^"'\s<>]*(?:api|job)[^"'\s<>]*["'])""",
                 script_text,
             ):
                 candidate = match.group(0).strip("\\"' ")
