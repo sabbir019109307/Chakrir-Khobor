@@ -504,7 +504,7 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
 
 
 BPSC_PAGES = {
-    "exam-notices": "https://bpsc.gov.bd/pages/exam-notices",
+    "notification-circulars": "https://bpsc.gov.bd/pages/notification-circulars",
     "notices": "https://bpsc.gov.bd/pages/notices",
 }
 UPDATES_OUTPUT = Path("updates.json")
