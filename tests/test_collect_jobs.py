@@ -171,6 +171,7 @@ class CollectorSafetyTests(unittest.TestCase):
             <a href="/careers/26-nov-26/executive-finance-accounts/">
               Executive - Finance &amp; Accounts
             </a>
+            <a href="/careers/26-nov-26/executive-finance-accounts/apply/">Apply now</a>
             <p>Head Office, Dhaka Full-time 2 openings 24 days left 31 Dec 2026</p>
           </article>
           <article>
@@ -182,6 +183,7 @@ class CollectorSafetyTests(unittest.TestCase):
         found = {}
         count = collect_jobs.collect_pulsetech_jobs(found, date(2026, 12, 8))
         self.assertEqual(count, 1)
+        self.assertEqual(set(found), {"pulsetech-executive-finance-accounts"})
         job = found["pulsetech-executive-finance-accounts"]
         self.assertEqual(job["category"], "private")
         self.assertEqual(job["organization"], "PulseTech")
