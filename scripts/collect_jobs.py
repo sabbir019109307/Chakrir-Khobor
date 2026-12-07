@@ -605,7 +605,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
                 r"""(?i)(?:https?://[^"'\s<>]+|["'](?:/|\\.\\./)[^"'\s<>]*(?:api|job)[^"'\s<>]*["'])""",
                 script_text,
             ):
-                candidate = match.group(0).strip("\\"' ")
+                candidate = match.group(0).strip(chr(34) + chr(39) + " ")
                 if re.search(r"api|jobs?", candidate, re.I) and candidate not in js_candidates:
                     js_candidates.append(candidate[:300])
             if len(js_candidates) >= 40:
