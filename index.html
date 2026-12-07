@@ -212,6 +212,14 @@
     .sort-control select{max-width:190px;border:1px solid #dce8df;border-radius:9px;background:#fff;padding:7px 10px;color:#385447}
     @media(max-width:520px){.results-toolbar{align-items:stretch}.sort-control{justify-content:space-between}.sort-control select{flex:1;max-width:none}}
 
+    .more-jobs{margin-top:18px;border:1px solid #dcebe1;border-radius:14px;background:#f8fcf9;padding:0 15px}
+    .more-jobs[hidden]{display:none}
+    .more-jobs summary{cursor:pointer;list-style:none;text-align:center;padding:14px 8px;color:#087b55;font-weight:700}
+    .more-jobs summary::-webkit-details-marker{display:none}
+    .more-jobs summary:after{content:'⌄';margin-left:8px;font-size:18px}
+    .more-jobs[open] summary:after{content:'⌃'}
+    .more-jobs .job-list{padding:0 0 15px}
+
     /* Floating quick navigation for long pages */
     .quick-dock{position:fixed;right:18px;bottom:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
     .quick-dock-btn{width:50px;height:50px;border:0;border-radius:50%;display:grid;place-items:center;background:#087b55;color:#fff;font-size:22px;font-weight:700;box-shadow:0 8px 24px rgba(5,70,45,.28);cursor:pointer}
@@ -286,6 +294,7 @@
       <div class="feed-status" id="feedStatus" role="status">চাকরির তথ্য স্বয়ংক্রিয়ভাবে আপডেট হচ্ছে…</div>
       <div class="empty" id="emptyState"><div class="empty-icon">📋</div><h3 id="emptyTitle">চাকরির বিজ্ঞপ্তি শিগগিরই আসছে</h3><p id="emptyDesc">যাচাই করা নিয়োগ বিজ্ঞপ্তি প্রকাশ শুরু হলে এখানে দেখতে পাবেন।</p><small id="emptyNote">ভুল বা পুরোনো বিজ্ঞপ্তি এড়াতে প্রতিটি পোস্টের তথ্য যাচাই করে প্রকাশ করা হবে।</small></div>
       <div id="jobList" class="job-list" hidden></div>
+      <details id="moreJobsDetails" class="more-jobs" hidden><summary id="moreJobsSummary">আরও চাকরি দেখুন</summary><div id="moreJobList" class="job-list"></div></details>
     </div></section>
     <section id="examUpdates" class="jobs-area"><div class="wrap"><div class="section-head"><div><h2 data-bn="পরীক্ষা ও ফলাফলের আপডেট" data-en="Exam and result updates">পরীক্ষা ও ফলাফলের আপডেট</h2><p data-bn="বাংলাদেশ সরকারি কর্ম কমিশনের অফিসিয়াল পরীক্ষার নোটিশ ও ফলাফল" data-en="Official exam notices and results from Bangladesh Public Service Commission">বাংলাদেশ সরকারি কর্ম কমিশনের অফিসিয়াল পরীক্ষার নোটিশ ও ফলাফল</p></div><a class="viewall" href="https://bpsc.gov.bd/pages/notices" target="_blank" rel="noopener noreferrer">BPSC ↗</a></div><div id="bpscUpdatesList" class="priority-list"></div><div class="empty" id="bpscUpdatesEmpty"><div class="empty-icon">📢</div><h3 data-bn="নতুন পরীক্ষার আপডেট পাওয়া যায়নি" data-en="No new exam updates found">নতুন পরীক্ষার আপডেট পাওয়া যায়নি</h3><p data-bn="নতুন নোটিশ এলে এখানে দেখানো হবে। সর্বশেষ তথ্যের জন্য BPSC-এর অফিসিয়াল সাইট দেখুন।" data-en="New notices will appear here. Visit the official BPSC website for the latest information.">নতুন নোটিশ এলে এখানে দেখানো হবে। সর্বশেষ তথ্যের জন্য BPSC-এর অফিসিয়াল সাইট দেখুন।</p></div><p class="feed-status" id="bpscUpdateStatus" role="status" data-bn="BPSC-এর অফিসিয়াল উৎস থেকে আপডেট সংগ্রহ করা হয়।" data-en="Updates are collected from the official BPSC source.">BPSC-এর অফিসিয়াল উৎস থেকে আপডেট সংগ্রহ করা হয়।</p></div></section>
     <section id="guides"><div class="wrap"><div class="section-head"><div><h2 id="guideTitle">চাকরিপ্রার্থীদের জন্য সহায়িকা</h2><p id="guideDesc">আবেদন থেকে প্রস্তুতি—প্রয়োজনীয় কিছু পরামর্শ</p></div></div><div class="guides">
@@ -379,8 +388,13 @@
        $('resultCount').textContent=(language==='bn'?'পাওয়া গেছে: ':'Found: ')+list.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices');
       ['dhaka','chattogram','rajshahi','khulna','barishal','sylhet','rangpur','mymensingh'].forEach(key=>{const node=$('count-'+key);if(node)node.textContent=valid.filter(j=>j.division===key).length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি চাকরি':' jobs');});
       $('statGov').textContent=valid.filter(j=>j.category==='government').length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statPrivate').textContent=valid.filter(j=>j.category==='private').length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statExam').textContent=bpscUpdates.length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statSaved').textContent=saved.length.toLocaleString(language==='bn'?'bn-BD':'en-US');
-      $('jobList').innerHTML=list.slice(0,50).map(j=>jobCard(j,!!dateValue(j.deadline))).join('');
+      $('jobList').innerHTML=list.slice(0,5).map(j=>jobCard(j,!!dateValue(j.deadline))).join('');
       $('jobList').hidden=list.length===0;$('emptyState').hidden=list.length>0;
+      const remaining=list.slice(5);
+      $('moreJobList').innerHTML=remaining.map(j=>jobCard(j,!!dateValue(j.deadline))).join('');
+      $('moreJobsDetails').hidden=remaining.length===0;
+      $('moreJobsDetails').open=false;
+      $('moreJobsSummary').textContent=language==='bn'?'আরও '+remaining.length.toLocaleString('bn-BD')+'টি চাকরি দেখুন':'View '+remaining.length.toLocaleString('en-US')+' more jobs';
       if(!list.length){$('emptyTitle').textContent=language==='bn'?'কোনো চাকরি পাওয়া যায়নি':'No jobs found';$('emptyDesc').textContent=activeDivision?(language==='bn'?'এই বিভাগে বর্তমানে নির্দিষ্ট অবস্থানসহ কোনো চাকরি পাওয়া যায়নি। সব বিভাগ দেখুন অথবা পরে আবার চেষ্টা করুন।':'No jobs with an explicitly identified location in this division yet. View all divisions or check again later.'):(language==='bn'?'অন্য শব্দ দিয়ে খুঁজুন অথবা অন্য বিভাগ নির্বাচন করুন।':'Try another keyword or choose a different category.');}
       if(list.length){$('emptyTitle').textContent=language==='bn'?'স্বয়ংক্রিয়ভাবে পাওয়া বিজ্ঞপ্তি':'Automatically collected notices';$('emptyDesc').textContent=language==='bn'?'মূল উৎসের লিংকসহ বিজ্ঞপ্তি দেখুন। আবেদন করার আগে মূল বিজ্ঞপ্তি যাচাই করুন।':'Notices with source links. Verify the original circular before applying.';}
     }
