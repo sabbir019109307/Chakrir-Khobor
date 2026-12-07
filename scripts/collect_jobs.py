@@ -63,8 +63,20 @@ def fetch_soup(url: str) -> BeautifulSoup:
 
 
 def same_source(url: str) -> bool:
-    parsed = urlparse(url)
-    return parsed.scheme in ("http", "https") and parsed.netloc.endswith("teletalk.com.bd")
+    """Accept only real Teletalk hosts, not lookalike suffixes or credential URLs."""
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        port = parsed.port
+    except ValueError:
+        return False
+    if parsed.scheme not in ("http", "https") or parsed.username or parsed.password:
+        return False
+    if not (host == "teletalk.com.bd" or host.endswith(".teletalk.com.bd")):
+        return False
+    return (parsed.scheme == "https" and port in (None, 443)) or (
+        parsed.scheme == "http" and port in (None, 80)
+    )
 
 
 
@@ -295,10 +307,14 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
             if deadline and deadline < today:
                 continue
             source_url = str(job.get("application_site_url") or "").strip()
-            if not source_url.startswith(("https://", "http://")) or not same_source(source_url):
-                source_url = "https://alljobs.teletalk.com.bd/"
-            elif source_url.startswith("http://"):
-                source_url = "https://" + source_url[len("http://"): ]
+            if not same_source(source_url):
+                source_url = BASE + "/"
+            else:
+                parsed_source = urlparse(source_url)
+                # Upgrade official HTTP links to HTTPS and discard any default port.
+                source_url = parsed_source._replace(
+                    scheme="https", netloc=parsed_source.hostname
+                ).geturl()
             published_raw = str(job.get("published_date") or job.get("publish_date") or job.get("created_at") or "")
             published = parse_date(published_raw) if published_raw else None
             if published and published > today:
