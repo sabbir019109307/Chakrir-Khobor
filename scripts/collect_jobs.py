@@ -552,13 +552,42 @@ def parse_english_date(value: str):
 
 def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
     """Collect active vacancies from BRAC's official careers listing."""
-    response = requests.get(
+    # BRAC's careers page may return a JS-oriented shell to bot-like user agents.
+    # Try the indexed listing first, then a keyword-search fallback, without bypassing TLS.
+    listing_urls = (
         BRAC_JOBS_URL,
-        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
-        timeout=40,
+        "https://careers.brac.net/jobs?job_search=2026",
     )
-    response.raise_for_status()
-    soup = BeautifulSoup(response.text, "html.parser")
+    response = None
+    soup = None
+    attempts = []
+    browser_headers = {
+        **HEADERS,
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Referer": "https://careers.brac.net/",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "en-US,en;q=0.9,bn;q=0.8",
+    }
+    for listing_url in listing_urls:
+        candidate_response = requests.get(
+            listing_url, headers=browser_headers, timeout=40
+        )
+        candidate_response.raise_for_status()
+        candidate_soup = BeautifulSoup(candidate_response.text, "html.parser")
+        anchor_count = len(candidate_soup.find_all("a", href=True))
+        attempts.append({
+            "url": listing_url,
+            "status": candidate_response.status_code,
+            "html_bytes": len(candidate_response.content),
+            "anchors": anchor_count,
+        })
+        response, soup = candidate_response, candidate_soup
+        if anchor_count:
+            break
     matches = 0
     seen = set()
     for anchor in soup.find_all("a", href=True):
@@ -637,9 +666,10 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
         matches += 1
 
     DEBUG_INFO["brac_careers"] = {
-        "status": response.status_code,
-        "anchors": len(soup.find_all("a", href=True)),
+        "status": response.status_code if response else None,
+        "anchors": len(soup.find_all("a", href=True)) if soup else 0,
         "matched_active_jobs": matches,
+        "attempts": attempts,
     }
     print(f"DEBUG BRAC careers anchors={len(soup.find_all('a', href=True))} matched={matches}")
     return matches
