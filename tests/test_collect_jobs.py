@@ -15,6 +15,14 @@ class FakeResponse:
     def json(self):
         return self.payload
 
+    @property
+    def text(self):
+        return self.payload
+
+    @property
+    def content(self):
+        return self.payload.encode("utf-8")
+
 
 class CollectorSafetyTests(unittest.TestCase):
     def test_teletalk_host_validation_rejects_lookalikes(self):
@@ -88,6 +96,56 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertIsNone(found["teletalk-123"]["published_at"])
         self.assertIsNone(found["teletalk-124"]["deadline"])
         mocked_get.assert_called_once()
+
+
+    def test_brac_source_validation_is_exact(self):
+        self.assertTrue(collect_jobs.same_brac_source(
+            "https://careers.brac.net/jobs/sample-role-123"
+        ))
+        self.assertFalse(collect_jobs.same_brac_source(
+            "https://careers.brac.net.attacker.example/jobs/sample-role"
+        ))
+        self.assertFalse(collect_jobs.same_brac_source(
+            "http://careers.brac.net/jobs/sample-role"
+        ))
+        self.assertFalse(collect_jobs.same_brac_source(
+            "https://careers.brac.net/"
+        ))
+
+    def test_english_date_parser(self):
+        self.assertEqual(
+            collect_jobs.parse_english_date("Dec 15, 2026"),
+            date(2026, 12, 15),
+        )
+        self.assertEqual(
+            collect_jobs.parse_english_date("December 15, 2026"),
+            date(2026, 12, 15),
+        )
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_brac_collector_adds_private_job_and_skips_expired(self, mocked_get):
+        mocked_get.return_value = FakeResponse("""
+        <html><body><table>
+          <tr><th>Job Title</th><th>Location</th><th>Deadline</th></tr>
+          <tr><td><a href="/jobs/data-manager-123">Data Manager</a></td>
+              <td>Mymensingh</td><td>Dec 15, 2026</td></tr>
+          <tr><td><a href="/jobs/expired-role-122">Expired Role</a></td>
+              <td>Dhaka</td><td>Dec 01, 2026</td></tr>
+        </table></body></html>
+        """)
+        found = {}
+        count = collect_jobs.collect_brac_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        self.assertEqual(set(found), {"brac-data-manager-123"})
+        job = found["brac-data-manager-123"]
+        self.assertEqual(job["category"], "private")
+        self.assertEqual(job["organization"], "BRAC")
+        self.assertEqual(job["division"], "mymensingh")
+        self.assertEqual(job["deadline"], "2026-12-15")
+        self.assertEqual(
+            job["source_url"],
+            "https://careers.brac.net/jobs/data-manager-123",
+        )
 
 
 if __name__ == "__main__":
