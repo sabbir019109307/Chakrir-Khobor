@@ -909,6 +909,46 @@ def collect_bpsc_updates(today: date) -> list[dict]:
     return sorted(updates.values(), key=lambda item: item.get("published_at") or "", reverse=True)[:100]
 
 
+def previous_job_is_current(item: dict, today: date, max_age_days: int = 14) -> bool:
+    """Keep previously verified jobs during temporary source outages, but never past expiry."""
+    deadline_raw = str(item.get("deadline") or "").strip()
+    if deadline_raw:
+        try:
+            return date.fromisoformat(deadline_raw[:10]) >= today
+        except ValueError:
+            return False
+
+    seen_raw = item.get("collected_at") or item.get("first_seen")
+    if not seen_raw:
+        return False
+    try:
+        seen = datetime.fromisoformat(str(seen_raw).replace("Z", "+00:00"))
+        if seen.tzinfo is None:
+            seen = seen.replace(tzinfo=timezone.utc)
+        return today - seen.astimezone(timezone.utc).date() <= timedelta(days=max_age_days)
+    except (TypeError, ValueError):
+        return False
+
+
+def preserve_unseen_active_private_jobs(
+    found: dict[str, dict], previous: list[dict], today: date
+) -> int:
+    """Do not erase active employer vacancies just because a careers page is temporarily empty."""
+    preserved = 0
+    for item in previous:
+        job_id = item.get("id")
+        if (
+            not job_id
+            or job_id in found
+            or item.get("category") != "private"
+            or not previous_job_is_current(item, today)
+        ):
+            continue
+        found[job_id] = dict(item)
+        preserved += 1
+    return preserved
+
+
 def main() -> None:
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc)
@@ -946,6 +986,12 @@ def main() -> None:
         except (OSError, json.JSONDecodeError):
             previous_updates = []
         bpsc_updates = previous_updates
+
+    # Preserve active private vacancies when a source temporarily returns an empty page
+    # or fails (for example, a JS-rendered careers page or a TLS outage).
+    preserved_private = preserve_unseen_active_private_jobs(found, previous, today)
+    if preserved_private:
+        print(f"Preserved {preserved_private} previously collected active private jobs.")
 
     # Never erase a working feed just because every upstream job source failed
     # or temporarily returned an empty response.
