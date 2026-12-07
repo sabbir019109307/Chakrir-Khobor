@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-07T23:11:46.662040+00:00",
+  "updated_at": "2026-12-07T23:12:39.175231+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
-  "count": 34,
+  "count": 33,
   "jobs": [
     {
       "id": "pulsetech-executive-finance-accounts",
@@ -11,26 +11,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.309891+00:00",
-      "first_seen": "2026-12-07T23:11:46.662040+00:00",
-      "new_until": "2026-12-14T23:11:46.662040+00:00"
-    },
-    {
-      "id": "pulsetech-apply",
-      "title": "Apply now",
-      "organization": "PulseTech",
-      "category": "private",
-      "division": "dhaka",
-      "published_at": null,
-      "deadline": "2026-12-31",
-      "source_name": "PulseTech Careers (official)",
-      "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/apply/",
-      "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.313639+00:00",
+      "collected_at": "2026-12-07T23:12:45.804254+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -41,11 +26,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.311642+00:00",
+      "collected_at": "2026-12-07T23:12:45.804438+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -56,11 +41,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-07T23:11:53.311853+00:00",
+      "collected_at": "2026-12-07T23:12:45.804577+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -71,11 +56,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.312038+00:00",
+      "collected_at": "2026-12-07T23:12:45.804702+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -86,11 +71,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.312219+00:00",
+      "collected_at": "2026-12-07T23:12:45.804820+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -101,11 +86,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.312385+00:00",
+      "collected_at": "2026-12-07T23:12:45.804932+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -116,11 +101,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.312542+00:00",
+      "collected_at": "2026-12-07T23:12:45.805036+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -131,11 +116,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.312700+00:00",
+      "collected_at": "2026-12-07T23:12:45.805153+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -146,11 +131,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.312856+00:00",
+      "collected_at": "2026-12-07T23:12:45.805264+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -161,11 +146,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.313014+00:00",
+      "collected_at": "2026-12-07T23:12:45.805376+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -176,11 +161,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.313195+00:00",
+      "collected_at": "2026-12-07T23:12:45.805495+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -191,11 +176,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.313378+00:00",
+      "collected_at": "2026-12-07T23:12:45.805615+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -206,11 +191,11 @@
       "category": "private",
       "division": "dhaka",
       "published_at": null,
-      "deadline": null,
+      "deadline": "2026-12-31",
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://www.pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-07T23:11:53.313531+00:00",
+      "collected_at": "2026-12-07T23:12:45.805725+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -226,7 +211,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15647",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960133+00:00",
+      "collected_at": "2026-12-07T23:12:40.464639+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -242,7 +227,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15646",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960188+00:00",
+      "collected_at": "2026-12-07T23:12:40.464678+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -258,7 +243,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15645",
       "vacancy": "07",
-      "collected_at": "2026-12-07T23:11:47.960213+00:00",
+      "collected_at": "2026-12-07T23:12:40.464697+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -274,7 +259,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15644",
       "vacancy": "02",
-      "collected_at": "2026-12-07T23:11:47.960245+00:00",
+      "collected_at": "2026-12-07T23:12:40.464721+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -290,7 +275,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15643",
       "vacancy": "10",
-      "collected_at": "2026-12-07T23:11:47.960266+00:00",
+      "collected_at": "2026-12-07T23:12:40.464745+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -306,7 +291,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15642",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960285+00:00",
+      "collected_at": "2026-12-07T23:12:40.464759+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -322,7 +307,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15641",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960305+00:00",
+      "collected_at": "2026-12-07T23:12:40.464775+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -338,7 +323,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15640",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960324+00:00",
+      "collected_at": "2026-12-07T23:12:40.464793+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -354,7 +339,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15639",
       "vacancy": "03",
-      "collected_at": "2026-12-07T23:11:47.960343+00:00",
+      "collected_at": "2026-12-07T23:12:40.464806+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -370,7 +355,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15638",
       "vacancy": "04",
-      "collected_at": "2026-12-07T23:11:47.960360+00:00",
+      "collected_at": "2026-12-07T23:12:40.464819+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -386,7 +371,7 @@
       "source_url": "https://sylvat.teletalk.com.bd/",
       "job_code": "15637",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960387+00:00",
+      "collected_at": "2026-12-07T23:12:40.464841+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -402,7 +387,7 @@
       "source_url": "https://sylvat.teletalk.com.bd/",
       "job_code": "15636",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960406+00:00",
+      "collected_at": "2026-12-07T23:12:40.464856+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -418,7 +403,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15635",
       "vacancy": "76",
-      "collected_at": "2026-12-07T23:11:47.960453+00:00",
+      "collected_at": "2026-12-07T23:12:40.464895+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -434,7 +419,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15634",
       "vacancy": "01",
-      "collected_at": "2026-12-07T23:11:47.960490+00:00",
+      "collected_at": "2026-12-07T23:12:40.464923+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -450,7 +435,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15633",
       "vacancy": "02",
-      "collected_at": "2026-12-07T23:11:47.960522+00:00",
+      "collected_at": "2026-12-07T23:12:40.464948+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -466,7 +451,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15632",
       "vacancy": "288",
-      "collected_at": "2026-12-07T23:11:47.960558+00:00",
+      "collected_at": "2026-12-07T23:12:40.464974+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -482,7 +467,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15631",
       "vacancy": "12",
-      "collected_at": "2026-12-07T23:11:47.960591+00:00",
+      "collected_at": "2026-12-07T23:12:40.465000+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -498,7 +483,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15630",
       "vacancy": "54",
-      "collected_at": "2026-12-07T23:11:47.960630+00:00",
+      "collected_at": "2026-12-07T23:12:40.465029+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -514,7 +499,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15629",
       "vacancy": "23",
-      "collected_at": "2026-12-07T23:11:47.960665+00:00",
+      "collected_at": "2026-12-07T23:12:40.465054+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -530,7 +515,7 @@
       "source_url": "https://ndr.teletalk.com.bd/",
       "job_code": "15628",
       "vacancy": "20",
-      "collected_at": "2026-12-07T23:11:47.960700+00:00",
+      "collected_at": "2026-12-07T23:12:40.465081+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     }
@@ -647,7 +632,7 @@
     "pulsetech_careers": {
       "status": 200,
       "anchors": 70,
-      "matched_active_jobs": 26
+      "matched_active_jobs": 13
     },
     "bpsc_updates": {
       "notification-circulars": {
