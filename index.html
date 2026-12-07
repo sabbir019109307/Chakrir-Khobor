@@ -197,7 +197,12 @@
     .trust-card p{font-size:14px;line-height:1.75;color:#718078;margin:0}
     .coverage-note{margin:16px 0 0;padding:13px 15px;background:#fff8e9;border:1px solid #f2e3bd;border-radius:12px;color:#785b25;font-size:13px;line-height:1.65}
     @media(max-width:760px){.trust-grid{grid-template-columns:1fr}.trust-section{padding:38px 0}.trust-card{padding:17px}}
-</style>
+.results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:11px 14px;background:#f7faf8;border:1px solid #e6eee8;border-radius:12px;color:#53665b;font-size:14px}
+    .results-toolbar strong{color:#1d4935}
+    .sort-control{display:flex;align-items:center;gap:8px}
+    .sort-control select{max-width:190px;border:1px solid #dce8df;border-radius:9px;background:#fff;padding:7px 10px;color:#385447}
+    @media(max-width:520px){.results-toolbar{align-items:stretch}.sort-control{justify-content:space-between}.sort-control select{flex:1;max-width:none}}
+  </style>
 </head>
 <body>
   <div class="topline"><div class="wrap"><span id="topText">বাংলাদেশের চাকরির নির্ভরযোগ্য তথ্য এক জায়গায়</span><span id="today"></span></div></div>
@@ -249,6 +254,7 @@
     </div></section>
     <section class="jobs-area" id="jobs"><div class="wrap"><div class="section-head"><div><h2 id="jobsTitle">সর্বশেষ চাকরির বিজ্ঞপ্তি</h2><p id="jobsDesc">নতুন প্রকাশিত নিয়োগ বিজ্ঞপ্তিগুলো এখানে দেখুন</p></div><a class="viewall" href="#jobs" id="viewAll">সব চাকরি দেখুন →</a></div>
       <div class="filters" style="margin-bottom:18px"><button class="filter active" data-jobfilter="all" id="filterAll">সব চাকরি</button><button class="filter" data-jobfilter="government" id="filterGov">সরকারি</button><button class="filter" data-jobfilter="private" id="filterPrivate">বেসরকারি</button><button class="filter" data-jobfilter="saved" id="filterSaved">🔖 সংরক্ষিত</button></div>
+      <div class="results-toolbar"><strong id="resultCount" aria-live="polite">চাকরি খুঁজুন</strong><label class="sort-control"><span data-bn="সাজান:" data-en="Sort:">সাজান:</span> <select id="sortJobs" aria-label="Sort jobs"><option value="latest" data-bn="নতুন আগে" data-en="Newest first">নতুন আগে</option><option value="deadline" data-bn="শেষ তারিখ আগে" data-en="Deadline soonest">শেষ তারিখ আগে</option><option value="title" data-bn="পদের নাম অনুযায়ী" data-en="Job title">পদের নাম অনুযায়ী</option></select></label></div>
       <div class="feed-status" id="feedStatus" role="status">চাকরির তথ্য স্বয়ংক্রিয়ভাবে আপডেট হচ্ছে…</div>
       <div class="empty" id="emptyState"><div class="empty-icon">📋</div><h3 id="emptyTitle">চাকরির বিজ্ঞপ্তি শিগগিরই আসছে</h3><p id="emptyDesc">যাচাই করা নিয়োগ বিজ্ঞপ্তি প্রকাশ শুরু হলে এখানে দেখতে পাবেন।</p><small id="emptyNote">ভুল বা পুরোনো বিজ্ঞপ্তি এড়াতে প্রতিটি পোস্টের তথ্য যাচাই করে প্রকাশ করা হবে।</small></div>
       <div id="jobList" class="job-list" hidden></div>
@@ -275,13 +281,15 @@
     document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.filter;applyFilter(f);$('jobs').scrollIntoView({behavior:'smooth'});}));
     document.querySelectorAll('[data-division]').forEach(b=>b.addEventListener('click',()=>{activeDivision=b.dataset.division;activeFilter='all';searchTerm='';$('keyword').value='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.jobfilter==='all'));renderAutomaticJobs();$('jobs').scrollIntoView({behavior:'smooth'});}));
     $('clearDivision').addEventListener('click',()=>{activeDivision='';document.querySelectorAll('[data-division]').forEach(x=>x.classList.remove('active'));renderAutomaticJobs();$('jobs').scrollIntoView({behavior:'smooth'});});
-    $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('jobs').scrollIntoView({behavior:'smooth'});applyFilter($('typeSelect').value);searchTerm=$('keyword').value.trim().toLocaleLowerCase();renderAutomaticJobs();});
-    $('today').textContent=new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date());$('year').textContent=new Date().getFullYear();$('statSaved').textContent=localStorage.getItem('chakri-saved-count')||'০';
+    $('searchForm').addEventListener('submit',e=>{e.preventDefault();$('jobs').scrollIntoView({behavior:'smooth'});applyFilter($('typeSelect').value);searchTerm=normaliseText($('keyword').value);renderAutomaticJobs();});
+     $('sortJobs').addEventListener('change',e=>{activeSort=e.target.value;renderAutomaticJobs();});
+    $('today').textContent=new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date());$('year').textContent=new Date().getFullYear();$('statSaved').textContent=savedJobIds().length.toLocaleString(language==='bn'?'bn-BD':'en-US');
     const JOBS_URL='./jobs.json';
-    let allJobs=[],feedUpdatedAt=null;
+    let allJobs=[],feedUpdatedAt=null,activeSort='latest';
     const savedJobIds=()=>{try{return JSON.parse(localStorage.getItem('chakri-saved-jobs')||'[]')}catch{return []}};
     const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const dateValue=value=>{if(!value)return null;const d=new Date(value);return Number.isNaN(d.getTime())?null:d;};
+     const normaliseText=value=>String(value??'').toLocaleLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\u200c\u200d]/g,'').replace(/\s+/g,' ').trim();
     const fmtDate=value=>{const d=dateValue(value);return d?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(d):(language==='bn'?'তারিখ পাওয়া যায়নি':'Date unavailable');};
     const timeLeft=value=>{const d=dateValue(value);if(!d)return '';const ms=d.getTime()-Date.now();if(ms<=0)return language==='bn'?'আবেদনের সময় শেষ':'Application closed';const days=Math.floor(ms/86400000),hours=Math.floor((ms%86400000)/3600000);return language==='bn'?(days>0?days+' দিন '+hours+' ঘণ্টা বাকি':hours+' ঘণ্টা বাকি'):(days>0?days+'d '+hours+'h left':hours+'h left');};
     function updateFeedStatus(){const updated=dateValue(feedUpdatedAt);$('feedStatus').textContent=(language==='bn'?'সর্বশেষ আপডেট: ':'Last updated: ')+(updated?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(updated):'—')+' · '+allJobs.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices')+' · '+(language==='bn'?'প্রতি ৬ ঘণ্টায় সংগ্রহ':'Collected every 6 hours');}
@@ -306,7 +314,9 @@
       const selectedJobs=activeDivision?valid.filter(j=>j.division===activeDivision):valid;
       $('divisionStatus').hidden=!activeDivision;
       if(activeDivision){$('divisionStatusText').textContent=(language==='bn'?'নির্বাচিত বিভাগ: ':'Selected division: ')+((language==='bn'?divisionNames[activeDivision]:activeDivision)||activeDivision);$('divisionResultCount').textContent=selectedJobs.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি চাকরি':' jobs');}
-      const list=valid.filter(j=>{const id=j.id||j.job_code||j.source_url;const hay=(String(j.title||'')+' '+String(j.organization||'')+' '+String(j.category||'')).toLocaleLowerCase();const categoryOk=activeFilter==='all'||(activeFilter==='saved'?saved.includes(id):activeFilter==='government'?j.category==='government':activeFilter==='private'?j.category==='private':activeFilter==='bank'?/bank|ব্যাংক/.test(hay):activeFilter==='ngo'?/ngo|এনজিও|foundation|ফাউন্ডেশন/.test(hay):activeFilter==='teaching'?/teacher|শিক্ষক|প্রভাষক|lecturer|শিক্ষা/.test(hay):activeFilter==='health'?/health|স্বাস্থ্য|চিকিৎসা|nurse|নার্স/.test(hay):activeFilter==='it'?/computer|কম্পিউটার|software|আইটি|প্রোগ্রামার/.test(hay):activeFilter==='other'?!(/bank|ব্যাংক|ngo|এনজিও|foundation|ফাউন্ডেশন|teacher|শিক্ষক|প্রভাষক|lecturer|শিক্ষা|health|স্বাস্থ্য|চিকিৎসা|nurse|নার্স|computer|কম্পিউটার|software|আইটি|প্রোগ্রামার/.test(hay)):true);const divisionOk=!activeDivision||j.division===activeDivision;return categoryOk&&divisionOk&&(!searchTerm||hay.includes(searchTerm));});
+      const list=valid.filter(j=>{const id=j.id||j.job_code||j.source_url;const hay=normaliseText([j.title,j.organization,j.category,j.division,j.source_name,j.job_code,j.vacancy].join(' '));const categoryOk=activeFilter==='all'||(activeFilter==='saved'?saved.includes(id):activeFilter==='government'?j.category==='government':activeFilter==='private'?j.category==='private':activeFilter==='bank'?/bank|ব্যাংক/.test(hay):activeFilter==='ngo'?/ngo|এনজিও|foundation|ফাউন্ডেশন/.test(hay):activeFilter==='teaching'?/teacher|শিক্ষক|প্রভাষক|lecturer|শিক্ষা/.test(hay):activeFilter==='health'?/health|স্বাস্থ্য|চিকিৎসা|nurse|নার্স/.test(hay):activeFilter==='it'?/computer|কম্পিউটার|software|আইটি|প্রোগ্রামার/.test(hay):activeFilter==='other'?!(/bank|ব্যাংক|ngo|এনজিও|foundation|ফাউন্ডেশন|teacher|শিক্ষক|প্রভাষক|lecturer|শিক্ষা|health|স্বাস্থ্য|চিকিৎসা|nurse|নার্স|computer|কম্পিউটার|software|আইটি|প্রোগ্রামার/.test(hay)):true);const divisionOk=!activeDivision||j.division===activeDivision;return categoryOk&&divisionOk&&(!searchTerm||hay.includes(normaliseText(searchTerm)));});
+       list.sort((a,b)=>{const da=dateValue(a.deadline)?.getTime()||Infinity,db=dateValue(b.deadline)?.getTime()||Infinity;const ta=(dateValue(a.published_at)||dateValue(a.first_seen)||dateValue(a.collected_at))?.getTime()||0,tb=(dateValue(b.published_at)||dateValue(b.first_seen)||dateValue(b.collected_at))?.getTime()||0;if(activeSort==='deadline')return da-db;if(activeSort==='title')return String(a.title||'').localeCompare(String(b.title||''),'bn');return tb-ta;});
+       $('resultCount').textContent=(language==='bn'?'পাওয়া গেছে: ':'Found: ')+list.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices');
       ['dhaka','chattogram','rajshahi','khulna','barishal','sylhet','rangpur','mymensingh'].forEach(key=>{const node=$('count-'+key);if(node)node.textContent=valid.filter(j=>j.division===key).length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি চাকরি':' jobs');});
       $('statGov').textContent=valid.filter(j=>j.category==='government').length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statPrivate').textContent=valid.filter(j=>j.category==='private').length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statExam').textContent=valid.filter(j=>['exam','result','exam_result'].includes(String(j.category||'').toLowerCase())).length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statSaved').textContent=saved.length.toLocaleString(language==='bn'?'bn-BD':'en-US');
       $('jobList').innerHTML=list.slice(0,50).map(j=>jobCard(j,!!dateValue(j.deadline))).join('');
@@ -316,7 +326,7 @@
     }
     async function loadAutomaticJobs(){
       try{const response=await fetch(JOBS_URL+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('Job feed unavailable');const data=await response.json();allJobs=Array.isArray(data.jobs)?data.jobs:[];feedUpdatedAt=data.updated_at||null;updateFeedStatus();renderAutomaticJobs();}
-      catch(error){console.warn('Automatic job feed could not be loaded:',error);}
+      catch(error){console.warn('Automatic job feed could not be loaded:',error);$('feedStatus').textContent=language==='bn'?'চাকরির তথ্য এখন লোড হচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।':'Job data could not be loaded. Please try again shortly.';}
     }
     document.addEventListener('click',e=>{const btn=e.target.closest('[data-save-job]');if(!btn)return;const id=btn.dataset.saveJob;let saved=savedJobIds();saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.setItem('chakri-saved-jobs',JSON.stringify(saved));$('statSaved').textContent=saved.length.toLocaleString(language==='bn'?'bn-BD':'en-US');renderAutomaticJobs();});
     const originalApplyFilter=applyFilter;
