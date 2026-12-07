@@ -579,11 +579,21 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
         candidate_response.raise_for_status()
         candidate_soup = BeautifulSoup(candidate_response.text, "html.parser")
         anchor_count = len(candidate_soup.find_all("a", href=True))
+        script_sources = [
+            urljoin(listing_url, script.get("src"))
+            for script in candidate_soup.find_all("script", src=True)
+        ]
+        form_actions = [
+            urljoin(listing_url, form.get("action") or listing_url)
+            for form in candidate_soup.find_all("form")
+        ]
         attempts.append({
             "url": listing_url,
             "status": candidate_response.status_code,
             "html_bytes": len(candidate_response.content),
             "anchors": anchor_count,
+            "script_sources": script_sources[:20],
+            "form_actions": form_actions[:10],
         })
         response, soup = candidate_response, candidate_soup
         if anchor_count:
