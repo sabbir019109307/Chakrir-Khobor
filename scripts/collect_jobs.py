@@ -18,7 +18,8 @@ from bs4 import BeautifulSoup
 BASE = "https://alljobs.teletalk.com.bd"
 JOBS_URL = BASE + "/jobs?keyword=&orgid=1&posted=YES"
 NOTICE_URL = BASE + "/general-notices"
-OUTPUT = Path("jobs.json")\nDEBUG_INFO: dict[str, dict] = {}
+OUTPUT = Path("jobs.json")
+DEBUG_INFO: dict[str, dict] = {}
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbir019109307/Chakrir-Khobor)",
     "Accept": "text/html,application/xhtml+xml",
@@ -55,7 +56,9 @@ def parse_date(text: str):
 def fetch_soup(url: str) -> BeautifulSoup:
     response = requests.get(url, headers=HEADERS, timeout=40)
     response.raise_for_status()
-    return BeautifulSoup(response.text, "html.parser")
+    soup = BeautifulSoup(response.text, "html.parser")
+    DEBUG_INFO[url] = {"status": response.status_code, "html_bytes": len(response.content), "anchors": len(soup.find_all("a", href=True)), "headings": len(soup.find_all(["h1", "h2", "h3", "h4", "h5"])), "job_codes": len(JOB_ID_RE.findall(response.text)), "page_title": clean(soup.title.get_text(" ", strip=True)) if soup.title else None}
+    return soup
 
 
 def same_source(url: str) -> bool:
@@ -232,6 +235,7 @@ def main() -> None:
         "count": len(jobs),
         "jobs": jobs[:150],
         "errors": errors,
+        "diagnostics": DEBUG_INFO,
         "note": (
             "Automatically collected from Teletalk Alljobs. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
