@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 BASE = "https://alljobs.teletalk.com.bd"
 JOBS_URL = BASE + "/jobs?keyword=&orgid=1&posted=YES"
 NOTICE_URL = BASE + "/general-notices"
-OUTPUT = Path("jobs.json")
+OUTPUT = Path("jobs.json")\nDEBUG_INFO: dict[str, dict] = {}
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbir019109307/Chakrir-Khobor)",
     "Accept": "text/html,application/xhtml+xml",
