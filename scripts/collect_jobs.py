@@ -278,6 +278,8 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
         "html_bytes": len(response.content),
         "anchors": len(soup.find_all("a", href=True)),
         "page_title": clean(soup.title.get_text(" ", strip=True)) if soup.title else None,
+        "anchor_samples": [{"text": clean(a.get_text(" ", strip=True))[:100], "href": a.get("href")} for a in soup.find_all("a", href=True)[:30]],
+        "script_sources": [x.get("src") for x in soup.find_all("script", src=True)],
     }
     matches = 0
     for anchor in soup.find_all("a", href=True):
