@@ -1,8 +1,9 @@
 {
-  "updated_at": "2026-12-07T07:55:56.886816+00:00",
-  "source": "https://alljobs.teletalk.com.bd/general-notices",
+  "updated_at": "2026-12-07T07:58:25.864377+00:00",
+  "source": "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1&posted=YES",
   "source_name": "Teletalk Alljobs",
   "count": 0,
   "jobs": [],
-  "note": "Automated public-notice collection. Verify the original source before applying. A missing deadline means the source card did not expose a reliably parseable date."
+  "errors": [],
+  "note": "Automatically collected from Teletalk Alljobs. Always open the original source and verify application status and deadline before applying. Unknown deadlines are not guessed."
 }
