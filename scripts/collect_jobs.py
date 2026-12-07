@@ -52,6 +52,8 @@ def fetch(url: str) -> str:
 def main() -> None:
     html = fetch(NOTICE_URL)
     soup = BeautifulSoup(html, "html.parser")
+    all_links = soup.find_all("a", href=True)
+    print(f"DEBUG html_bytes={len(html.encode('utf-8'))} anchors={len(all_links)} headings={len(soup.find_all(['h1','h2','h3','h4']))}")
     today = datetime.now(timezone.utc).date()
     cutoff = today - timedelta(days=45)
     found: dict[str, dict] = {}
@@ -61,8 +63,8 @@ def main() -> None:
         previous = []
     previous_by_id = {item.get("id"): item for item in previous if item.get("id")}
 
-    # Teletalk labels each notice with a "View Notice" link. Walk up the
-    # nearest content container to associate the title, organization and date.
+    # Teletalk's rendered page may expose cards in HTML with nested headings.
+    # Include all card text, since link labels can be empty/icon-only.
     for link in soup.find_all("a", href=True):
         label = " ".join(link.get_text(" ", strip=True).split())
         if not re.search(r"view\s+notice|বিজ্ঞপ্তি দেখুন|দেখুন", label, re.I):
@@ -131,6 +133,7 @@ def main() -> None:
             "collected_at": datetime.now(timezone.utc).isoformat(),
         }
 
+    print(f"DEBUG matched_recruitment_notices={len(found)}")
     jobs = sorted(
         found.values(),
         key=lambda item: item.get("published_at") or "0000-00-00",
