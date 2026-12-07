@@ -1,4 +1,4 @@
-const CACHE_NAME='chakrir-khobor-shell-v7';
+const CACHE_NAME='chakrir-khobor-shell-v8';
 const SHELL=['./','./index.html','./manifest.json?v=3','./favicon.svg','./app-icon.svg','./app-icon-192.png','./app-icon-512.png','./app-icon-512-maskable.png','./app-icon-192.png?v=3','./app-icon-512.png?v=3','./app-icon-512-maskable.png?v=3','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await Promise.allSettled(SHELL.map(path=>cache.add(path)));}));});
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
@@ -10,7 +10,7 @@ self.addEventListener('fetch',event=>{
   event.respondWith(fetch(request).then(response=>{if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put('./index.html',copy));}return response;}).catch(()=>caches.match('./index.html')));
   return;
  }
- if(/\\.(json|xml)$/i.test(url.pathname))return;
+ if(/\.(json|xml)$/i.test(url.pathname))return;
  event.respondWith(fetch(request).then(response=>{
   if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}
   return response;
