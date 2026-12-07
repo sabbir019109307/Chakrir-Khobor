@@ -113,6 +113,43 @@ class CollectorSafetyTests(unittest.TestCase):
             "https://careers.brac.net/"
         ))
 
+    def test_preserves_previous_private_jobs_until_deadline(self):
+        active = {
+            "id": "pulsetech-active",
+            "category": "private",
+            "deadline": "2026-12-31",
+            "source_name": "PulseTech Careers (official)",
+        }
+        expired = {
+            "id": "pulsetech-expired",
+            "category": "private",
+            "deadline": "2026-12-01",
+            "source_name": "PulseTech Careers (official)",
+        }
+        found = {}
+        count = collect_jobs.preserve_unseen_active_private_jobs(
+            found, [active, expired], date(2026, 12, 8)
+        )
+        self.assertEqual(count, 1)
+        self.assertEqual(set(found), {"pulsetech-active"})
+
+    def test_preserves_undated_private_jobs_only_for_limited_time(self):
+        recent = {
+            "id": "recent-undated",
+            "category": "private",
+            "collected_at": "2026-12-01T00:00:00+00:00",
+        }
+        old = {
+            "id": "old-undated",
+            "category": "private",
+            "collected_at": "2026-10-01T00:00:00+00:00",
+        }
+        found = {}
+        collect_jobs.preserve_unseen_active_private_jobs(
+            found, [recent, old], date(2026, 12, 8)
+        )
+        self.assertEqual(set(found), {"recent-undated"})
+
     def test_english_date_parser(self):
         self.assertEqual(
             collect_jobs.parse_english_date("Dec 15, 2026"),
