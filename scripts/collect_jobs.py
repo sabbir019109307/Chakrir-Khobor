@@ -519,6 +519,132 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
 
 
 
+BRAC_JOBS_URL = "https://careers.brac.net/jobs?job_search="
+BRAC_HOST = "careers.brac.net"
+
+
+def same_brac_source(url: str) -> bool:
+    """Accept only HTTPS job-detail URLs on BRAC's official careers host."""
+    try:
+        parsed = urlparse(url)
+        return (
+            parsed.scheme == "https"
+            and parsed.hostname == BRAC_HOST
+            and not parsed.username
+            and not parsed.password
+            and parsed.port in (None, 443)
+            and parsed.path.startswith("/jobs/")
+        )
+    except ValueError:
+        return False
+
+
+def parse_english_date(value: str):
+    """Parse explicit English dates shown by an employer career page."""
+    value = clean(str(value or ""))
+    for pattern in ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y"):
+        try:
+            return datetime.strptime(value, pattern).date()
+        except ValueError:
+            continue
+    return None
+
+
+def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
+    """Collect active vacancies from BRAC's official careers listing."""
+    response = requests.get(
+        BRAC_JOBS_URL,
+        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+        timeout=40,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.text, "html.parser")
+    matches = 0
+    seen = set()
+    for anchor in soup.find_all("a", href=True):
+        source_url = urljoin(BRAC_JOBS_URL, anchor["href"])
+        if not same_brac_source(source_url):
+            continue
+        source_url = source_url.split("#", 1)[0]
+        if source_url in seen:
+            continue
+        seen.add(source_url)
+        title = clean(anchor.get_text(" ", strip=True))
+        if not title or len(title) < 3 or len(title) > 240:
+            continue
+
+        row = anchor.find_parent("tr")
+        context_node = row or anchor
+        if row:
+            cells = [clean(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"])]
+        else:
+            cells = []
+            for _ in range(5):
+                if context_node.parent is None:
+                    break
+                context_node = context_node.parent
+                candidate = clean(context_node.get_text(" ", strip=True))
+                if title in candidate and len(candidate) < 1200:
+                    cells = [candidate]
+                    break
+        context = clean(context_node.get_text(" ", strip=True))
+        if not context:
+            context = title
+
+        deadline = None
+        for value in cells[2:] + [context]:
+            match = re.search(
+                r"(?:Last Date of Application|Deadline|Apply by)?\\s*:?\\s*"
+                r"([A-Za-z]{3,9}\\s+\\d{1,2},\\s+20\\d{2})",
+                value,
+                re.I,
+            )
+            if match:
+                deadline = parse_english_date(match.group(1))
+                if deadline:
+                    break
+        if deadline and deadline < today:
+            continue
+
+        location = cells[1] if len(cells) > 1 else ""
+        published = None
+        published_match = re.search(
+            r"Date Posted\\s*:?\\s*([A-Za-z]{3,9}\\s+\\d{1,2},\\s+20\\d{2})",
+            context,
+            re.I,
+        )
+        if published_match:
+            published = parse_english_date(published_match.group(1))
+            if published and published > today:
+                published = None
+
+        key = "brac-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url.rstrip("/").split("/")[-1]).strip("-")
+        if not key or key == "brac-":
+            continue
+        found[key] = {
+            "id": key,
+            "title": title[:240],
+            "organization": "BRAC",
+            "category": "private",
+            "division": infer_division(location),
+            "published_at": published.isoformat() if published else None,
+            "deadline": deadline.isoformat() if deadline else None,
+            "source_name": "BRAC Careers (official)",
+            "source_url": source_url,
+            "location": location[:240],
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        }
+        matches += 1
+
+    DEBUG_INFO["brac_careers"] = {
+        "status": response.status_code,
+        "anchors": len(soup.find_all("a", href=True)),
+        "matched_active_jobs": matches,
+    }
+    print(f"DEBUG BRAC careers anchors={len(soup.find_all('a', href=True))} matched={matches}")
+    return matches
+
+
 BPSC_PAGES = {
     "notification-circulars": "https://bpsc.gov.bd/pages/notification-circulars",
     "notices": "https://bpsc.gov.bd/pages/notices",
@@ -601,6 +727,7 @@ def main() -> None:
         ("live jobs", collect_live_jobs),
         ("recruitment notices", collect_recruitment_notices),
         ("BCC e-recruitment notices", collect_bcc_notices),
+        ("BRAC private careers", collect_brac_jobs),
     ):
         try:
             collector(found, today)
@@ -653,7 +780,7 @@ def main() -> None:
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
-            "Automatically collected from official Teletalk Alljobs and BCC e-Recruitment notices where available. Always open the original source "
+            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment and BRAC Careers where available. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
