@@ -82,6 +82,67 @@ def nearest_card(node, marker: str):
     return best
 
 
+def collect_api_jobs(found: dict[str, dict], today: date) -> int:
+    """Use Teletalk's published-jobs JSON API; the public HTML is a JS shell in CI."""
+    endpoint = BASE + "/api/v1/published-jobs/search"
+    total = 0
+    # Empty search returns the broadest set where supported; fallback terms widen coverage.
+    for keyword in ("", "নিয়োগ", "job", "assistant", "অফিস"):
+        response = requests.get(
+            endpoint,
+            params={"searchKeyword": keyword},
+            headers={**HEADERS, "Accept": "application/json"},
+            timeout=40,
+        )
+        response.raise_for_status()
+        try:
+            payload = response.json()
+        except ValueError:
+            print(f"WARNING API keyword={keyword!r} did not return JSON")
+            continue
+        records = payload.get("govtJobs", []) if isinstance(payload, dict) else []
+        if not isinstance(records, list):
+            continue
+        for job in records:
+            if not isinstance(job, dict):
+                continue
+            job_id = str(job.get("job_primary_id") or "").strip()
+            title = clean(str(job.get("job_title_bn") or job.get("job_title") or ""))
+            org = clean(str(job.get("org_name_bn") or job.get("org_name") or ""))
+            if not job_id or not title:
+                continue
+            deadline_raw = str(job.get("deadline_date") or "").strip()
+            deadline = parse_date(deadline_raw) if deadline_raw else None
+            if deadline and deadline < today:
+                continue
+            source_url = str(job.get("application_site_url") or "").strip()
+            if not source_url.startswith(("https://", "http://")) or not same_source(source_url):
+                source_url = "https://alljobs.teletalk.com.bd/"
+            published_raw = str(job.get("published_date") or job.get("publish_date") or job.get("created_at") or "")
+            published = parse_date(published_raw) if published_raw else None
+            key = "teletalk-" + job_id
+            found[key] = {
+                "id": key,
+                "title": title[:240],
+                "organization": org[:140],
+                "category": "government",
+                "published_at": published.isoformat() if published else None,
+                "deadline": deadline.isoformat() if deadline else None,
+                "source_name": "Teletalk Alljobs",
+                "source_url": source_url,
+                "job_code": job_id,
+                "vacancy": job.get("vacancy"),
+                "collected_at": datetime.now(timezone.utc).isoformat(),
+            }
+        total = len(found)
+        print(f"DEBUG API keyword={keyword!r} records={len(records)} collected_total={total}")
+        # Empty keyword usually gives the whole published list; don't make needless calls.
+        if keyword == "" and records:
+            break
+    DEBUG_INFO["teletalk_api"] = {"endpoint": endpoint, "unique_jobs": total}
+    return total
+
+
 def collect_live_jobs(found: dict[str, dict], today: date) -> int:
     soup = fetch_soup(JOBS_URL)
     matches = 0
@@ -208,6 +269,7 @@ def main() -> None:
 
     errors = []
     for label, collector in (
+        ("published jobs API", collect_api_jobs),
         ("live jobs", collect_live_jobs),
         ("recruitment notices", collect_recruitment_notices),
     ):
@@ -230,7 +292,7 @@ def main() -> None:
     jobs.sort(key=lambda item: item.get("published_at") or item.get("first_seen") or "", reverse=True)
     payload = {
         "updated_at": now.isoformat(),
-        "source": JOBS_URL,
+        "source": BASE + "/api/v1/published-jobs/search",
         "source_name": "Teletalk Alljobs",
         "count": len(jobs),
         "jobs": jobs[:150],
