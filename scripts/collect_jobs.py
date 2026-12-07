@@ -587,6 +587,29 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
             urljoin(listing_url, form.get("action") or listing_url)
             for form in candidate_soup.find_all("form")
         ]
+        js_candidates = []
+        # BRAC's Next.js listing is rendered client-side. Inspect its own
+        # first-party chunks for documented API routes before attempting any API.
+        for script_url in script_sources[:20]:
+            try:
+                script_response = requests.get(
+                    script_url,
+                    headers={**browser_headers, "Accept": "*/*"},
+                    timeout=20,
+                )
+                script_response.raise_for_status()
+                script_text = script_response.text
+            except requests.RequestException:
+                continue
+            for match in re.finditer(
+                r"""(?i)(?:https?://[^"'\\s<>]+|["'](?:/|\\.\\./)[^"'\\s<>]*(?:api|job)[^"'\\s<>]*["'])""",
+                script_text,
+            ):
+                candidate = match.group(0).strip("\\"' ")
+                if re.search(r"api|jobs?", candidate, re.I) and candidate not in js_candidates:
+                    js_candidates.append(candidate[:300])
+            if len(js_candidates) >= 40:
+                break
         attempts.append({
             "url": listing_url,
             "status": candidate_response.status_code,
@@ -594,6 +617,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
             "anchors": anchor_count,
             "script_sources": script_sources[:20],
             "form_actions": form_actions[:10],
+            "js_api_candidates": js_candidates[:40],
         })
         response, soup = candidate_response, candidate_soup
         if anchor_count:
@@ -801,18 +825,32 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
 
 def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
     """Collect active vacancies from RMG Sustainability Council's official career page."""
-    response = requests.get(
-        RSC_CAREERS_URL,
-        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
-        timeout=40,
-    )
-    response.raise_for_status()
+    response = None
+    last_error = None
+    # Try the canonical and www hostnames with normal certificate validation.
+    for careers_url in (RSC_CAREERS_URL, "https://www.rsc-bd.org/career/"):
+        try:
+            candidate = requests.get(
+                careers_url,
+                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=40,
+            )
+            candidate.raise_for_status()
+            final_host = (urlparse(candidate.url).hostname or "").lower().rstrip(".")
+            if final_host not in {"rsc-bd.org", "www.rsc-bd.org"}:
+                raise ValueError("RSC careers redirected outside the official host")
+            response = candidate
+            break
+        except requests.RequestException as exc:
+            last_error = exc
+    if response is None:
+        raise last_error or RuntimeError("RSC careers page unavailable")
     soup = BeautifulSoup(response.text, "html.parser")
     matches = 0
     seen = set()
     for anchor in soup.find_all("a", href=True):
-        source_url = urljoin(RSC_CAREERS_URL, anchor["href"]).split("#", 1)[0]
-        if not same_employer_job_url(source_url, "rsc-bd.org", "/"):
+        source_url = urljoin(response.url, anchor["href"]).split("#", 1)[0]
+        if not same_employer_job_url(source_url, "rsc-bd.org", "/") and not same_employer_job_url(source_url, "www.rsc-bd.org", "/"):
             continue
         if urlparse(source_url).path.rstrip("/") in {"/", "/career"} or source_url in seen:
             continue
