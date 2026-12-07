@@ -1,0 +1,10 @@
+{
+  "name": "চাকরির খবর",
+  "short_name": "চাকরির খবর",
+  "description": "বাংলাদেশের চাকরির বিজ্ঞপ্তি ও CV অনুযায়ী চাকরির অ্যালার্ট",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f8f5",
+  "theme_color": "#087b55"
+}
