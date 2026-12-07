@@ -622,6 +622,10 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
         response, soup = candidate_response, candidate_soup
         if anchor_count:
             break
+    # Emit compact diagnostics so the next scheduled run reveals which
+    # first-party BRAC routes the official page itself references.
+    print("DEBUG BRAC scripts=" + json.dumps(attempts[-1].get("script_sources", [])[:12]))
+    print("DEBUG BRAC route_candidates=" + json.dumps(attempts[-1].get("js_api_candidates", [])[:40]))
     matches = 0
     seen = set()
     for anchor in soup.find_all("a", href=True):
@@ -830,12 +834,27 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
     # Try the canonical and www hostnames with normal certificate validation.
     for careers_url in (RSC_CAREERS_URL, "https://www.rsc-bd.org/career/"):
         try:
-            candidate = requests.get(
-                careers_url,
-                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
-                timeout=40,
-            )
-            candidate.raise_for_status()
+            try:
+                candidate = requests.get(
+                    careers_url,
+                    headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                    timeout=40,
+                )
+                candidate.raise_for_status()
+            except requests.exceptions.SSLError:
+                # Keep certificate verification enabled, but retry with the
+                # Ubuntu runner's maintained system CA bundle if certifi lacks
+                # an intermediate/root used by the official RSC host.
+                system_ca = Path("/etc/ssl/certs/ca-certificates.crt")
+                if not system_ca.is_file():
+                    raise
+                candidate = requests.get(
+                    careers_url,
+                    headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                    timeout=40,
+                    verify=str(system_ca),
+                )
+                candidate.raise_for_status()
             final_url = getattr(candidate, "url", careers_url)
             final_host = (urlparse(final_url).hostname or "").lower().rstrip(".")
             if final_host not in {"rsc-bd.org", "www.rsc-bd.org"}:
