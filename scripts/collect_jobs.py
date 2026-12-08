@@ -1983,6 +1983,23 @@ def main() -> None:
 
     jobs = []
     for item in found.values():
+        location_context = " ".join(
+            clean(str(item.get(key) or ""))
+            for key in ("location", "workplace", "district")
+            if clean(str(item.get(key) or ""))
+        )
+        district_context = location_context or " ".join(
+            clean(str(item.get(key) or ""))
+            for key in ("title", "organization")
+            if clean(str(item.get(key) or ""))
+        )
+        districts = item.get("districts")
+        if not isinstance(districts, list) or not districts:
+            districts = infer_districts(district_context)
+        item["districts"] = districts
+        item["district"] = districts[0] if len(districts) == 1 else None
+        if not item.get("location") and len(districts) == 1:
+            item["location"] = DISTRICT_LABELS.get(districts[0], districts[0].title())
         old = previous_by_id.get(item["id"], {})
         first_seen = old.get("first_seen") or now.isoformat()
         item["first_seen"] = first_seen
