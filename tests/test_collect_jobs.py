@@ -188,6 +188,32 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(jobs[0]["title"], "OSH Training Program Specialist")
         self.assertEqual(jobs[0]["source_url"], "https://rsc-bd.org/career/osh-specialist/")
 
+    def test_rsc_text_block_listing_ignores_navigation_and_stops_after_vacancies(self):
+        html = """
+        <html><body>
+          <nav><a href="/about-us/">About Us</a><a href="/governance/">Governance</a></nav>
+          <section>
+            <h2>Job Title</h2><h2>Location</h2><h2>Deadline</h2>
+            <h3>OSH Training Program Specialist</h3>
+            <p>Anywhere in Bangladesh</p><p>10 December 2026</p>
+            <h3>Senior Officer - HR</h3>
+            <p>Anywhere in Bangladesh</p><p>10 December 2026</p>
+            <h3>Junior Engineer - Electrical Safety</h3>
+            <p>Chattogram, Dhaka</p><p>25 December 2026</p>
+          </section>
+          <section><h2>Life at RSC</h2><p>Make Safety Happen</p></section>
+        </body></html>
+        """
+        soup = collect_jobs.BeautifulSoup(html, "html.parser")
+        jobs = collect_jobs.parse_rsc_career_table(soup, date(2026, 12, 8))
+        self.assertEqual(len(jobs), 3)
+        self.assertEqual(
+            [job["title"] for job in jobs],
+            ["OSH Training Program Specialist", "Senior Officer - HR", "Junior Engineer - Electrical Safety"],
+        )
+        self.assertEqual(jobs[2]["division"], "chattogram")
+        self.assertTrue(all(job["source_url"] == collect_jobs.RSC_CAREERS_URL for job in jobs))
+
     @patch("scripts.collect_jobs.requests.get")
     def test_brac_collector_retries_keyword_listing_when_first_response_is_empty(self, mocked_get):
         mocked_get.side_effect = [
