@@ -292,6 +292,30 @@
     .footlinks a:hover{color:#ffe09a}
     @media(prefers-reduced-motion:reduce){.guide,.cta a,.category{transition:none!important}.guide:hover,.cta a:hover,.category:hover{transform:none!important}}
 
+
+    /* Mobile viewport repair: keep every section inside the device width */
+    html,body{width:100%;max-width:100%;overflow-x:clip}
+    .wrap{width:calc(100% - 40px);max-width:1160px;margin-left:auto;margin-right:auto}
+    header,.topline,main,footer,.hero,.jobs-area{width:100%;max-width:100%;min-width:0}
+    main .wrap,header .wrap,footer .wrap,.topline .wrap{min-width:0}
+    img,video,iframe{max-width:100%}
+    .hero-grid,.stats,.categories,.priority-grid,.guides,.footgrid{min-width:0}
+    .hero-grid>* ,.stats>* ,.categories>* ,.priority-grid>* ,.guides>* ,.footgrid>*{min-width:0}
+    .priority-job,.job-card,.job-item{min-width:0;overflow-wrap:anywhere}
+    @media(max-width:520px){
+      .wrap{width:calc(100% - 26px)}
+      .nav{gap:8px}
+      .brand{gap:7px;font-size:18px;letter-spacing:-.2px}
+      .navright{gap:5px;min-width:0}
+      .install-app{padding:6px 8px;gap:4px;font-size:12px;min-height:36px}
+      .lang,.menu-btn{padding:8px 9px}
+    }
+    @media(max-width:390px){
+      #installAppBtn>span:not(.install-icon){display:none}
+      #installAppBtn{width:36px;min-width:36px;justify-content:center;padding:6px}
+      .brand{font-size:17px}
+    }
+
 </style>
 </head>
 <body>
