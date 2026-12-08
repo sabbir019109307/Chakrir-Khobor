@@ -102,7 +102,7 @@ class CollectorSafetyTests(unittest.TestCase):
     def test_brac_collector_uses_searchable_official_listing(self):
         self.assertEqual(
             collect_jobs.BRAC_JOBS_URL,
-            "https://careers.brac.net/jobs?search=2026",
+            "https://careers.brac.net/jobs?job_search=Brac",
         )
 
     def test_brac_source_validation_is_exact(self):
@@ -266,6 +266,45 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(job["category"], "private")
         self.assertEqual(job["deadline"], "2026-12-10")
         self.assertIsNone(job["division"])
+
+
+    @patch("scripts.collect_jobs.render_official_page")
+    @patch("scripts.collect_jobs.requests.get")
+    def test_brac_collector_uses_browser_fallback_for_javascript_listing(self, mocked_get, mocked_render):
+        mocked_get.return_value = FakeResponse("<html><body><div id='__next'></div></body></html>")
+        mocked_render.return_value = ("""
+        <html><body><table>
+          <tr><td><a href="/jobs/field-officer-999">Field Officer</a></td>
+              <td>Mymensingh</td><td>Dec 18, 2026</td></tr>
+        </table></body></html>
+        """, "https://careers.brac.net/jobs?job_search=Brac")
+        found = {}
+        count = collect_jobs.collect_brac_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        job = found["brac-field-officer-999"]
+        self.assertEqual(job["category"], "private")
+        self.assertEqual(job["division"], "mymensingh")
+        self.assertEqual(job["deadline"], "2026-12-18")
+        mocked_render.assert_called_once()
+
+    @patch("scripts.collect_jobs.render_official_page")
+    @patch("scripts.collect_jobs.requests.get")
+    def test_rsc_collector_uses_browser_fallback_without_disabling_tls(self, mocked_get, mocked_render):
+        mocked_get.side_effect = collect_jobs.requests.exceptions.SSLError("certificate validation failed")
+        mocked_render.return_value = ("""
+        <html><body><table>
+          <tr><td><a href="/career/osh-specialist/">OSH Training Program Specialist</a></td>
+              <td>Anywhere in Bangladesh</td><td>10 December 2026</td></tr>
+        </table></body></html>
+        """, "https://rsc-bd.org/career/")
+        found = {}
+        count = collect_jobs.collect_rsc_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        job = found["rsc-osh-specialist"]
+        self.assertEqual(job["category"], "private")
+        self.assertEqual(job["deadline"], "2026-12-10")
+        self.assertEqual(job["source_url"], "https://rsc-bd.org/career/osh-specialist/")
+        mocked_render.assert_called_once()
 
 
 if __name__ == "__main__":
