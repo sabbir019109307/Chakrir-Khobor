@@ -15,6 +15,49 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+
+def render_official_page(url: str, allowed_hosts: set[str]) -> tuple[str, str]:
+    """Render a first-party careers page when its vacancy list is JavaScript-driven.
+
+    Chromium keeps normal certificate validation enabled. Redirects outside the
+    explicitly allowed employer host list are rejected before returned HTML is used.
+    """
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        raise RuntimeError("Playwright is not installed for browser-rendered careers pages") from exc
+
+    browser_headers = {
+        **HEADERS,
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+    }
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        try:
+            context = browser.new_context(
+                user_agent=browser_headers["User-Agent"],
+                locale="en-US",
+                timezone_id="Asia/Dhaka",
+            )
+            page = context.new_page()
+            page.set_default_navigation_timeout(45000)
+            page.goto(url, wait_until="domcontentloaded")
+            # Give client-side lists time to hydrate and insert vacancy links.
+            page.wait_for_timeout(3500)
+            final_url = page.url
+            parsed = urlparse(final_url)
+            host = (parsed.hostname or "").lower().rstrip(".")
+            if parsed.scheme != "https" or host not in allowed_hosts:
+                raise ValueError("Rendered careers page redirected outside the approved HTTPS host")
+            html = page.content()
+            return html, final_url
+        finally:
+            browser.close()
+
 BASE = "https://alljobs.teletalk.com.bd"
 JOBS_URL = BASE + "/jobs?keyword=&orgid=1&posted=YES"
 NOTICE_URL = BASE + "/general-notices"
@@ -519,7 +562,7 @@ def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
 
 
 
-BRAC_JOBS_URL = "https://careers.brac.net/jobs?search=2026"
+BRAC_JOBS_URL = "https://careers.brac.net/jobs?job_search=Brac"
 BRAC_HOST = "careers.brac.net"
 
 
@@ -620,8 +663,38 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
             "js_api_candidates": js_candidates[:40],
         })
         response, soup = candidate_response, candidate_soup
-        if anchor_count:
+        has_job_links = any(
+            same_brac_source(urljoin(listing_url, anchor.get("href", "")))
+            for anchor in candidate_soup.find_all("a", href=True)
+        )
+        if has_job_links:
             break
+    # The live BRAC listing is a Next.js page. Its HTML shell may have navigation
+    # links but no vacancies, so render it in a real browser as a safe fallback.
+    has_job_links = bool(soup and any(
+        same_brac_source(urljoin(BRAC_JOBS_URL, anchor.get("href", "")))
+        for anchor in soup.find_all("a", href=True)
+    ))
+    if not has_job_links:
+        try:
+            rendered_html, rendered_url = render_official_page(BRAC_JOBS_URL, {BRAC_HOST})
+            rendered_soup = BeautifulSoup(rendered_html, "html.parser")
+            rendered_links = [
+                anchor for anchor in rendered_soup.find_all("a", href=True)
+                if same_brac_source(urljoin(rendered_url, anchor.get("href", "")))
+            ]
+            attempts.append({
+                "url": rendered_url,
+                "rendered_with_browser": True,
+                "anchors": len(rendered_soup.find_all("a", href=True)),
+                "job_links": len(rendered_links),
+            })
+            if rendered_links:
+                soup = rendered_soup
+        except Exception as exc:
+            attempts.append({"rendered_with_browser": True, "browser_error": f"{type(exc).__name__}: {exc}"})
+    if not soup:
+        raise RuntimeError("BRAC careers page returned no readable HTML")
     # Emit compact diagnostics so the next scheduled run reveals which
     # first-party BRAC routes the official page itself references.
     print("DEBUG BRAC scripts=" + json.dumps(attempts[-1].get("script_sources", [])[:12]))
@@ -831,30 +904,15 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
     """Collect active vacancies from RMG Sustainability Council's official career page."""
     response = None
     last_error = None
-    # Try the canonical and www hostnames with normal certificate validation.
+    # Try canonical and www hostnames with normal certificate validation.
     for careers_url in (RSC_CAREERS_URL, "https://www.rsc-bd.org/career/"):
         try:
-            try:
-                candidate = requests.get(
-                    careers_url,
-                    headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
-                    timeout=40,
-                )
-                candidate.raise_for_status()
-            except requests.exceptions.SSLError:
-                # Keep certificate verification enabled, but retry with the
-                # Ubuntu runner's maintained system CA bundle if certifi lacks
-                # an intermediate/root used by the official RSC host.
-                system_ca = Path("/etc/ssl/certs/ca-certificates.crt")
-                if not system_ca.is_file():
-                    raise
-                candidate = requests.get(
-                    careers_url,
-                    headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
-                    timeout=40,
-                    verify=str(system_ca),
-                )
-                candidate.raise_for_status()
+            candidate = requests.get(
+                careers_url,
+                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=40,
+            )
+            candidate.raise_for_status()
             final_url = getattr(candidate, "url", careers_url)
             final_host = (urlparse(final_url).hostname or "").lower().rstrip(".")
             if final_host not in {"rsc-bd.org", "www.rsc-bd.org"}:
@@ -863,14 +921,42 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
             break
         except requests.RequestException as exc:
             last_error = exc
-    if response is None:
+
+    base_url = getattr(response, "url", RSC_CAREERS_URL) if response else RSC_CAREERS_URL
+    soup = BeautifulSoup(response.text, "html.parser") if response else None
+    has_job_links = bool(soup and any(
+        (urlparse(urljoin(base_url, anchor.get("href", ""))).path.rstrip("/") not in {"", "/career"})
+        and same_employer_job_url(urljoin(base_url, anchor.get("href", "")), "rsc-bd.org", "/")
+        for anchor in soup.find_all("a", href=True)
+    ))
+    if not has_job_links:
+        # Retry a browser-rendered page if TLS/network or client-side rendering
+        # prevents requests from seeing the public vacancy list. TLS checks remain on.
+        try:
+            rendered_html, rendered_url = render_official_page(
+                RSC_CAREERS_URL, {"rsc-bd.org", "www.rsc-bd.org"}
+            )
+            rendered_soup = BeautifulSoup(rendered_html, "html.parser")
+            if any(
+                same_employer_job_url(urljoin(rendered_url, anchor.get("href", "")), "rsc-bd.org", "/")
+                or same_employer_job_url(urljoin(rendered_url, anchor.get("href", "")), "www.rsc-bd.org", "/")
+                for anchor in rendered_soup.find_all("a", href=True)
+            ):
+                soup = rendered_soup
+                base_url = rendered_url
+        except Exception as exc:
+            DEBUG_INFO["rsc_browser_fallback"] = {"error": f"{type(exc).__name__}: {exc}"}
+
+    if not soup:
         raise last_error or RuntimeError("RSC careers page unavailable")
-    soup = BeautifulSoup(response.text, "html.parser")
     matches = 0
     seen = set()
     for anchor in soup.find_all("a", href=True):
-        source_url = urljoin(getattr(response, "url", RSC_CAREERS_URL), anchor["href"]).split("#", 1)[0]
-        if not same_employer_job_url(source_url, "rsc-bd.org", "/") and not same_employer_job_url(source_url, "www.rsc-bd.org", "/"):
+        source_url = urljoin(base_url, anchor["href"]).split("#", 1)[0]
+        if not (
+            same_employer_job_url(source_url, "rsc-bd.org", "/")
+            or same_employer_job_url(source_url, "www.rsc-bd.org", "/")
+        ):
             continue
         if urlparse(source_url).path.rstrip("/") in {"/", "/career"} or source_url in seen:
             continue
@@ -933,13 +1019,13 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
         }
         matches += 1
     DEBUG_INFO["rsc_careers"] = {
-        "status": response.status_code,
+        "status": response.status_code if response else (200 if soup else None),
         "anchors": len(soup.find_all("a", href=True)),
         "matched_active_jobs": matches,
+        "browser_rendered": bool(soup and base_url != RSC_CAREERS_URL and base_url != "https://www.rsc-bd.org/career/"),
     }
     print(f"DEBUG RSC careers anchors={len(soup.find_all('a', href=True))} matched={matches}")
     return matches
-
 
 BPSC_PAGES = {
     "notification-circulars": "https://bpsc.gov.bd/pages/notification-circulars",
