@@ -1446,6 +1446,190 @@ def collect_fakirgroup_jobs(found: dict[str, dict], today: date) -> int:
     return len(vacancies)
 
 
+ANF_CAREERS_URL = "https://anfintbd.com/careers/"
+
+
+def same_anf_job_url(url: str) -> bool:
+    """Accept only ANF International job pages on its official HTTPS careers path."""
+    try:
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").lower().rstrip(".")
+        if (
+            parsed.scheme != "https"
+            or host not in {"anfintbd.com", "www.anfintbd.com"}
+            or parsed.username
+            or parsed.password
+            or parsed.port not in (None, 443)
+            or parsed.path.rstrip("/") != "/careers"
+        ):
+            return False
+        query = parse_qs(parsed.query, keep_blank_values=True)
+        return any(
+            value.strip().isdigit()
+            for value in query.get("anf_job", [])
+        )
+    except ValueError:
+        return False
+
+
+def parse_anf_job_detail(soup: BeautifulSoup, source_url: str, today: date) -> dict | None:
+    """Extract a role only when the official detail page has a clear title and deadline."""
+    lines = [clean(str(value)) for value in soup.stripped_strings]
+    title = None
+    title_index = None
+    for index, value in enumerate(lines):
+        match = re.match(r"^Apply\s+for\s+(.+)$", value, re.I)
+        if match:
+            title = clean(match.group(1))
+            title_index = index
+            break
+    if not title:
+        for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5"]):
+            value = clean(heading.get_text(" ", strip=True))
+            match = re.match(r"^Apply\s+for\s+(.+)$", value, re.I)
+            if match:
+                title = clean(match.group(1))
+                title_index = next(
+                    (i for i, line in enumerate(lines) if line == value), None
+                )
+                break
+    if not title or not 3 <= len(title) <= 240:
+        return None
+
+    deadline = None
+    deadline_index = None
+    for index, value in enumerate(lines):
+        match = re.search(
+            r"(?:Application\s+Deadline|আবেদনের\s*শেষ\s*তারিখ)\s*:?\s*"
+            r"((?:20\d{2}[-/]\d{1,2}[-/]\d{1,2})|(?:\d{1,2}[-/]\d{1,2}[-/]\d{4}))",
+            value,
+            re.I,
+        )
+        if match:
+            deadline = parse_date(match.group(1))
+            deadline_index = index
+            break
+    if not deadline or deadline < today:
+        return None
+
+    location = None
+    if title_index is not None:
+        # The ANF detail template puts the work area immediately below the title.
+        for candidate in lines[title_index + 1:(deadline_index if deadline_index is not None else title_index + 5)]:
+            value = clean(candidate)
+            if not value or re.match(r"^(application deadline|আবেদনের শেষ তারিখ)\b", value, re.I):
+                continue
+            if value.casefold() in {"careers", "anf international & anf agro bd"}:
+                continue
+            location = value
+            break
+    if not location:
+        for index, value in enumerate(lines[:-1]):
+            if value.casefold().rstrip(":") in {"location", "কর্মস্থল"}:
+                location = lines[index + 1]
+                break
+
+    query = parse_qs(urlparse(source_url).query, keep_blank_values=True)
+    job_id = next(
+        (value.strip() for value in query.get("anf_job", []) if value.strip().isdigit()),
+        "",
+    )
+    if not job_id:
+        return None
+    return {
+        "id": "anf-" + job_id,
+        "title": title[:240],
+        "organization": "ANF International & ANF Agro BD",
+        "category": "private",
+        "division": infer_division(location or ""),
+        "published_at": None,
+        "deadline": deadline.isoformat(),
+        "source_name": "ANF International Careers (official)",
+        "source_url": source_url,
+        "location": location[:240] if location else None,
+        "collected_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def collect_anf_jobs(found: dict[str, dict], today: date) -> int:
+    """Collect active roles from ANF International's official careers page."""
+    response = requests.get(
+        ANF_CAREERS_URL,
+        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+        timeout=40,
+    )
+    response.raise_for_status()
+    final_url = getattr(response, "url", ANF_CAREERS_URL)
+    final_host = (urlparse(final_url).hostname or "").lower().rstrip(".")
+    if final_host not in {"anfintbd.com", "www.anfintbd.com"}:
+        raise ValueError("ANF careers page redirected outside the official host")
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    detail_urls = []
+    for anchor in soup.find_all("a", href=True):
+        source_url = urljoin(ANF_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+        if same_anf_job_url(source_url) and source_url not in detail_urls:
+            detail_urls.append(source_url)
+
+    browser_used = False
+    if not detail_urls:
+        try:
+            rendered_html, rendered_url = render_official_page(
+                ANF_CAREERS_URL, {"anfintbd.com", "www.anfintbd.com"}
+            )
+            rendered_host = (urlparse(rendered_url).hostname or "").lower().rstrip(".")
+            if rendered_host not in {"anfintbd.com", "www.anfintbd.com"}:
+                raise ValueError("Rendered ANF page redirected outside the official host")
+            rendered_soup = BeautifulSoup(rendered_html, "html.parser")
+            for anchor in rendered_soup.find_all("a", href=True):
+                source_url = urljoin(rendered_url, anchor["href"]).split("#", 1)[0]
+                if same_anf_job_url(source_url) and source_url not in detail_urls:
+                    detail_urls.append(source_url)
+            if detail_urls:
+                soup = rendered_soup
+                browser_used = True
+        except Exception as exc:
+            DEBUG_INFO["anf_browser_fallback"] = {
+                "error": f"{type(exc).__name__}: {exc}"
+            }
+
+    matches = 0
+    detail_errors = []
+    for source_url in detail_urls:
+        try:
+            detail_response = requests.get(
+                source_url,
+                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=30,
+            )
+            detail_response.raise_for_status()
+            detail_url = getattr(detail_response, "url", source_url)
+            if not same_anf_job_url(detail_url):
+                raise ValueError("ANF job detail redirected outside the official careers path")
+            detail_soup = BeautifulSoup(detail_response.text, "html.parser")
+            vacancy = parse_anf_job_detail(detail_soup, source_url, today)
+            if vacancy:
+                found[vacancy["id"]] = vacancy
+                matches += 1
+        except Exception as exc:
+            detail_errors.append(f"{source_url}: {type(exc).__name__}: {exc}")
+
+    DEBUG_INFO["anf_careers"] = {
+        "status": response.status_code,
+        "listing_anchors": len(soup.find_all("a", href=True)),
+        "detail_pages_found": len(detail_urls),
+        "matched_active_jobs": matches,
+        "detail_errors": detail_errors,
+        "browser_rendered": browser_used,
+    }
+    print(
+        f"DEBUG ANF careers anchors={len(soup.find_all('a', href=True))} "
+        f"detail_pages={len(detail_urls)} matched={matches} "
+        f"detail_errors={len(detail_errors)}"
+    )
+    return matches
+
+
 def main() -> None:
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc)
@@ -1466,6 +1650,7 @@ def main() -> None:
         ("PulseTech private careers", collect_pulsetech_jobs),
         ("RSC private careers", collect_rsc_jobs),
         ("Fakir Group private careers", collect_fakirgroup_jobs),
+        ("ANF International private careers", collect_anf_jobs),
     ):
         try:
             collector(found, today)
@@ -1524,7 +1709,7 @@ def main() -> None:
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
-            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers and Fakir Group Careers where available. Always open the original source "
+            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers, Fakir Group Careers and ANF International Careers where available. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
