@@ -365,13 +365,20 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
             published = parse_date(published_raw) if published_raw else None
             if published and published > today:
                 published = None
+            location_parts = list(dict.fromkeys(
+                clean(str(job.get(k) or ""))
+                for k in ("district", "district_name", "location", "job_location", "address", "org_address")
+                if clean(str(job.get(k) or ""))
+            ))
+            location_text = ", ".join(location_parts)
             key = "teletalk-" + job_id
             found[key] = {
                 "id": key,
                 "title": title[:240],
                 "organization": org[:140],
                 "category": "government",
-                "division": infer_division(" ".join([title, org, source_url] + [str(job.get(k) or "") for k in ("district", "district_name", "location", "job_location", "address", "org_address")])),
+                "division": infer_division(" ".join(location_parts + [title, org, source_url])),
+                "location": location_text[:240] if location_text else None,
                 "published_at": published.isoformat() if published else None,
                 "deadline": deadline.isoformat() if deadline else None,
                 "source_name": "Teletalk Alljobs",
