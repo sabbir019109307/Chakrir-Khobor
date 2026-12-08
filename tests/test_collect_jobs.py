@@ -45,6 +45,80 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(collect_jobs.parse_date("প্রকাশ: ২০২৬-১২-০৭"), date(2026, 12, 7))
         self.assertIsNone(collect_jobs.parse_date("2026-19-45"))
 
+    def test_district_inference_supports_bangla_and_english_without_guessing_division_only(self):
+        self.assertEqual(
+            collect_jobs.infer_districts("Postal Operator (Mymensingh HO)"),
+            ["mymensingh"],
+        )
+        self.assertEqual(
+            collect_jobs.infer_districts("ময়মনসিংহ প্রধান ডাকঘর"),
+            ["mymensingh"],
+        )
+        self.assertEqual(
+            collect_jobs.infer_districts("Mymensingh and Netrokona Districts"),
+            ["mymensingh", "netrokona"],
+        )
+        self.assertEqual(
+            collect_jobs.infer_districts("Postal Operator (Mymensingh Dvn)"),
+            [],
+        )
+        self.assertEqual(
+            collect_jobs.infer_districts("Anywhere in Bangladesh"),
+            [],
+        )
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_api_searches_beyond_default_page_for_mymensingh_and_neighbouring_districts(self, mocked_get):
+        default_payload = {"govtJobs": []}
+        mymensingh_payload = {
+            "govtJobs": [{
+                "job_primary_id": 15441,
+                "job_title_bn": "ডাক অপারেটর",
+                "job_title_en": "Postal Operator (Mymensingh HO)",
+                "org_name_bn": "Office of the Postmaster General, Central Circle (PMGCC)",
+                "deadline_date": "2026-12-30",
+                "application_site_url": "https://pmgcc.teletalk.com.bd/",
+                "vacancy": 12,
+            }]
+        }
+        jamalpur_payload = {
+            "govtJobs": [{
+                "job_primary_id": 15457,
+                "job_title_bn": "পোস্টম্যান",
+                "job_title_en": "Postman (Jamalpur Dvn)",
+                "org_name_bn": "Office of the Postmaster General, Central Circle (PMGCC)",
+                "deadline_date": "2026-12-30",
+                "application_site_url": "https://pmgcc.teletalk.com.bd/",
+                "vacancy": 9,
+            }]
+        }
+        mocked_get.side_effect = [
+            FakeResponse(default_payload),
+            FakeResponse(mymensingh_payload),
+            FakeResponse(jamalpur_payload),
+            FakeResponse({"govtJobs": []}),
+            FakeResponse({"govtJobs": []}),
+            FakeResponse({"govtJobs": []}),
+            FakeResponse({"govtJobs": []}),
+        ]
+        found = {}
+        collect_jobs.collect_api_jobs(found, date(2026, 12, 8))
+
+        mymensingh_job = found["teletalk-15441"]
+        self.assertEqual(mymensingh_job["district"], "mymensingh")
+        self.assertEqual(mymensingh_job["districts"], ["mymensingh"])
+        self.assertEqual(mymensingh_job["division"], "mymensingh")
+        self.assertEqual(mymensingh_job["location"], "Mymensingh")
+
+        jamalpur_job = found["teletalk-15457"]
+        self.assertEqual(jamalpur_job["division"], "mymensingh")
+        self.assertIsNone(jamalpur_job["district"])
+        self.assertEqual(jamalpur_job["districts"], [])
+        self.assertEqual(
+            [call.kwargs["params"]["searchKeyword"] for call in mocked_get.call_args_list],
+            [""] + list(collect_jobs.LOCATION_SEARCH_TERMS),
+        )
+
     def test_division_is_inferred_from_explicit_official_host(self):
         self.assertEqual(
             collect_jobs.infer_division("https://dcfeni.teletalk.com.bd/"),
@@ -109,7 +183,13 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(found["teletalk-123"]["division"], "chattogram")
         self.assertIsNone(found["teletalk-123"]["published_at"])
         self.assertIsNone(found["teletalk-124"]["deadline"])
-        mocked_get.assert_called_once()
+        self.assertEqual(
+            mocked_get.call_count, 1 + len(collect_jobs.LOCATION_SEARCH_TERMS)
+        )
+        self.assertEqual(
+            mocked_get.call_args_list[1].kwargs["params"],
+            {"searchKeyword": "Mymensingh"},
+        )
 
     @patch("scripts.collect_jobs.requests.get")
     def test_api_preserves_location_and_prefers_it_over_employer_name(self, mocked_get):
