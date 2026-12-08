@@ -1,0 +1,82 @@
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def inline_scripts(html: str):
+    for attributes, source in re.findall(
+        r"<script\\b([^>]*)>(.*?)</script\\s*>",
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    ):
+        if source.strip():
+            is_module = bool(re.search(r"""\\btype\\s*=\\s*['"]module['"]""", attributes, re.IGNORECASE))
+            yield source, is_module
+
+
+class FrontendContractTests(unittest.TestCase):
+    def test_division_filters_use_the_same_location_resolver_for_counts_and_results(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("function getJobDivision(job)", html)
+        self.assertIn("getJobDivision(j)===activeDivision", html)
+        self.assertIn("getJobDivision(j)===key", html)
+        self.assertIn("location:[row.workplace,row.district].filter(Boolean).join(', ')", html)
+
+    def test_candidate_alerts_are_scoped_and_allow_verified_private_sources(self):
+        html = (ROOT / "candidate.html").read_text(encoding="utf-8")
+        self.assertIn(".from('job_alerts').select('*').eq('user_id',currentUser.id)", html)
+        self.assertIn("host==='pulsetechltd.com'", html)
+        self.assertIn("host==='brac.net'", html)
+        self.assertIn("host==='rsc-bd.org'", html)
+
+    def test_candidate_profile_cannot_save_without_matching_information(self):
+        html = (ROOT / "candidate.html").read_text(encoding="utf-8")
+        self.assertIn("if(!cvTextInput&&!skillsInput.length&&!keywordsInput.length)", html)
+
+    def test_all_inline_javascript_parses_with_node(self):
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node.js is not installed in this test environment")
+
+        files = ["index.html", "candidate.html", "company-jobs.html"]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            for filename in files:
+                html = (ROOT / filename).read_text(encoding="utf-8")
+                scripts = list(inline_scripts(html))
+                self.assertTrue(scripts, f"No inline scripts found in {filename}")
+                for index, (source, is_module) in enumerate(scripts):
+                    suffix = ".mjs" if is_module else ".js"
+                    script_path = Path(temp_dir) / f"{Path(filename).stem}-{index}{suffix}"
+                    script_path.write_text(source, encoding="utf-8")
+                    result = subprocess.run(
+                        [node, "--check", str(script_path)],
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                    )
+                    self.assertEqual(
+                        result.returncode,
+                        0,
+                        f"JavaScript syntax error in {filename}:\\n{result.stderr}",
+                    )
+
+            service_worker = ROOT / "sw.js"
+            result = subprocess.run(
+                [node, "--check", str(service_worker)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
