@@ -38,6 +38,13 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("host==='anfintbd.com'", html)
         self.assertIn("host.endsWith('.anfintbd.com')", html)
 
+    def test_esdo_apply_portal_is_separate_from_circular_pdf_link(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("esdoApplication=host==='datum.bd'", html)
+        self.assertIn("url.pathname.replace(/\\\\/+$/,'')==='/ESDO/career'", html)
+        self.assertIn("job.application_url&&trustedJobSource(job.application_url", html)
+        self.assertIn("'অনলাইনে আবেদন':'Apply online'", html)
+
     def test_esdo_circular_pdf_links_are_limited_to_official_vacancy_path(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("host==='datum.bd'", html)
