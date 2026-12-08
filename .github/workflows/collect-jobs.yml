@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/collect-jobs.yml'
       - 'scripts/collect_jobs.py'
+      - 'index.html'
+      - 'candidate.html'
+      - 'company-jobs.html'
+      - 'sw.js'
       - 'tests/**'
   workflow_dispatch:
   schedule:
