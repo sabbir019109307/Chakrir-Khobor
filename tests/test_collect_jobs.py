@@ -224,6 +224,18 @@ class CollectorSafetyTests(unittest.TestCase):
             "rsc-bd.org", "/"
         ))
 
+    def test_pulsetech_apex_and_www_hosts_are_allowed_but_lookalikes_are_not(self):
+        self.assertTrue(collect_jobs.same_employer_job_url(
+            "https://pulsetechltd.com/careers/role/", "pulsetechltd.com", "/careers/"
+        ))
+        self.assertTrue(collect_jobs.same_employer_job_url(
+            "https://www.pulsetechltd.com/careers/role/", "www.pulsetechltd.com", "/careers/"
+        ))
+        self.assertFalse(collect_jobs.same_employer_job_url(
+            "https://pulsetechltd.com.attacker.example/careers/role/",
+            "pulsetechltd.com", "/careers/"
+        ))
+
     @patch("scripts.collect_jobs.requests.get")
     def test_pulsetech_collector_adds_private_job_and_skips_expired(self, mocked_get):
         mocked_get.return_value = FakeResponse("""
@@ -254,10 +266,14 @@ class CollectorSafetyTests(unittest.TestCase):
     @patch("scripts.collect_jobs.requests.get")
     def test_rsc_collector_parses_deadline_and_location(self, mocked_get):
         mocked_get.return_value = FakeResponse("""
-        <html><body><table>
-          <tr><td><a href="/career/osh-specialist/">OSH Training Program Specialist</a></td>
-              <td>Anywhere in Bangladesh</td><td>10 December 2026</td></tr>
-        </table></body></html>
+        <html><body>
+          <nav><a href="/about-us/">About Us</a><a href="/governance/">Governance</a></nav>
+          <table>
+            <tr><th>Job Title</th><th>Location</th><th>Deadline</th></tr>
+            <tr><td><a href="/career/osh-specialist/">OSH Training Program Specialist</a></td>
+                <td>Anywhere in Bangladesh</td><td>10 December 2026</td></tr>
+          </table>
+        </body></html>
         """)
         found = {}
         count = collect_jobs.collect_rsc_jobs(found, date(2026, 12, 8))
@@ -293,6 +309,7 @@ class CollectorSafetyTests(unittest.TestCase):
         mocked_get.side_effect = collect_jobs.requests.exceptions.SSLError("certificate validation failed")
         mocked_render.return_value = ("""
         <html><body><table>
+          <tr><th>Job Title</th><th>Location</th><th>Deadline</th></tr>
           <tr><td><a href="/career/osh-specialist/">OSH Training Program Specialist</a></td>
               <td>Anywhere in Bangladesh</td><td>10 December 2026</td></tr>
         </table></body></html>
