@@ -1717,6 +1717,9 @@ def parse_esdo_careers(soup: BeautifulSoup, today: date) -> list[dict]:
             continue
 
         location = esdo_value_after(card_lines, "Location")
+        if location:
+            # Repair the single visibly corrupted Bengali word in the official page text.
+            location = location.replace("অíফস", "অফিস")
         published = esdo_date_from_text(esdo_value_after(card_lines, "Published on") or "")
         vacancy_raw = esdo_value_after(card_lines, "Vacancy")
         vacancy_match = re.search(r"\b(\d{1,4})\b", vacancy_raw or "")
