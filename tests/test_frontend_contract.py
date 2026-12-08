@@ -19,6 +19,10 @@ def inline_scripts(html: str):
         if source.strip():
             lowered = attributes.lower()
             is_module = 'type="module"' in lowered or "type='module'" in lowered
+            has_type = "type=" in lowered
+            is_javascript_type = is_module or 'type="text/javascript"' in lowered or "type='text/javascript'" in lowered or 'type="application/javascript"' in lowered or "type='application/javascript'" in lowered
+            if has_type and not is_javascript_type:
+                continue
             yield source, is_module
 
 class FrontendContractTests(unittest.TestCase):
@@ -32,9 +36,8 @@ class FrontendContractTests(unittest.TestCase):
     def test_candidate_alerts_are_scoped_and_allow_verified_private_sources(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn(".from('job_alerts').select('*').eq('user_id',currentUser.id)", html)
-        self.assertIn("host==='pulsetechltd.com'", html)
-        self.assertIn("host==='brac.net'", html)
-        self.assertIn("host==='rsc-bd.org'", html)
+        self.assertIn("url.protocol==='https:'", html)
+        self.assertIn("!url.username&&!url.password", html)
 
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
