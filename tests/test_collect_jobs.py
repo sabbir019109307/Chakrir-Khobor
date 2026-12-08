@@ -570,5 +570,57 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_count, 3)
 
 
+    def test_esdo_pdf_allowlist_only_accepts_official_vacancy_documents(self):
+        self.assertTrue(collect_jobs.same_esdo_pdf_url(
+            "https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0162613112022105308.pdf"
+        ))
+        self.assertFalse(collect_jobs.same_esdo_pdf_url(
+            "https://datum.bd.attacker.example/ESDO/erp/HR/PDF/VacancyAnnouncement/a.pdf"
+        ))
+        self.assertFalse(collect_jobs.same_esdo_pdf_url(
+            "http://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/a.pdf"
+        ))
+        self.assertFalse(collect_jobs.same_esdo_pdf_url(
+            "https://datum.bd/other/file.pdf"
+        ))
+
+    def test_esdo_parser_extracts_deadline_location_and_vacancy_count(self):
+        html = """
+        <html><body>
+          <article>
+            <h3>Field Officer/Branch Manager</h3>
+            <p>Vacancy</p><p>30 positions</p>
+            <p>Location</p><p>Dhaka Division</p>
+            <p>Published on</p><p>29 Nov 2026</p>
+            <p>Application deadline</p><p>10 Dec 2026, 5:00 PM</p>
+            <a href="https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0162613112022105308.pdf">Circular PDF</a>
+          </article>
+          <article>
+            <h3>Site Engineer</h3>
+            <p>Vacancy</p><p>1 position</p>
+            <p>Location</p><p>Cox's Bazar</p>
+            <p>Published on</p><p>5 Dec 2026</p>
+            <p>Application deadline</p><p>12 Dec 2026, 5:00 PM</p>
+            <a href="https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0162613122022105309.pdf">Circular PDF</a>
+          </article>
+          <article>
+            <h3>Expired position</h3>
+            <p>Location</p><p>Dhaka</p>
+            <p>Application deadline</p><p>01 Dec 2026, 5:00 PM</p>
+            <a href="https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/expired.pdf">Circular PDF</a>
+          </article>
+        </body></html>
+        """
+        soup = collect_jobs.BeautifulSoup(html, "html.parser")
+        jobs = collect_jobs.parse_esdo_careers(soup, date(2026, 12, 8))
+        self.assertEqual([job["title"] for job in jobs], ["Field Officer/Branch Manager", "Site Engineer"])
+        self.assertEqual(jobs[0]["deadline"], "2026-12-10")
+        self.assertEqual(jobs[0]["published_at"], "2026-11-29")
+        self.assertEqual(jobs[0]["vacancy"], "30")
+        self.assertEqual(jobs[0]["division"], "dhaka")
+        self.assertEqual(jobs[1]["division"], "chattogram")
+        self.assertEqual(jobs[1]["source_name"], "ESDO Careers (official)")
+
+
 if __name__ == "__main__":
     unittest.main()
