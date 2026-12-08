@@ -165,6 +165,7 @@ DIVISION_DISTRICTS = {
     "কুমিল্লা",
     "কক্সবাজার",
     "cox's bazar",
+    "cox`s bazar",
     "feni",
     "ফেনী",
     "khagrachhari",
@@ -1630,6 +1631,148 @@ def collect_anf_jobs(found: dict[str, dict], today: date) -> int:
     return matches
 
 
+ESDO_CAREERS_URL = "https://new.esdo.net.bd/career"
+ESDO_PDF_PREFIX = "/ESDO/erp/HR/PDF/VacancyAnnouncement/"
+
+
+def same_esdo_pdf_url(url: str) -> bool:
+    """Accept only ESDO vacancy PDFs linked from the official ESDO career page."""
+    try:
+        parsed = urlparse(url)
+        path = parsed.path or ""
+        return (
+            parsed.scheme == "https"
+            and (parsed.hostname or "").lower().rstrip(".") == "datum.bd"
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in (None, 443)
+            and path.startswith(ESDO_PDF_PREFIX)
+            and path.lower().endswith(".pdf")
+        )
+    except ValueError:
+        return False
+
+
+def esdo_value_after(lines: list[str], label: str):
+    wanted = label.casefold().rstrip(":")
+    for index, value in enumerate(lines[:-1]):
+        if value.casefold().rstrip(":") == wanted:
+            for candidate in lines[index + 1:]:
+                if candidate and candidate.casefold() not in {
+                    "show more", "salary", "age limit", "published on",
+                    "application deadline", "application method",
+                }:
+                    return candidate
+    return None
+
+
+def esdo_date_from_text(value: str):
+    match = re.search(r"\b(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2})\b", clean(value), re.I)
+    return parse_english_date(match.group(1)) if match else None
+
+
+def parse_esdo_careers(soup: BeautifulSoup, today: date) -> list[dict]:
+    """Parse current vacancy cards from ESDO's own page and their linked circular PDFs."""
+    vacancies = []
+    seen = set()
+    for anchor in soup.find_all("a", href=True):
+        if clean(anchor.get_text(" ", strip=True)).casefold() != "circular pdf":
+            continue
+        source_url = urljoin(ESDO_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+        if not same_esdo_pdf_url(source_url) or source_url in seen:
+            continue
+
+        card = anchor
+        card_lines = []
+        title = None
+        deadline = None
+        for _ in range(9):
+            if card.parent is None:
+                break
+            card = card.parent
+            lines = [clean(str(value)) for value in card.stripped_strings if clean(str(value))]
+            text = " ".join(lines)
+            heading = next(
+                (
+                    clean(node.get_text(" ", strip=True))
+                    for node in card.find_all(["h2", "h3", "h4", "h5"])
+                    if 3 <= len(clean(node.get_text(" ", strip=True))) <= 240
+                ),
+                None,
+            )
+            deadline_match = re.search(
+                r"Application\s+deadline\s*:?\s*(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2})",
+                text,
+                re.I,
+            )
+            candidate_deadline = (
+                parse_english_date(deadline_match.group(1))
+                if deadline_match else None
+            )
+            if heading and candidate_deadline:
+                title, deadline, card_lines = heading, candidate_deadline, lines
+                break
+
+        if not title or not deadline or deadline < today:
+            continue
+
+        location = esdo_value_after(card_lines, "Location")
+        published = esdo_date_from_text(esdo_value_after(card_lines, "Published on") or "")
+        vacancy_raw = esdo_value_after(card_lines, "Vacancy")
+        vacancy_match = re.search(r"\b(\d{1,4})\b", vacancy_raw or "")
+        vacancy_count = vacancy_match.group(1) if vacancy_match else None
+
+        filename = urlparse(source_url).path.rstrip("/").split("/")[-1]
+        slug = re.sub(r"[^a-zA-Z0-9]+", "-", filename.rsplit(".", 1)[0]).strip("-")
+        if not slug:
+            continue
+        seen.add(source_url)
+        vacancies.append({
+            "id": "esdo-" + slug[:110],
+            "title": title[:240],
+            "organization": "Eco-Social Development Organization (ESDO/NGO)",
+            "category": "private",
+            "division": infer_division(location or ""),
+            "published_at": published.isoformat() if published and published <= today else None,
+            "deadline": deadline.isoformat(),
+            "source_name": "ESDO Careers (official)",
+            "source_url": source_url,
+            "location": location[:240] if location else None,
+            "vacancy": vacancy_count,
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        })
+    return vacancies
+
+
+def collect_esdo_jobs(found: dict[str, dict], today: date) -> int:
+    """Collect active ESDO NGO vacancies, following only PDF links listed on its own page."""
+    response = requests.get(
+        ESDO_CAREERS_URL,
+        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+        timeout=40,
+    )
+    response.raise_for_status()
+    final_url = getattr(response, "url", ESDO_CAREERS_URL)
+    final_host = (urlparse(final_url).hostname or "").lower().rstrip(".")
+    if final_host not in {"new.esdo.net.bd", "esdo.net.bd"}:
+        raise ValueError("ESDO careers page redirected outside the official ESDO domain")
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    vacancies = parse_esdo_careers(soup, today)
+    for vacancy in vacancies:
+        found[vacancy["id"]] = vacancy
+    DEBUG_INFO["esdo_careers"] = {
+        "status": response.status_code,
+        "listing_anchors": len(soup.find_all("a", href=True)),
+        "matched_active_jobs": len(vacancies),
+    }
+    print(
+        f"DEBUG ESDO careers anchors={len(soup.find_all('a', href=True))} "
+        f"matched={len(vacancies)}"
+    )
+    return len(vacancies)
+
+
 def main() -> None:
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc)
@@ -1651,6 +1794,7 @@ def main() -> None:
         ("RSC private careers", collect_rsc_jobs),
         ("Fakir Group private careers", collect_fakirgroup_jobs),
         ("ANF International private careers", collect_anf_jobs),
+        ("ESDO NGO careers", collect_esdo_jobs),
     ):
         try:
             collector(found, today)
@@ -1709,7 +1853,7 @@ def main() -> None:
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
-            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers, Fakir Group Careers and ANF International Careers where available. Always open the original source "
+            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers, Fakir Group Careers, ANF International Careers and ESDO Careers where available. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
