@@ -481,6 +481,12 @@
       $('newJobsList').innerHTML=recent.map(j=>jobCard(j,false)).join('');
       $('newJobsList').hidden=recent.length===0;$('newJobsEmpty').hidden=recent.length>0;
       const saved=savedJobIds();
+      const countLocale=language==='bn'?'bn-BD':'en-US';
+      const governmentCount=valid.filter(j=>j.category==='government').length;
+      const privateCount=valid.filter(j=>j.category==='private').length;
+      $('filterAll').textContent=(language==='bn'?'সব চাকরি':'All jobs')+' ('+valid.length.toLocaleString(countLocale)+')';
+      $('filterGov').textContent=(language==='bn'?'সরকারি':'Government')+' ('+governmentCount.toLocaleString(countLocale)+')';
+      $('filterPrivate').textContent=(language==='bn'?'বেসরকারি':'Private')+' ('+privateCount.toLocaleString(countLocale)+')';
       const divisionNames={dhaka:'ঢাকা',chattogram:'চট্টগ্রাম',rajshahi:'রাজশাহী',khulna:'খুলনা',barishal:'বরিশাল',sylhet:'সিলেট',rangpur:'রংপুর',mymensingh:'ময়মনসিংহ'};
       const selectedJobs=activeDivision?valid.filter(j=>j.division===activeDivision):valid;
       $('divisionStatus').hidden=!activeDivision;
@@ -489,7 +495,7 @@
        list.sort((a,b)=>{const da=dateValue(a.deadline)?.getTime()||Infinity,db=dateValue(b.deadline)?.getTime()||Infinity;const ta=(dateValue(a.published_at)||dateValue(a.first_seen)||dateValue(a.collected_at))?.getTime()||0,tb=(dateValue(b.published_at)||dateValue(b.first_seen)||dateValue(b.collected_at))?.getTime()||0;if(activeSort==='deadline')return da-db;if(activeSort==='title')return String(a.title||'').localeCompare(String(b.title||''),'bn');return tb-ta;});
        $('resultCount').textContent=(language==='bn'?'পাওয়া গেছে: ':'Found: ')+list.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices');
       ['dhaka','chattogram','rajshahi','khulna','barishal','sylhet','rangpur','mymensingh'].forEach(key=>{const node=$('count-'+key);if(node)node.textContent=valid.filter(j=>j.division===key).length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি চাকরি':' jobs');});
-      $('statGov').textContent=valid.filter(j=>j.category==='government').length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statPrivate').textContent=valid.filter(j=>j.category==='private').length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statExam').textContent=bpscUpdates.length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statSaved').textContent=saved.length.toLocaleString(language==='bn'?'bn-BD':'en-US');
+      $('statGov').textContent=governmentCount.toLocaleString(countLocale);$('statPrivate').textContent=privateCount.toLocaleString(countLocale);$('statExam').textContent=bpscUpdates.length.toLocaleString(language==='bn'?'bn-BD':'en-US');$('statSaved').textContent=saved.length.toLocaleString(language==='bn'?'bn-BD':'en-US');
       $('jobList').innerHTML=list.slice(0,5).map(j=>jobCard(j,!!dateValue(j.deadline))).join('');
       $('jobList').hidden=list.length===0;$('emptyState').hidden=list.length>0;
       const remaining=list.slice(5);
