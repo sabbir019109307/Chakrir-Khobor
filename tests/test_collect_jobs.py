@@ -214,6 +214,40 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(job["division"], "mymensingh")
 
 
+    def test_postmaster_general_mymensingh_head_office_job_is_district_tagged(self):
+        found = {}
+        # This mirrors the same location/title fields returned by the Teletalk job search API.
+        job = {
+            "job_primary_id": 15441,
+            "job_title_bn": "ডাক অপারেটর",
+            "job_title_en": "Postal Operator (Mymensingh HO)",
+            "org_name_bn": "Office of the Postmaster General, Central Circle (PMGCC)",
+            "deadline_date": "2026-12-30",
+            "application_site_url": "https://pmgcc.teletalk.com.bd/",
+        }
+        self.assertEqual(
+            collect_jobs.infer_districts(
+                " ".join([job["job_title_en"], job["org_name_bn"]])
+            ),
+            ["mymensingh"],
+        )
+        self.assertEqual(
+            collect_jobs.infer_division(
+                " ".join([job["job_title_en"], job["org_name_bn"]])
+            ),
+            "mymensingh",
+        )
+
+    def test_mymensingh_division_post_is_not_mislabeled_as_mymensingh_district(self):
+        self.assertEqual(
+            collect_jobs.infer_districts("Runner (Mymensingh Dvn)"),
+            [],
+        )
+        self.assertEqual(
+            collect_jobs.infer_division("Runner (Mymensingh Dvn)"),
+            "mymensingh",
+        )
+
     def test_brac_head_office_is_mapped_to_verified_dhaka_headquarters(self):
         self.assertEqual(
             collect_jobs.normalize_brac_location("Head Office"),
