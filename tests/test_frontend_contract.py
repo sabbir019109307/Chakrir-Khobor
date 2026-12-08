@@ -44,6 +44,12 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("url.protocol==='https:'", html)
         self.assertIn("!url.username&&!url.password", html)
 
+    def test_job_cards_display_location_or_the_detected_division(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("job.location||job.workplace||job.district||divisionLabels[divisionKey]", html)
+        self.assertIn("const locationMarkup=jobLocation?", html)
+        self.assertIn("</small>'+locationMarkup+(vacancy?", html)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!cvTextInput&&!skillsInput.length&&!keywordsInput.length)", html)
