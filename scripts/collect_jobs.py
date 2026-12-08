@@ -272,7 +272,7 @@ DIVISION_DISTRICTS = {
 }
 
 def infer_division(value: str):
-    """Return a division only when an explicit district, division or known official subdomain is present."""
+    """Return the first explicitly named division/district in the source text."""
     text = clean(str(value or "")).casefold()
     # Some Teletalk application hosts use abbreviations instead of district names.
     host_aliases = {
@@ -285,14 +285,17 @@ def infer_division(value: str):
         "dcmymensingh": "mymensingh",
         "dcbarishal": "barishal",
     }
+    candidates = []
     for alias, division in host_aliases.items():
-        if alias in text:
-            return division
+        position = text.find(alias)
+        if position >= 0:
+            candidates.append((position, division))
     for division, names in DIVISION_DISTRICTS.items():
         for name in names:
-            if name.casefold() in text:
-                return division
-    return None
+            position = text.find(name.casefold())
+            if position >= 0:
+                candidates.append((position, division))
+    return min(candidates, default=(None, None), key=lambda item: item[0])[1]
 
 def same_bcc_source(url: str) -> bool:
     parsed = urlparse(url)
