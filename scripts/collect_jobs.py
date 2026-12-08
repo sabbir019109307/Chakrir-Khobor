@@ -786,7 +786,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
     return matches
 
 
-PULSETECH_CAREERS_URL = "https://www.pulsetechltd.com/careers/"
+PULSETECH_CAREERS_URL = "https://pulsetechltd.com/careers/"
 RSC_CAREERS_URL = "https://rsc-bd.org/career/"
 
 
@@ -819,7 +819,10 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
     seen = set()
     for anchor in soup.find_all("a", href=True):
         source_url = urljoin(PULSETECH_CAREERS_URL, anchor["href"]).split("#", 1)[0]
-        if not same_employer_job_url(source_url, "www.pulsetechltd.com", "/careers/"):
+        if not (
+            same_employer_job_url(source_url, "pulsetechltd.com", "/careers/")
+            or same_employer_job_url(source_url, "www.pulsetechltd.com", "/careers/")
+        ):
             continue
         if source_url.rstrip("/") == PULSETECH_CAREERS_URL.rstrip("/") or source_url in seen:
             continue
@@ -900,11 +903,96 @@ def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
     return matches
 
 
+def same_rsc_job_url(url: str) -> bool:
+    """Accept only individual career-detail URLs under RSC's official career path."""
+    return (
+        same_employer_job_url(url, "rsc-bd.org", "/career/")
+        or same_employer_job_url(url, "www.rsc-bd.org", "/career/")
+    ) and urlparse(url).path.rstrip("/") != "/career"
+
+
+def same_rsc_listing_url(url: str) -> bool:
+    """Accept the official RSC careers list itself when a row has no detail link."""
+    try:
+        parsed = urlparse(url)
+        return (
+            parsed.scheme == "https"
+            and (parsed.hostname or "").lower().rstrip(".") in {"rsc-bd.org", "www.rsc-bd.org"}
+            and parsed.port in (None, 443)
+            and parsed.path.rstrip("/") == "/career"
+            and not parsed.username
+            and not parsed.password
+        )
+    except ValueError:
+        return False
+
+
+def parse_rsc_career_table(soup: BeautifulSoup, today: date) -> list[dict]:
+    """Read only rows beneath the official Job Title / Location / Deadline headers."""
+    vacancies = []
+    seen = set()
+    for table in soup.find_all("table"):
+        table_rows = table.find_all("tr")
+        if len(table_rows) < 2:
+            continue
+        headers = [clean(cell.get_text(" ", strip=True)).lower() for cell in table_rows[0].find_all(["th", "td"])]
+        if not headers or not any("job title" in value for value in headers):
+            continue
+        if not any("location" in value for value in headers) or not any("deadline" in value for value in headers):
+            continue
+        title_index = next(i for i, value in enumerate(headers) if "job title" in value)
+        location_index = next(i for i, value in enumerate(headers) if "location" in value)
+        deadline_index = next(i for i, value in enumerate(headers) if "deadline" in value)
+        for row in table_rows[1:]:
+            row_cells = row.find_all(["td", "th"])
+            cells = [clean(cell.get_text(" ", strip=True)) for cell in row_cells]
+            required_index = max(title_index, location_index, deadline_index)
+            if len(cells) <= required_index:
+                continue
+            title = cells[title_index]
+            location = cells[location_index]
+            deadline = parse_english_date(cells[deadline_index])
+            # A real open vacancy row must have a title and a clear, future deadline.
+            if not title or len(title) < 3 or len(title) > 240 or not deadline or deadline < today:
+                continue
+            detail_url = None
+            for anchor in row_cells[title_index].find_all("a", href=True):
+                candidate_url = urljoin(RSC_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+                if same_rsc_job_url(candidate_url):
+                    detail_url = candidate_url
+                    break
+            source_url = detail_url or RSC_CAREERS_URL
+            identity = (title.casefold(), location.casefold(), deadline.isoformat())
+            if identity in seen:
+                continue
+            seen.add(identity)
+            if detail_url:
+                slug = urlparse(detail_url).path.rstrip("/").split("/")[-1]
+            else:
+                slug = re.sub(r"[^a-zA-Z0-9]+", "-", title.lower()).strip("-")
+                if not slug:
+                    slug = f"vacancy-{deadline.isoformat()}-{len(vacancies) + 1}"
+            vacancies.append({
+                "id": "rsc-" + slug[:110],
+                "title": title[:240],
+                "organization": "RMG Sustainability Council (RSC)",
+                "category": "private",
+                "division": infer_division(location),
+                "published_at": None,
+                "deadline": deadline.isoformat(),
+                "source_name": "RSC Careers (official)",
+                "source_url": source_url,
+                "location": location[:240],
+                "collected_at": datetime.now(timezone.utc).isoformat(),
+            })
+    return vacancies
+
+
 def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
-    """Collect active vacancies from RMG Sustainability Council's official career page."""
+    """Collect active vacancies only from RSC's official job table."""
     response = None
     last_error = None
-    # Try canonical and www hostnames with normal certificate validation.
+    # Try both official hostnames with standard TLS verification.
     for careers_url in (RSC_CAREERS_URL, "https://www.rsc-bd.org/career/"):
         try:
             candidate = requests.get(
@@ -922,110 +1010,47 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
         except requests.RequestException as exc:
             last_error = exc
 
-    base_url = getattr(response, "url", RSC_CAREERS_URL) if response else RSC_CAREERS_URL
     soup = BeautifulSoup(response.text, "html.parser") if response else None
-    has_job_links = bool(soup and any(
-        (urlparse(urljoin(base_url, anchor.get("href", ""))).path.rstrip("/") not in {"", "/career"})
-        and same_employer_job_url(urljoin(base_url, anchor.get("href", "")), "rsc-bd.org", "/")
-        for anchor in soup.find_all("a", href=True)
-    ))
-    if not has_job_links:
+    vacancies = parse_rsc_career_table(soup, today) if soup else []
+    browser_used = False
+    if not vacancies:
         # Retry a browser-rendered page if TLS/network or client-side rendering
-        # prevents requests from seeing the public vacancy list. TLS checks remain on.
+        # prevents requests from seeing the vacancy table. TLS checks remain on.
         try:
             rendered_html, rendered_url = render_official_page(
                 RSC_CAREERS_URL, {"rsc-bd.org", "www.rsc-bd.org"}
             )
             rendered_soup = BeautifulSoup(rendered_html, "html.parser")
-            if any(
-                same_employer_job_url(urljoin(rendered_url, anchor.get("href", "")), "rsc-bd.org", "/")
-                or same_employer_job_url(urljoin(rendered_url, anchor.get("href", "")), "www.rsc-bd.org", "/")
-                for anchor in rendered_soup.find_all("a", href=True)
-            ):
+            vacancies = parse_rsc_career_table(rendered_soup, today)
+            if vacancies:
                 soup = rendered_soup
-                base_url = rendered_url
+                browser_used = True
         except Exception as exc:
             DEBUG_INFO["rsc_browser_fallback"] = {"error": f"{type(exc).__name__}: {exc}"}
 
-    if not soup:
-        raise last_error or RuntimeError("RSC careers page unavailable")
-    matches = 0
-    seen = set()
-    for anchor in soup.find_all("a", href=True):
-        source_url = urljoin(base_url, anchor["href"]).split("#", 1)[0]
-        if not (
-            same_employer_job_url(source_url, "rsc-bd.org", "/")
-            or same_employer_job_url(source_url, "www.rsc-bd.org", "/")
-        ):
-            continue
-        if urlparse(source_url).path.rstrip("/") in {"/", "/career"} or source_url in seen:
-            continue
-        seen.add(source_url)
-        title = clean(anchor.get_text(" ", strip=True))
-        if not title or len(title) < 4 or len(title) > 180:
-            continue
-        node = anchor
-        context = title
-        for _ in range(7):
-            if node.parent is None:
-                break
-            node = node.parent
-            candidate = clean(node.get_text(" ", strip=True))
-            if title in candidate and len(candidate) <= 1500:
-                context = candidate
-                if re.search(r"(?:Deadline|Apply by|Closing date)", candidate, re.I):
-                    break
-        deadline_match = re.search(
-            r"(?:Deadline|Apply by|Closing date)\s*:?\s*"
-            r"(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
-            context,
-            re.I,
-        )
-        if not deadline_match:
-            deadline_match = re.search(
-                r"(\d{1,2}\s+[A-Za-z]{3,9}\s+20\d{2}|[A-Za-z]{3,9}\s+\d{1,2},?\s+20\d{2})",
-                context,
-                re.I,
-            )
-        deadline = None
-        if deadline_match:
-            raw_date = deadline_match.group(1)
-            deadline = parse_english_date(raw_date) or parse_english_date(
-                re.sub(r"^(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2})$", r"\2 \1, \3", raw_date)
-            )
-        if deadline and deadline < today:
-            continue
-        location_match = re.search(
-            r"(Anywhere in Bangladesh|Dhaka|Chattogram|Chittagong|Sylhet|Rajshahi|Khulna|Barishal|Rangpur|Mymensingh)",
-            context,
-            re.I,
-        )
-        location = location_match.group(1) if location_match else ""
-        key = "rsc-" + re.sub(r"[^a-zA-Z0-9]+", "-", source_url.rstrip("/").split("/")[-1]).strip("-")
-        if not key or key == "rsc-":
-            continue
-        found[key] = {
-            "id": key,
-            "title": title[:240],
-            "organization": "RMG Sustainability Council (RSC)",
-            "category": "private",
-            "division": infer_division(location),
-            "published_at": None,
-            "deadline": deadline.isoformat() if deadline else None,
-            "source_name": "RSC Careers (official)",
-            "source_url": source_url,
-            "location": location[:240],
-            "collected_at": datetime.now(timezone.utc).isoformat(),
+    if not vacancies:
+        if last_error and soup is None:
+            raise last_error
+        DEBUG_INFO["rsc_careers"] = {
+            "status": response.status_code if response else None,
+            "tables": len(soup.find_all("table")) if soup else 0,
+            "matched_active_jobs": 0,
+            "browser_rendered": browser_used,
         }
-        matches += 1
+        print("DEBUG RSC careers: no active rows matched the official job table.")
+        return 0
+
+    for vacancy in vacancies:
+        found[vacancy["id"]] = vacancy
+
     DEBUG_INFO["rsc_careers"] = {
-        "status": response.status_code if response else (200 if soup else None),
-        "anchors": len(soup.find_all("a", href=True)),
-        "matched_active_jobs": matches,
-        "browser_rendered": bool(soup and base_url != RSC_CAREERS_URL and base_url != "https://www.rsc-bd.org/career/"),
+        "status": response.status_code if response else 200,
+        "tables": len(soup.find_all("table")) if soup else 0,
+        "matched_active_jobs": len(vacancies),
+        "browser_rendered": browser_used,
     }
-    print(f"DEBUG RSC careers anchors={len(soup.find_all('a', href=True))} matched={matches}")
-    return matches
+    print(f"DEBUG RSC careers tables={len(soup.find_all('table')) if soup else 0} matched={len(vacancies)}")
+    return len(vacancies)
 
 BPSC_PAGES = {
     "notification-circulars": "https://bpsc.gov.bd/pages/notification-circulars",
@@ -1125,6 +1150,13 @@ def preserve_unseen_active_private_jobs(
             not job_id
             or job_id in found
             or item.get("category") != "private"
+            or (
+                item.get("source_name") == "RSC Careers (official)"
+                and not (
+                    same_rsc_job_url(str(item.get("source_url") or ""))
+                    or same_rsc_listing_url(str(item.get("source_url") or ""))
+                )
+            )
             or not previous_job_is_current(item, today)
         ):
             continue
