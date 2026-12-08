@@ -77,6 +77,10 @@ class FrontendContractTests(unittest.TestCase):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!cvTextInput&&!skillsInput.length&&!keywordsInput.length)", html)
 
+    def test_service_worker_cache_version_refreshes_after_ui_update(self):
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("chakrir-khobor-shell-v12", worker)
+
     def test_all_inline_javascript_parses_with_node(self):
         node = shutil.which("node")
         if not node:
