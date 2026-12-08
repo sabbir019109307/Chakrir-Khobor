@@ -470,7 +470,8 @@
       }));
       matches.sort((a,b)=>a.position-b.position);
       return matches[0]?.division||null;
-    }    const fmtDate=value=>{const d=dateValue(value);return d?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(d):(language==='bn'?'তারিখ পাওয়া যায়নি':'Date unavailable');};
+    }
+    const fmtDate=value=>{const d=dateValue(value);return d?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(d):(language==='bn'?'তারিখ পাওয়া যায়নি':'Date unavailable');};
     const timeLeft=value=>{const d=deadlineValue(value);if(!d)return '';const ms=d.getTime()-Date.now();if(ms<=0)return language==='bn'?'আবেদনের সময় শেষ':'Application closed';const days=Math.floor(ms/86400000),hours=Math.floor((ms%86400000)/3600000);return language==='bn'?(days>0?days+' দিন '+hours+' ঘণ্টা বাকি':hours+' ঘণ্টা বাকি'):(days>0?days+'d '+hours+'h left':hours+'h left');};
     function updateFeedStatus(){const updated=dateValue(feedUpdatedAt),gov=allJobs.filter(j=>j&&j.category==='government').length,priv=allJobs.filter(j=>j&&j.category==='private').length;$('feedStatus').textContent=(language==='bn'?'সর্বশেষ আপডেট: ':'Last updated: ')+(updated?new Intl.DateTimeFormat(language==='bn'?'bn-BD':'en-GB',{dateStyle:'medium',timeStyle:'short'}).format(updated):'—')+' · '+allJobs.length.toLocaleString(language==='bn'?'bn-BD':'en-US')+(language==='bn'?'টি বিজ্ঞপ্তি':' notices')+' · '+(language==='bn'?'সরকারি ':'Government ')+gov.toLocaleString(language==='bn'?'bn-BD':'en-US')+' · '+(language==='bn'?'বেসরকারি ':'Private ')+priv.toLocaleString(language==='bn'?'bn-BD':'en-US')+' · '+(language==='bn'?'প্রতি ৬ ঘণ্টায় সংগ্রহ':'Collected every 6 hours');}
     function trustedJobSource(value,verifiedCompany=false){
