@@ -38,6 +38,12 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("host==='anfintbd.com'", html)
         self.assertIn("host.endsWith('.anfintbd.com')", html)
 
+    def test_esdo_circular_pdf_links_are_limited_to_official_vacancy_path(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("host==='datum.bd'", html)
+        self.assertIn("/ESDO/erp/HR/PDF/VacancyAnnouncement/", html)
+        self.assertIn("url.pathname.toLowerCase().endsWith('.pdf')", html)
+
     def test_candidate_alerts_are_scoped_and_allow_verified_private_sources(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn(".from('job_alerts').select('*').eq('user_id',currentUser.id)", html)
