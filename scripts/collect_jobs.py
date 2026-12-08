@@ -927,6 +927,29 @@ def same_rsc_listing_url(url: str) -> bool:
         return False
 
 
+def parse_rsc_deadline(value: str):
+    """Parse explicit deadline values from RSC's official vacancy table."""
+    raw = clean(str(value or "")).replace("\\u00a0", " ")
+    parsed = parse_english_date(raw)
+    if parsed:
+        return parsed
+    match = re.search(r"\\b(20\\d{2})[-/](\\d{1,2})[-/](\\d{1,2})\\b", raw)
+    if match:
+        try:
+            return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        except ValueError:
+            return None
+    match = re.search(r"\\b(\\d{1,2})[-/ ]+([A-Za-z]{3,9})[,/ -]+(20\\d{2})\\b", raw)
+    if match:
+        for month_format in ("%B", "%b"):
+            try:
+                month = datetime.strptime(match.group(2), month_format).month
+                return date(int(match.group(3)), month, int(match.group(1)))
+            except ValueError:
+                continue
+    return None
+
+
 def parse_rsc_career_table(soup: BeautifulSoup, today: date) -> list[dict]:
     """Read only rows beneath the official Job Title / Location / Deadline headers."""
     vacancies = []
@@ -935,24 +958,31 @@ def parse_rsc_career_table(soup: BeautifulSoup, today: date) -> list[dict]:
         table_rows = table.find_all("tr")
         if len(table_rows) < 2:
             continue
-        headers = [clean(cell.get_text(" ", strip=True)).lower() for cell in table_rows[0].find_all(["th", "td"])]
-        if not headers or not any("job title" in value for value in headers):
-            continue
-        if not any("location" in value for value in headers) or not any("deadline" in value for value in headers):
+        header_position = None
+        headers = []
+        for position, row in enumerate(table_rows[:-1]):
+            row_headers = [clean(cell.get_text(" ", strip=True)).lower() for cell in row.find_all(["th", "td"], recursive=False)]
+            if (
+                any("job title" in value for value in row_headers)
+                and any("location" in value for value in row_headers)
+                and any("deadline" in value for value in row_headers)
+            ):
+                header_position, headers = position, row_headers
+                break
+        if header_position is None:
             continue
         title_index = next(i for i, value in enumerate(headers) if "job title" in value)
         location_index = next(i for i, value in enumerate(headers) if "location" in value)
         deadline_index = next(i for i, value in enumerate(headers) if "deadline" in value)
-        for row in table_rows[1:]:
-            row_cells = row.find_all(["td", "th"])
+        for row in table_rows[header_position + 1:]:
+            row_cells = row.find_all(["td", "th"], recursive=False)
             cells = [clean(cell.get_text(" ", strip=True)) for cell in row_cells]
             required_index = max(title_index, location_index, deadline_index)
             if len(cells) <= required_index:
                 continue
             title = cells[title_index]
             location = cells[location_index]
-            deadline = parse_english_date(cells[deadline_index])
-            # A real open vacancy row must have a title and a clear, future deadline.
+            deadline = parse_rsc_deadline(cells[deadline_index])
             if not title or len(title) < 3 or len(title) > 240 or not deadline or deadline < today:
                 continue
             detail_url = None
