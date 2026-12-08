@@ -33,6 +33,11 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("getJobDivision(j)===key", html)
         self.assertIn("location:[row.workplace,row.district].filter(Boolean).join(', ')", html)
 
+    def test_anfinternational_official_source_is_allowed_for_job_cards(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("host==='anfintbd.com'", html)
+        self.assertIn("host.endsWith('.anfintbd.com')", html)
+
     def test_candidate_alerts_are_scoped_and_allow_verified_private_sources(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn(".from('job_alerts').select('*').eq('user_id',currentUser.id)", html)
