@@ -6,7 +6,7 @@ on:
     paths:
       - '.github/workflows/collect-jobs.yml'
       - 'scripts/collect_jobs.py'
-      - 'tests/test_collect_jobs.py'
+      - 'tests/**'
   workflow_dispatch:
   schedule:
     - cron: "17 */6 * * *"
