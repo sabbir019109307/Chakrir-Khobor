@@ -166,6 +166,28 @@ class CollectorSafetyTests(unittest.TestCase):
             date(2026, 12, 15),
         )
 
+    def test_rsc_deadline_parser_and_job_table_ignore_navigation(self):
+        self.assertEqual(
+            collect_jobs.parse_rsc_deadline("10 December 2026"),
+            date(2026, 12, 10),
+        )
+        html = """
+        <html><body>
+          <nav><a href="/about-us/">About Us</a><a href="/governance/">Governance</a></nav>
+          <table>
+            <tr><th>Job Title</th><th>Location</th><th>Deadline</th></tr>
+            <tr><td><a href="/career/osh-specialist/">OSH Training Program Specialist</a></td>
+                <td>Anywhere in Bangladesh</td><td>10 December 2026</td></tr>
+            <tr><td>Past role</td><td>Dhaka</td><td>01 December 2026</td></tr>
+          </table>
+        </body></html>
+        """
+        soup = collect_jobs.BeautifulSoup(html, "html.parser")
+        jobs = collect_jobs.parse_rsc_career_table(soup, date(2026, 12, 8))
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0]["title"], "OSH Training Program Specialist")
+        self.assertEqual(jobs[0]["source_url"], "https://rsc-bd.org/career/osh-specialist/")
+
     @patch("scripts.collect_jobs.requests.get")
     def test_brac_collector_retries_keyword_listing_when_first_response_is_empty(self, mocked_get):
         mocked_get.side_effect = [
