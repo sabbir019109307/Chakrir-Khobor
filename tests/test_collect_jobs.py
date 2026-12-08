@@ -134,6 +134,40 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(job["division"], "mymensingh")
 
 
+    def test_brac_head_office_is_mapped_to_verified_dhaka_headquarters(self):
+        self.assertEqual(
+            collect_jobs.normalize_brac_location("Head Office"),
+            "Head Office, Dhaka",
+        )
+        self.assertEqual(
+            collect_jobs.normalize_brac_location("BRAC Head Office"),
+            "Head Office, Dhaka",
+        )
+        self.assertEqual(
+            collect_jobs.normalize_brac_location("Anywhere in Bangladesh"),
+            "Anywhere in Bangladesh",
+        )
+        self.assertIsNone(collect_jobs.infer_division(
+            collect_jobs.normalize_brac_location("Anywhere in Bangladesh")
+        ))
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_acc_jobs_with_no_posting_location_are_not_assigned_to_dhaka(self, mocked_get):
+        mocked_get.return_value = FakeResponse({
+            "govtJobs": [{
+                "job_primary_id": 777,
+                "job_title_bn": "ডাটা এন্ট্রি/কন্ট্রোল অপারেটর",
+                "org_name_bn": "Anti-Corruption Commission(ACC)",
+                "deadline_date": "2026-12-31",
+                "application_site_url": "https://acc.teletalk.com.bd/acc_2026/",
+            }]
+        })
+        found = {}
+        collect_jobs.collect_api_jobs(found, date(2026, 12, 8))
+        job = found["teletalk-777"]
+        self.assertIsNone(job["division"])
+        self.assertEqual(job["location"], "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়")
+
     def test_brac_collector_uses_searchable_official_listing(self):
         self.assertEqual(
             collect_jobs.BRAC_JOBS_URL,
