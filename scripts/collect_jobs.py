@@ -609,7 +609,7 @@ def parse_english_date(value: str):
 def normalize_brac_location(value: str):
     """Map BRAC's explicit Head Office label to its verified Dhaka headquarters."""
     location = clean(str(value or ""))
-    if re.search(r"\\b(?:BRAC\\s+)?Head\\s+Office\\b", location, re.I):
+    if re.search(r"\b(?:BRAC\s+)?Head\s+Office\b", location, re.I):
         return "Head Office, Dhaka"
     return location or None
 
