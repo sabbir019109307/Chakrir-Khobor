@@ -622,5 +622,25 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(jobs[1]["source_name"], "ESDO Careers (official)")
 
 
+    @patch("scripts.collect_jobs.requests.get")
+    def test_esdo_collector_repairs_corrupted_bengali_office_location(self, mocked_get):
+        html = """
+        <html><body><article>
+          <h3>অফিস সহায়ক</h3>
+          <p>Vacancy</p><p>1 position</p>
+          <p>Location</p><p>ইএসিডও ঢাকা অíফস, আদাবর, ঢাকা-১২০৭।</p>
+          <p>Published on</p><p>6 Dec 2026</p>
+          <p>Application deadline</p><p>13 Dec 2026, 5:00 PM</p>
+          <a href="https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/office-assistant.pdf">Circular PDF</a>
+        </article></body></html>
+        """
+        mocked_get.return_value = FakeResponse(html)
+        found = {}
+        count = collect_jobs.collect_esdo_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        self.assertIn("অফিস", found["esdo-office-assistant"]["location"])
+        self.assertNotIn("অíফস", found["esdo-office-assistant"]["location"])
+
+
 if __name__ == "__main__":
     unittest.main()
