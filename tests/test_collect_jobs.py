@@ -584,6 +584,13 @@ class CollectorSafetyTests(unittest.TestCase):
             "https://datum.bd/other/file.pdf"
         ))
 
+    def test_esdo_apply_url_accepts_only_the_official_recruitment_portal(self):
+        self.assertTrue(collect_jobs.same_esdo_apply_url("https://datum.bd/ESDO/career/"))
+        self.assertTrue(collect_jobs.same_esdo_apply_url("https://datum.bd/ESDO/career"))
+        self.assertFalse(collect_jobs.same_esdo_apply_url("http://datum.bd/ESDO/career/"))
+        self.assertFalse(collect_jobs.same_esdo_apply_url("https://datum.bd.attacker.example/ESDO/career/"))
+        self.assertFalse(collect_jobs.same_esdo_apply_url("https://datum.bd/ESDO/other/"))
+
     def test_esdo_parser_extracts_deadline_location_and_vacancy_count(self):
         html = """
         <html><body>
@@ -601,7 +608,9 @@ class CollectorSafetyTests(unittest.TestCase):
             <p>Location</p><p>Cox's Bazar</p>
             <p>Published on</p><p>5 Dec 2026</p>
             <p>Application deadline</p><p>12 Dec 2026, 5:00 PM</p>
+            <p>Application Method</p><p>Online</p>
             <a href="https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0162613122022105309.pdf">Circular PDF</a>
+            <a href="https://datum.bd/ESDO/career/">Apply Now</a>
           </article>
           <article>
             <h3>Expired position</h3>
@@ -620,6 +629,9 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(jobs[0]["division"], "dhaka")
         self.assertEqual(jobs[1]["division"], "chattogram")
         self.assertEqual(jobs[1]["source_name"], "ESDO Careers (official)")
+        self.assertEqual(jobs[1]["application_url"], "https://datum.bd/ESDO/career/")
+        self.assertEqual(jobs[1]["application_method"], "Online")
+        self.assertIsNone(jobs[0]["application_url"])
 
 
     @patch("scripts.collect_jobs.requests.get")
