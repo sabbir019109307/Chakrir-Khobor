@@ -41,6 +41,11 @@ jobs:
           python -m pip install --disable-pip-version-check requests beautifulsoup4 playwright
           python -m playwright install --with-deps chromium
 
+      - name: Refresh main before validation
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+
       - name: Run collector safety tests
         run: python -m unittest discover -s tests -v
 
