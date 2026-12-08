@@ -493,5 +493,82 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_count, 2)
 
 
+    def test_anf_job_url_validation_is_exact(self):
+        self.assertTrue(collect_jobs.same_anf_job_url(
+            "https://anfintbd.com/careers/?anf_job=8636"
+        ))
+        self.assertTrue(collect_jobs.same_anf_job_url(
+            "https://www.anfintbd.com/careers/?anf_job=8636"
+        ))
+        self.assertFalse(collect_jobs.same_anf_job_url(
+            "https://anfintbd.com.attacker.example/careers/?anf_job=8636"
+        ))
+        self.assertFalse(collect_jobs.same_anf_job_url(
+            "http://anfintbd.com/careers/?anf_job=8636"
+        ))
+        self.assertFalse(collect_jobs.same_anf_job_url(
+            "https://anfintbd.com/careers/?anf_job=abc"
+        ))
+        self.assertFalse(collect_jobs.same_anf_job_url(
+            "https://anfintbd.com/apply/?anf_job=8636"
+        ))
+
+    def test_anf_detail_parser_requires_active_deadline_and_extracts_location(self):
+        html = """
+        <html><body>
+          <h2>Apply for Marketing Promotion Officer (MPO)</h2>
+          <p>Sirajganj: Rayganj &amp; Tarash; Pabna: Faridpur &amp; Bhangura; Natore; Naogaon; Rajshahi</p>
+          <p>Application Deadline: 2026-12-10 · 11:59 PM (Bangladesh time)</p>
+          <p>Department: Sales &amp; Marketing</p>
+        </body></html>
+        """
+        soup = collect_jobs.BeautifulSoup(html, "html.parser")
+        job = collect_jobs.parse_anf_job_detail(
+            soup, "https://anfintbd.com/careers/?anf_job=8636", date(2026, 12, 8)
+        )
+        self.assertIsNotNone(job)
+        self.assertEqual(job["id"], "anf-8636")
+        self.assertEqual(job["title"], "Marketing Promotion Officer (MPO)")
+        self.assertEqual(job["division"], "rajshahi")
+        self.assertEqual(job["deadline"], "2026-12-10")
+        expired = collect_jobs.parse_anf_job_detail(
+            soup, "https://anfintbd.com/careers/?anf_job=8636", date(2026, 12, 11)
+        )
+        self.assertIsNone(expired)
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_anf_collector_uses_only_detail_pages_from_official_listing(self, mocked_get):
+        listing = """
+        <html><body>
+          <a href="/careers/?anf_job=8636">View &amp; Apply</a>
+          <a href="/careers/?anf_job=8637">View &amp; Apply</a>
+          <a href="https://anfintbd.com.attacker.example/careers/?anf_job=9999">Fake</a>
+        </body></html>
+        """
+        mpo = """
+        <html><body>
+          <h2>Apply for Marketing Promotion Officer (MPO)</h2>
+          <p>Sirajganj: Rayganj &amp; Tarash; Pabna; Natore; Naogaon; Rajshahi</p>
+          <p>Application Deadline: 2026-12-10 · 11:59 PM (Bangladesh time)</p>
+        </body></html>
+        """
+        tm = """
+        <html><body>
+          <h2>Apply for Territory Manager (TM)</h2>
+          <p>Pabna and Joypurhat districts</p>
+          <p>Application Deadline: 2026-12-10 · 11:59 PM (Bangladesh time)</p>
+        </body></html>
+        """
+        mocked_get.side_effect = [FakeResponse(listing), FakeResponse(mpo), FakeResponse(tm)]
+        found = {}
+        count = collect_jobs.collect_anf_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 2)
+        self.assertEqual(set(found), {"anf-8636", "anf-8637"})
+        self.assertEqual(found["anf-8636"]["category"], "private")
+        self.assertEqual(found["anf-8636"]["division"], "rajshahi")
+        self.assertEqual(found["anf-8637"]["division"], "rajshahi")
+        self.assertEqual(mocked_get.call_count, 3)
+
+
 if __name__ == "__main__":
     unittest.main()
