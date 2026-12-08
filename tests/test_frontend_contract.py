@@ -58,6 +58,15 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("url.protocol==='https:'", html)
         self.assertIn("!url.username&&!url.password", html)
 
+    def test_district_filter_uses_only_confirmed_district_metadata(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="districtFilter"', html)
+        self.assertIn("function getJobDistricts(job)", html)
+        self.assertIn("activeDistrict", html)
+        self.assertIn("getJobDistricts(j).includes(activeDistrict)", html)
+        self.assertIn("updateDistrictOptions(valid)", html)
+        self.assertIn("districts.join(' ')", html)
+
     def test_job_cards_display_location_or_the_detected_division(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("job.location||job.workplace||job.district||divisionLabels[divisionKey]", html)
