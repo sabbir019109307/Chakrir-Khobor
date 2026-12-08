@@ -482,7 +482,8 @@
         // Explicit first-party employer domains: these are verified career-site sources.
         const officialEmployers=host==='pulsetechltd.com'||host.endsWith('.pulsetechltd.com')||
           host==='careers.brac.net'||host==='brac.net'||host.endsWith('.brac.net')||
-          host==='rsc-bd.org'||host.endsWith('.rsc-bd.org');
+          host==='rsc-bd.org'||host.endsWith('.rsc-bd.org')||
+          host==='anfintbd.com'||host.endsWith('.anfintbd.com');
         return url.protocol==='https:'&&(officialGovernment||officialEmployers||verifiedCompany===true)&&!url.username&&!url.password;
       }catch{return false;}
     }
