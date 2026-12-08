@@ -10,7 +10,7 @@ import json
 import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -1270,6 +1270,176 @@ def preserve_unseen_active_private_jobs(
     return preserved
 
 
+FAKIR_CAREERS_URL = "https://career.fakirgroup.com/"
+
+
+def same_fakir_job_url(url: str) -> bool:
+    """Accept only Fakir Group's HTTPS job-description pages with numeric IDs."""
+    try:
+        parsed = urlparse(url)
+        if (
+            parsed.scheme != "https"
+            or (parsed.hostname or "").lower().rstrip(".") != "career.fakirgroup.com"
+            or parsed.username
+            or parsed.password
+            or parsed.port not in (None, 443)
+            or parsed.path.rstrip("/") != "/job_description.php"
+        ):
+            return False
+        query = parse_qs(parsed.query, keep_blank_values=True)
+        return any(
+            re.fullmatch(r"""['"]?\d+['"]?""", value.strip())
+            for value in query.get("id", [])
+        )
+    except ValueError:
+        return False
+
+
+def parse_fakir_date(value: str):
+    """Parse dates shown on Fakir Group career pages, without guessing."""
+    raw = clean(str(value or "")).replace(",", " ")
+    match = re.search(
+        r"\b(\d{1,2})[-/ ]+([A-Za-z]{3,9})[-/ ]+(20\d{2})\b",
+        raw,
+        re.I,
+    )
+    if not match:
+        return None
+    for month_format in ("%b", "%B"):
+        try:
+            month = datetime.strptime(match.group(2), month_format).month
+            return date(int(match.group(3)), month, int(match.group(1)))
+        except ValueError:
+            continue
+    return None
+
+
+def parse_fakir_listing(soup: BeautifulSoup, today: date) -> list[dict]:
+    """Read vacancy cards from Fakir Group's official hiring page."""
+    jobs = []
+    seen = set()
+    ignored_titles = {"job details", "apply", "apply now", "view details", "read more"}
+    for anchor in soup.find_all("a", href=True):
+        source_url = urljoin(FAKIR_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+        if not same_fakir_job_url(source_url) or source_url in seen:
+            continue
+        title = clean(anchor.get_text(" ", strip=True))
+        if not title or title.casefold() in ignored_titles or not 3 <= len(title) <= 240:
+            continue
+
+        context_node = anchor
+        context = title
+        for _ in range(8):
+            if context_node.parent is None:
+                break
+            context_node = context_node.parent
+            candidate = clean(context_node.get_text(" ", strip=True))
+            if re.search(r"\bLast\s*Date\b", candidate, re.I) and title.casefold() in candidate.casefold():
+                context = candidate
+                break
+
+        deadline_match = re.search(
+            r"\bLast\s*Date\s*:?\s*(\d{1,2}[-/ ]+[A-Za-z]{3,9}[-/ ]+20\d{2})",
+            context,
+            re.I,
+        )
+        deadline = parse_fakir_date(deadline_match.group(1)) if deadline_match else None
+        if deadline_match and not deadline:
+            continue
+        if deadline and deadline < today:
+            continue
+        organization_match = re.search(r"Fakir\s+Knitwears\s+Ltd\.?", context, re.I)
+        if not organization_match:
+            continue
+
+        query = parse_qs(urlparse(source_url).query, keep_blank_values=True)
+        job_id = next(
+            (value.strip().strip("'\"") for value in query.get("id", []) if value.strip().strip("'\"").isdigit()),
+            "",
+        )
+        if not job_id:
+            continue
+        seen.add(source_url)
+        jobs.append({
+            "id": "fakir-" + job_id,
+            "title": title[:240],
+            "organization": "Fakir Knitwears Ltd.",
+            "category": "private",
+            "division": None,
+            "published_at": None,
+            "deadline": deadline.isoformat() if deadline else None,
+            "source_name": "Fakir Group Careers (official)",
+            "source_url": source_url,
+            "location": None,
+            "collected_at": datetime.now(timezone.utc).isoformat(),
+        })
+    return jobs
+
+
+def fakir_detail_value(soup: BeautifulSoup, label: str):
+    """Return the text immediately following an exact label on a job detail page."""
+    lines = [clean(str(value)) for value in soup.stripped_strings]
+    wanted = label.casefold()
+    for index, value in enumerate(lines[:-1]):
+        if value.rstrip(":").casefold() == wanted:
+            candidate = lines[index + 1]
+            if candidate and candidate.casefold() not in {
+                "job overview", "job description", "additional requirements"
+            }:
+                return candidate
+    return None
+
+
+def collect_fakirgroup_jobs(found: dict[str, dict], today: date) -> int:
+    """Collect open Fakir Group vacancies from its official career portal."""
+    response = requests.get(
+        FAKIR_CAREERS_URL,
+        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+        timeout=40,
+    )
+    response.raise_for_status()
+    final_url = getattr(response, "url", FAKIR_CAREERS_URL)
+    if (urlparse(final_url).hostname or "").lower().rstrip(".") != "career.fakirgroup.com":
+        raise ValueError("Fakir Group careers page redirected outside the official host")
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    vacancies = parse_fakir_listing(soup, today)
+    detail_errors = []
+    for vacancy in vacancies:
+        try:
+            detail_response = requests.get(
+                vacancy["source_url"],
+                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=30,
+            )
+            detail_response.raise_for_status()
+            detail_url = getattr(detail_response, "url", vacancy["source_url"])
+            if not same_fakir_job_url(detail_url):
+                raise ValueError("Fakir job detail redirected outside the official job page")
+            detail_soup = BeautifulSoup(detail_response.text, "html.parser")
+            location = fakir_detail_value(detail_soup, "Location")
+            posted_raw = fakir_detail_value(detail_soup, "Date Posted")
+            posted = parse_fakir_date(posted_raw) if posted_raw else None
+            vacancy["location"] = location[:240] if location else None
+            vacancy["division"] = infer_division(location or "")
+            vacancy["published_at"] = posted.isoformat() if posted and posted <= today else None
+        except Exception as exc:
+            detail_errors.append(f"{vacancy['id']}: {type(exc).__name__}: {exc}")
+    DEBUG_INFO["fakir_group_careers"] = {
+        "status": response.status_code,
+        "listing_anchors": len(soup.find_all("a", href=True)),
+        "matched_active_jobs": len(vacancies),
+        "detail_errors": detail_errors,
+    }
+    for vacancy in vacancies:
+        found[vacancy["id"]] = vacancy
+    print(
+        f"DEBUG Fakir Group careers anchors={len(soup.find_all('a', href=True))} "
+        f"matched={len(vacancies)} detail_errors={len(detail_errors)}"
+    )
+    return len(vacancies)
+
+
 def main() -> None:
     today = datetime.now(timezone.utc).date()
     now = datetime.now(timezone.utc)
@@ -1289,6 +1459,7 @@ def main() -> None:
         ("BRAC private careers", collect_brac_jobs),
         ("PulseTech private careers", collect_pulsetech_jobs),
         ("RSC private careers", collect_rsc_jobs),
+        ("Fakir Group private careers", collect_fakirgroup_jobs),
     ):
         try:
             collector(found, today)
@@ -1347,7 +1518,7 @@ def main() -> None:
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
-            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers and RSC Careers where available. Always open the original source "
+            "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers and Fakir Group Careers where available. Always open the original source "
             "and verify application status and deadline before applying. Unknown deadlines are not guessed."
         ),
     }
