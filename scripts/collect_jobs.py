@@ -1015,6 +1015,71 @@ def parse_rsc_career_table(soup: BeautifulSoup, today: date) -> list[dict]:
                 "location": location[:240],
                 "collected_at": datetime.now(timezone.utc).isoformat(),
             })
+    # Some versions of the official RSC page render the same three-column
+    # vacancy list as heading/text blocks rather than a semantic HTML table.
+    # Parse only values immediately following the exact Job Title/Location/Deadline
+    # header sequence; this avoids interpreting navigation links as vacancies.
+    if not vacancies:
+        text_lines = [clean(str(value)) for value in soup.stripped_strings]
+        header_at = None
+        for position in range(max(0, len(text_lines) - 2)):
+            if (
+                text_lines[position].casefold() == "job title"
+                and text_lines[position + 1].casefold() == "location"
+                and text_lines[position + 2].casefold() == "deadline"
+            ):
+                header_at = position + 3
+                break
+        if header_at is not None:
+            cursor = header_at
+            row_number = 0
+            while cursor + 2 < len(text_lines):
+                title, location, raw_deadline = text_lines[cursor:cursor + 3]
+                deadline = parse_rsc_deadline(raw_deadline)
+                if (
+                    not title
+                    or title.casefold() in {"life at rsc", "career areas", "growth programmes", "why work at rsc", "benefits"}
+                    or not deadline
+                ):
+                    break
+                if deadline >= today and 3 <= len(title) <= 240:
+                    matching_link = next(
+                        (
+                            anchor for anchor in soup.find_all("a", href=True)
+                            if clean(anchor.get_text(" ", strip=True)).casefold() == title.casefold()
+                            and same_rsc_job_url(urljoin(RSC_CAREERS_URL, anchor["href"]))
+                        ),
+                        None,
+                    )
+                    detail_url = (
+                        urljoin(RSC_CAREERS_URL, matching_link["href"]).split("#", 1)[0]
+                        if matching_link else None
+                    )
+                    row_number += 1
+                    slug = (
+                        urlparse(detail_url).path.rstrip("/").split("/")[-1]
+                        if detail_url else
+                        re.sub(r"[^a-zA-Z0-9]+", "-", title.lower()).strip("-")
+                    )
+                    if not slug:
+                        slug = f"vacancy-{deadline.isoformat()}-{row_number}"
+                    identity = (title.casefold(), location.casefold(), deadline.isoformat())
+                    if identity not in seen:
+                        seen.add(identity)
+                        vacancies.append({
+                            "id": "rsc-" + slug[:110],
+                            "title": title[:240],
+                            "organization": "RMG Sustainability Council (RSC)",
+                            "category": "private",
+                            "division": infer_division(location),
+                            "published_at": None,
+                            "deadline": deadline.isoformat(),
+                            "source_name": "RSC Careers (official)",
+                            "source_url": detail_url or RSC_CAREERS_URL,
+                            "location": location[:240],
+                            "collected_at": datetime.now(timezone.utc).isoformat(),
+                        })
+                cursor += 3
     return vacancies
 
 
