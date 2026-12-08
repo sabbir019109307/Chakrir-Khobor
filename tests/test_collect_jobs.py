@@ -407,5 +407,91 @@ class CollectorSafetyTests(unittest.TestCase):
         mocked_render.assert_called_once()
 
 
+    def test_fakir_group_source_validation_is_exact(self):
+        self.assertTrue(collect_jobs.same_fakir_job_url(
+            "https://career.fakirgroup.com/job_description.php?id='154'"
+        ))
+        self.assertTrue(collect_jobs.same_fakir_job_url(
+            "https://career.fakirgroup.com/job_description.php?id=154"
+        ))
+        self.assertFalse(collect_jobs.same_fakir_job_url(
+            "https://career.fakirgroup.com.attacker.example/job_description.php?id=154"
+        ))
+        self.assertFalse(collect_jobs.same_fakir_job_url(
+            "http://career.fakirgroup.com/job_description.php?id=154"
+        ))
+        self.assertFalse(collect_jobs.same_fakir_job_url(
+            "https://career.fakirgroup.com/job_description.php?id=abc"
+        ))
+        self.assertFalse(collect_jobs.same_fakir_job_url(
+            "https://career.fakirgroup.com/careers/?id=154"
+        ))
+
+    def test_fakir_date_parser_handles_numeric_and_text_months(self):
+        self.assertEqual(
+            collect_jobs.parse_fakir_date("12-12-2026"),
+            date(2026, 12, 12),
+        )
+        self.assertEqual(
+            collect_jobs.parse_fakir_date("12-Dec-2026"),
+            date(2026, 12, 12),
+        )
+        self.assertIsNone(collect_jobs.parse_fakir_date("32-13-2026"))
+
+    def test_fakir_listing_parses_open_jobs_and_skips_expired_or_untrusted_links(self):
+        html = """
+        <html><body>
+          <article>
+            <a href="/job_description.php?id='154'">Officer/Jr. Officer - CCTV Monitoring Cell</a>
+            <span>Negotiable</span><span>Last Date :12-12-2026</span>
+            <span>Fakir Knitwears Ltd.</span>
+            <a href="/job_description.php?id='154'">Job Details</a>
+          </article>
+          <article>
+            <a href="/job_description.php?id='155'">Junior Officer - Knitting</a>
+            <span>Last Date :15-12-2026</span><span>Fakir Knitwears Ltd.</span>
+          </article>
+          <article>
+            <a href="/job_description.php?id='120'">Expired role</a>
+            <span>Last Date :01-12-2026</span><span>Fakir Knitwears Ltd.</span>
+          </article>
+          <article>
+            <a href="https://career.fakirgroup.com.attacker.example/job_description.php?id=156">Fake job</a>
+            <span>Last Date :15-12-2026</span><span>Fakir Knitwears Ltd.</span>
+          </article>
+        </body></html>
+        """
+        soup = collect_jobs.BeautifulSoup(html, "html.parser")
+        jobs = collect_jobs.parse_fakir_listing(soup, date(2026, 12, 8))
+        self.assertEqual([job["id"] for job in jobs], ["fakir-154", "fakir-155"])
+        self.assertEqual(jobs[0]["deadline"], "2026-12-12")
+        self.assertEqual(jobs[0]["source_name"], "Fakir Group Careers (official)")
+
+    @patch("scripts.collect_jobs.requests.get")
+    def test_fakir_collector_enriches_active_job_with_official_location(self, mocked_get):
+        listing = """
+        <html><body><article>
+          <a href="/job_description.php?id='154'">Officer/Jr. Officer - CCTV Monitoring Cell</a>
+          <span>Last Date :12-12-2026</span><span>Fakir Knitwears Ltd.</span>
+        </article></body></html>
+        """
+        detail = """
+        <html><body>
+          <p>Date Posted</p><p>03-Dec-2026</p>
+          <p>Location</p><p>Kayempur, Fatullah, Narayanganj-1420.</p>
+        </body></html>
+        """
+        mocked_get.side_effect = [FakeResponse(listing), FakeResponse(detail)]
+        found = {}
+        count = collect_jobs.collect_fakirgroup_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        job = found["fakir-154"]
+        self.assertEqual(job["published_at"], "2026-12-03")
+        self.assertEqual(job["deadline"], "2026-12-12")
+        self.assertEqual(job["location"], "Kayempur, Fatullah, Narayanganj-1420.")
+        self.assertEqual(job["division"], "dhaka")
+        self.assertEqual(mocked_get.call_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
