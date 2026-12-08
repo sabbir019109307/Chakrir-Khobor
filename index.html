@@ -484,7 +484,8 @@
           host==='careers.brac.net'||host==='brac.net'||host.endsWith('.brac.net')||
           host==='rsc-bd.org'||host.endsWith('.rsc-bd.org')||
           host==='anfintbd.com'||host.endsWith('.anfintbd.com');
-        return url.protocol==='https:'&&(officialGovernment||officialEmployers||verifiedCompany===true)&&!url.username&&!url.password;
+        const officialDocuments=host==='datum.bd'&&url.pathname.startsWith('/ESDO/erp/HR/PDF/VacancyAnnouncement/')&&url.pathname.toLowerCase().endsWith('.pdf');
+        return url.protocol==='https:'&&(officialGovernment||officialEmployers||officialDocuments||verifiedCompany===true)&&!url.username&&!url.password;
       }catch{return false;}
     }
     function jobCard(job,showCountdown=false){
