@@ -1,9 +1,69 @@
 {
-  "updated_at": "2026-12-08T08:19:40.768031+00:00",
+  "updated_at": "2026-12-08T08:23:33.157402+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
-  "count": 50,
+  "count": 54,
   "jobs": [
+    {
+      "id": "anf-8636",
+      "title": "Marketing Promotion Officer (MPO)",
+      "organization": "ANF International & ANF Agro BD",
+      "category": "private",
+      "division": "rajshahi",
+      "published_at": null,
+      "deadline": "2026-12-10",
+      "source_name": "ANF International Careers (official)",
+      "source_url": "https://anfintbd.com/careers/?anf_job=8636",
+      "location": "Sirajganj: Rayganj & Tarash; Pabna: Faridpur & Bhangura; Pabna: Chatmohar & Atgharia; Natore; Naogaon; Rajshahi",
+      "collected_at": "2026-12-08T08:24:16.699653+00:00",
+      "first_seen": "2026-12-08T08:23:33.157402+00:00",
+      "new_until": "2026-12-15T08:23:33.157402+00:00"
+    },
+    {
+      "id": "anf-8637",
+      "title": "Territory Manager (TM)",
+      "organization": "ANF International & ANF Agro BD",
+      "category": "private",
+      "division": "rajshahi",
+      "published_at": null,
+      "deadline": "2026-12-10",
+      "source_name": "ANF International Careers (official)",
+      "source_url": "https://anfintbd.com/careers/?anf_job=8637",
+      "location": "Pabna and Joypurhat districts",
+      "collected_at": "2026-12-08T08:24:18.630602+00:00",
+      "first_seen": "2026-12-08T08:23:33.157402+00:00",
+      "new_until": "2026-12-15T08:23:33.157402+00:00"
+    },
+    {
+      "id": "anf-8654",
+      "title": "Veterinary Nutritionist & Technical Officer",
+      "organization": "ANF International & ANF Agro BD",
+      "category": "private",
+      "division": "rajshahi",
+      "published_at": null,
+      "deadline": "2026-12-10",
+      "source_name": "ANF International Careers (official)",
+      "source_url": "https://anfintbd.com/careers/?anf_job=8654",
+      "location": "Bogura, Bangladesh",
+      "collected_at": "2026-12-08T08:24:20.736687+00:00",
+      "first_seen": "2026-12-08T08:23:33.157402+00:00",
+      "new_until": "2026-12-15T08:23:33.157402+00:00"
+    },
+    {
+      "id": "anf-8655",
+      "title": "Laboratory & Quality Control Officer (Pharmacist / Laboratory Technologist)",
+      "organization": "ANF International & ANF Agro BD",
+      "category": "private",
+      "division": "rajshahi",
+      "published_at": null,
+      "deadline": "2026-12-10",
+      "source_name": "ANF International Careers (official)",
+      "source_url": "https://anfintbd.com/careers/?anf_job=8655",
+      "location": "Bogura, Bangladesh",
+      "collected_at": "2026-12-08T08:24:22.716226+00:00",
+      "first_seen": "2026-12-08T08:23:33.157402+00:00",
+      "new_until": "2026-12-15T08:23:33.157402+00:00"
+    },
     {
       "id": "teletalk-15660",
       "title": "অফিস সহায়ক",
@@ -17,7 +77,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15660",
       "vacancy": "27",
-      "collected_at": "2026-12-08T08:19:42.206226+00:00",
+      "collected_at": "2026-12-08T08:23:34.291965+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -34,7 +94,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15659",
       "vacancy": "03",
-      "collected_at": "2026-12-08T08:19:42.206369+00:00",
+      "collected_at": "2026-12-08T08:23:34.292038+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -51,7 +111,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15658",
       "vacancy": "02",
-      "collected_at": "2026-12-08T08:19:42.206483+00:00",
+      "collected_at": "2026-12-08T08:23:34.292095+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -68,7 +128,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15657",
       "vacancy": "02",
-      "collected_at": "2026-12-08T08:19:42.206585+00:00",
+      "collected_at": "2026-12-08T08:23:34.292145+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -85,7 +145,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/dcnarail202611/",
       "job_code": "15656",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.206673+00:00",
+      "collected_at": "2026-12-08T08:23:34.292203+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -100,7 +160,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-08T08:20:19.690605+00:00",
+      "collected_at": "2026-12-08T08:24:11.746670+00:00",
       "first_seen": "2026-12-08T07:50:34.487378+00:00",
       "new_until": "2026-12-15T07:50:34.487378+00:00"
     },
@@ -115,7 +175,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-08T08:20:19.692374+00:00",
+      "collected_at": "2026-12-08T08:24:11.748010+00:00",
       "first_seen": "2026-12-08T07:50:34.487378+00:00",
       "new_until": "2026-12-15T07:50:34.487378+00:00"
     },
@@ -130,7 +190,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram, Dhaka",
-      "collected_at": "2026-12-08T08:20:19.694121+00:00",
+      "collected_at": "2026-12-08T08:24:11.749306+00:00",
       "first_seen": "2026-12-08T07:50:34.487378+00:00",
       "new_until": "2026-12-15T07:50:34.487378+00:00"
     },
@@ -147,7 +207,7 @@
       "source_url": "https://rrfrangpur.teletalk.com.bd/rrfrang2026/",
       "job_code": "15655",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.206771+00:00",
+      "collected_at": "2026-12-08T08:23:34.292263+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -164,7 +224,7 @@
       "source_url": "https://rrfrangpur.teletalk.com.bd/rrfrang2026/",
       "job_code": "15654",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.206840+00:00",
+      "collected_at": "2026-12-08T08:23:34.292326+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -181,7 +241,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15653",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.206946+00:00",
+      "collected_at": "2026-12-08T08:23:34.292384+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -198,7 +258,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15652",
       "vacancy": "120",
-      "collected_at": "2026-12-08T08:19:42.207022+00:00",
+      "collected_at": "2026-12-08T08:23:34.292435+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -215,7 +275,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15651",
       "vacancy": "17",
-      "collected_at": "2026-12-08T08:19:42.207117+00:00",
+      "collected_at": "2026-12-08T08:23:34.292484+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -232,7 +292,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15650",
       "vacancy": "03",
-      "collected_at": "2026-12-08T08:19:42.207185+00:00",
+      "collected_at": "2026-12-08T08:23:34.292531+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -249,7 +309,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15649",
       "vacancy": "03",
-      "collected_at": "2026-12-08T08:19:42.207276+00:00",
+      "collected_at": "2026-12-08T08:23:34.292577+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -266,7 +326,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15648",
       "vacancy": "15",
-      "collected_at": "2026-12-08T08:19:42.207343+00:00",
+      "collected_at": "2026-12-08T08:23:34.292623+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -281,7 +341,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/deputy-manager-strategic-initiatives-frugal-innovation-forum-social-innovation-lab-3207?bulk=false",
       "location": "Head Office",
-      "collected_at": "2026-12-08T08:20:07.681824+00:00",
+      "collected_at": "2026-12-08T08:23:59.979531+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -296,7 +356,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/manager-events-advocacy-for-social-change-3206?bulk=false",
       "location": "Head Office",
-      "collected_at": "2026-12-08T08:20:07.682032+00:00",
+      "collected_at": "2026-12-08T08:23:59.979699+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -311,7 +371,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/মযনজমনট-অযসসযট-দব-মইকরফইনযনস-করমসচ-3205?bulk=false",
       "location": "ব্র্যাকের মাঠ কার্যালয় (বাংলাদেশের যেকোনো স্থানে কাজ করার জন্য প্রস্তুত থাকতে হবে)।",
-      "collected_at": "2026-12-08T08:20:07.682225+00:00",
+      "collected_at": "2026-12-08T08:23:59.979839+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -326,7 +386,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/deputy-manager-data-warehouse-reporting-microfinance-programme-3204?bulk=false",
       "location": "BRAC Head Office",
-      "collected_at": "2026-12-08T08:20:07.682422+00:00",
+      "collected_at": "2026-12-08T08:23:59.979953+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -341,7 +401,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/lead-narrative-insights-unit-advocacy-for-social-change-3200?bulk=false",
       "location": "Head Office",
-      "collected_at": "2026-12-08T08:20:07.682591+00:00",
+      "collected_at": "2026-12-08T08:23:59.980060+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -356,7 +416,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/senior-officer-learning-and-development-3198?bulk=false",
       "location": "Head Office",
-      "collected_at": "2026-12-08T08:20:07.682748+00:00",
+      "collected_at": "2026-12-08T08:23:59.980160+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -371,7 +431,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/manager-reporting-and-documentation-advocacy-for-social-change-3189?bulk=false",
       "location": "Head Office",
-      "collected_at": "2026-12-08T08:20:07.682904+00:00",
+      "collected_at": "2026-12-08T08:23:59.980258+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -386,7 +446,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/specialist-agriculture-and-food-security-integrated-development-programme-idp-3188?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-08T08:20:07.683059+00:00",
+      "collected_at": "2026-12-08T08:23:59.980373+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -403,7 +463,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15647",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.207471+00:00",
+      "collected_at": "2026-12-08T08:23:34.292676+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -420,7 +480,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15646",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.207570+00:00",
+      "collected_at": "2026-12-08T08:23:34.292722+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -437,7 +497,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15645",
       "vacancy": "07",
-      "collected_at": "2026-12-08T08:19:42.207640+00:00",
+      "collected_at": "2026-12-08T08:23:34.292770+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -454,7 +514,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15644",
       "vacancy": "02",
-      "collected_at": "2026-12-08T08:19:42.207751+00:00",
+      "collected_at": "2026-12-08T08:23:34.292822+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -471,7 +531,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15643",
       "vacancy": "10",
-      "collected_at": "2026-12-08T08:19:42.207813+00:00",
+      "collected_at": "2026-12-08T08:23:34.292869+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -488,7 +548,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15642",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.207910+00:00",
+      "collected_at": "2026-12-08T08:23:34.292915+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -505,7 +565,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15641",
       "vacancy": "01",
-      "collected_at": "2026-12-08T08:19:42.207993+00:00",
+      "collected_at": "2026-12-08T08:23:34.292957+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -520,7 +580,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.799133+00:00",
+      "collected_at": "2026-12-08T08:24:01.083216+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -535,7 +595,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.799479+00:00",
+      "collected_at": "2026-12-08T08:24:01.083482+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -550,7 +610,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-08T08:20:08.799780+00:00",
+      "collected_at": "2026-12-08T08:24:01.083695+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -565,7 +625,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.800045+00:00",
+      "collected_at": "2026-12-08T08:24:01.083877+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -580,7 +640,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.800326+00:00",
+      "collected_at": "2026-12-08T08:24:01.084071+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -595,7 +655,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.800604+00:00",
+      "collected_at": "2026-12-08T08:24:01.084244+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -610,7 +670,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.800849+00:00",
+      "collected_at": "2026-12-08T08:24:01.084423+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -625,7 +685,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.801108+00:00",
+      "collected_at": "2026-12-08T08:24:01.084602+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -640,7 +700,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.801380+00:00",
+      "collected_at": "2026-12-08T08:24:01.084778+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -655,7 +715,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.801653+00:00",
+      "collected_at": "2026-12-08T08:24:01.084955+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -670,7 +730,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.801920+00:00",
+      "collected_at": "2026-12-08T08:24:01.085136+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -685,7 +745,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.802179+00:00",
+      "collected_at": "2026-12-08T08:24:01.085322+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -700,7 +760,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T08:20:08.802486+00:00",
+      "collected_at": "2026-12-08T08:24:01.085499+00:00",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -715,7 +775,7 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='154'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T08:20:19.990746+00:00",
+      "collected_at": "2026-12-08T08:24:11.916726+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -730,7 +790,7 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='153'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T08:20:19.990878+00:00",
+      "collected_at": "2026-12-08T08:24:11.916822+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -745,7 +805,7 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='152'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T08:20:19.990978+00:00",
+      "collected_at": "2026-12-08T08:24:11.916888+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -760,7 +820,7 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='151'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T08:20:19.991073+00:00",
+      "collected_at": "2026-12-08T08:24:11.916948+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -775,7 +835,7 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='128'",
       "location": "Kayempur, Fatullah, Narayanganj",
-      "collected_at": "2026-12-08T08:20:19.991167+00:00",
+      "collected_at": "2026-12-08T08:24:11.917005+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -790,7 +850,7 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='126'",
       "location": "Kayempur, Fatullah, Narayanganj",
-      "collected_at": "2026-12-08T08:20:19.991270+00:00",
+      "collected_at": "2026-12-08T08:24:11.917061+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     }
@@ -991,6 +1051,14 @@
       "matched_active_jobs": 6,
       "detail_errors": []
     },
+    "anf_careers": {
+      "status": 200,
+      "listing_anchors": 61,
+      "detail_pages_found": 4,
+      "matched_active_jobs": 4,
+      "detail_errors": [],
+      "browser_rendered": false
+    },
     "bpsc_updates": {
       "notification-circulars": {
         "status": 200,
@@ -1002,5 +1070,5 @@
       }
     }
   },
-  "note": "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers and Fakir Group Careers where available. Always open the original source and verify application status and deadline before applying. Unknown deadlines are not guessed."
+  "note": "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers, Fakir Group Careers and ANF International Careers where available. Always open the original source and verify application status and deadline before applying. Unknown deadlines are not guessed."
 }
