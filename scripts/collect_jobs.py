@@ -372,6 +372,8 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 if clean(str(job.get(k) or ""))
             ))
             location_text = ", ".join(location_parts)
+            if not location_text and re.search(r"anti[- ]corruption commission|দুর্নীতি দমন কমিশন", org, re.I):
+                location_text = "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়"
             key = "teletalk-" + job_id
             found[key] = {
                 "id": key,
@@ -604,6 +606,14 @@ def parse_english_date(value: str):
     return None
 
 
+def normalize_brac_location(value: str):
+    """Map BRAC's explicit Head Office label to its verified Dhaka headquarters."""
+    location = clean(str(value or ""))
+    if re.search(r"\\b(?:BRAC\\s+)?Head\\s+Office\\b", location, re.I):
+        return "Head Office, Dhaka"
+    return location or None
+
+
 def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
     """Collect active vacancies from BRAC's official careers listing."""
     # BRAC's careers page may return a JS-oriented shell to bot-like user agents.
@@ -758,6 +768,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
             continue
 
         location = cells[1] if len(cells) > 1 else ""
+        location = normalize_brac_location(location)
         published = None
         published_match = re.search(
             r"Date Posted\s*:?\s*([A-Za-z]{3,9}\s+\d{1,2},\s+20\d{2})",
