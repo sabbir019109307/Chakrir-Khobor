@@ -272,6 +272,86 @@ DIVISION_DISTRICTS = {
   ]
 }
 
+DISTRICT_NAMES = {
+    "dhaka": ["Dhaka", "ঢাকা"], "faridpur": ["Faridpur", "ফরিদপুর"],
+    "gazipur": ["Gazipur", "গাজীপুর"], "gopalganj": ["Gopalganj", "গোপালগঞ্জ"],
+    "kishoreganj": ["Kishoreganj", "কিশোরগঞ্জ"], "madaripur": ["Madaripur", "মাদারীপুর"],
+    "manikganj": ["Manikganj", "মানিকগঞ্জ"], "munshiganj": ["Munshiganj", "মুন্সীগঞ্জ"],
+    "narayanganj": ["Narayanganj", "নারায়ণগঞ্জ", "নারায়ণগঞ্জ"], "narsingdi": ["Narsingdi", "নরসিংদী"],
+    "rajbari": ["Rajbari", "রাজবাড়ী", "রাজবাড়ী"], "shariatpur": ["Shariatpur", "শরীয়তপুর", "শরীয়তপুর"],
+    "tangail": ["Tangail", "টাঙ্গাইল"], "chattogram": ["Chattogram", "Chittagong", "চট্টগ্রাম"],
+    "bandarban": ["Bandarban", "বান্দরবান"], "brahmanbaria": ["Brahmanbaria", "ব্রাহ্মণবাড়িয়া", "ব্রাহ্মণবাড়িয়া"],
+    "chandpur": ["Chandpur", "চাঁদপুর"], "cumilla": ["Cumilla", "Comilla", "কুমিল্লা"],
+    "coxsbazar": ["Cox's Bazar", "Coxs Bazar", "কক্সবাজার"], "feni": ["Feni", "ফেনী"],
+    "khagrachhari": ["Khagrachhari", "Khagrachari", "খাগড়াছড়ি", "খাগড়াছড়ি"],
+    "lakshmipur": ["Lakshmipur", "লক্ষ্মীপুর"], "noakhali": ["Noakhali", "নোয়াখালী", "নোয়াখালী"],
+    "rangamati": ["Rangamati", "রাঙ্গামাটি", "রাঙামাটি"], "rajshahi": ["Rajshahi", "রাজশাহী"],
+    "bogura": ["Bogura", "Bogra", "বগুড়া", "বগুড়া"], "chapainawabganj": ["Chapainawabganj", "Chapai Nawabganj", "চাঁপাইনবাবগঞ্জ"],
+    "joypurhat": ["Joypurhat", "জয়পুরহাট", "জয়পুরহাট"], "naogaon": ["Naogaon", "নওগাঁ"],
+    "natore": ["Natore", "নাটোর"], "pabna": ["Pabna", "পাবনা"], "sirajganj": ["Sirajganj", "সিরাজগঞ্জ"],
+    "khulna": ["Khulna", "খুলনা"], "bagerhat": ["Bagerhat", "বাগেরহাট"],
+    "chuadanga": ["Chuadanga", "চুয়াডাঙ্গা", "চুয়াডাঙ্গা"], "jashore": ["Jashore", "Jessore", "যশোর"],
+    "jhenaidah": ["Jhenaidah", "ঝিনাইদহ"], "kushtia": ["Kushtia", "কুষ্টিয়া", "কুষ্টিয়া"],
+    "magura": ["Magura", "মাগুরা"], "meherpur": ["Meherpur", "মেহেরপুর"],
+    "narail": ["Narail", "নড়াইল", "নড়াইল"], "satkhira": ["Satkhira", "সাতক্ষীরা"],
+    "barishal": ["Barishal", "বরিশাল"], "barguna": ["Barguna", "বরগুনা"],
+    "bhola": ["Bhola", "ভোলা"], "jhalokati": ["Jhalokati", "ঝালকাঠি"],
+    "patuakhali": ["Patuakhali", "পটুয়াখালী", "পটুয়াখালী"], "pirojpur": ["Pirojpur", "পিরোজপুর"],
+    "sylhet": ["Sylhet", "সিলেট"], "habiganj": ["Habiganj", "হবিগঞ্জ"],
+    "moulvibazar": ["Moulvibazar", "মৌলভীবাজার"], "sunamganj": ["Sunamganj", "সুনামগঞ্জ"],
+    "rangpur": ["Rangpur", "রংপুর"], "dinajpur": ["Dinajpur", "দিনাজপুর"],
+    "gaibandha": ["Gaibandha", "গাইবান্ধা"], "kurigram": ["Kurigram", "কুড়িগ্রাম", "কুড়িগ্রাম"],
+    "lalmonirhat": ["Lalmonirhat", "লালমনিরহাট"], "nilphamari": ["Nilphamari", "নীলফামারী"],
+    "panchagarh": ["Panchagarh", "পঞ্চগড়", "পঞ্চগড়"], "thakurgaon": ["Thakurgaon", "ঠাকুরগাঁও"],
+    "mymensingh": ["Mymensingh", "ময়মনসিংহ", "ময়মনসিংহ"], "jamalpur": ["Jamalpur", "জামালপুর"],
+    "netrokona": ["Netrokona", "নেত্রকোনা"], "sherpur": ["Sherpur", "শেরপুর"],
+}
+
+DISTRICT_LABELS = {
+    key: aliases[0] for key, aliases in DISTRICT_NAMES.items()
+}
+
+
+def infer_districts(value: str) -> list[str]:
+    """Return only explicitly named districts, not nationwide or division-only areas."""
+    text = clean(str(value or "")).casefold().replace(chr(96), "'")
+    if not text or re.search(
+        r"anywhere\s+in\s+bangladesh|বাংলাদেশের\s+যেকোনো\s+স্থানে|সারা\s+বাংলাদেশ",
+        text,
+        re.I,
+    ):
+        return []
+    matches = []
+    for district, aliases in DISTRICT_NAMES.items():
+        for alias in aliases:
+            alias_text = alias.casefold().replace(chr(96), "'")
+            if re.fullmatch(r"[a-z][a-z' ]*", alias_text):
+                match = re.search(
+                    rf"(?<![a-z]){re.escape(alias_text)}(?![a-z])", text
+                )
+            else:
+                match = None
+                position = text.find(alias_text)
+                if position >= 0:
+                    matches.append((position, district))
+                    break
+            if match:
+                if re.match(r"\s*(?:dvn|division|বিভাগ)\b", text[match.end():], re.I):
+                    continue
+                matches.append((match.start(), district))
+                break
+    ordered = []
+    for _, district in sorted(matches, key=lambda item: item[0]):
+        if district not in ordered:
+            ordered.append(district)
+    return ordered
+
+
+LOCATION_SEARCH_TERMS = (
+    "Mymensingh", "Jamalpur", "Netrokona", "Sherpur", "Tangail", "Kishoreganj"
+)
+
+
 def infer_division(value: str):
     """Return the first explicitly named division/district in the source text."""
     text = clean(str(value or "")).casefold()
@@ -320,31 +400,40 @@ def nearest_card(node, marker: str):
 
 
 def collect_api_jobs(found: dict[str, dict], today: date) -> int:
-    """Use Teletalk's published-jobs JSON API; the public HTML is a JS shell in CI."""
+    """Collect Teletalk notices plus targeted district searches beyond the default first page."""
     endpoint = BASE + "/api/v1/published-jobs/search"
-    total = 0
-    # Empty search returns the broadest set where supported; fallback terms widen coverage.
-    for keyword in ("", "নিয়োগ", "job", "assistant", "অফিস"):
-        response = requests.get(
-            endpoint,
-            params={"searchKeyword": keyword},
-            headers={**HEADERS, "Accept": "application/json"},
-            timeout=40,
-        )
-        response.raise_for_status()
+    query_errors = []
+    search_terms = ("",) + LOCATION_SEARCH_TERMS
+    for keyword in search_terms:
+        try:
+            response = requests.get(
+                endpoint,
+                params={"searchKeyword": keyword},
+                headers={**HEADERS, "Accept": "application/json"},
+                timeout=40,
+            )
+            response.raise_for_status()
+        except requests.RequestException as exc:
+            if not keyword:
+                raise
+            query_errors.append(f"{keyword}: {type(exc).__name__}: {exc}")
+            continue
         try:
             payload = response.json()
         except ValueError:
-            print(f"WARNING API keyword={keyword!r} did not return JSON")
+            if not keyword:
+                print("WARNING API default search did not return JSON")
             continue
         records = payload.get("govtJobs", []) if isinstance(payload, dict) else []
         if not isinstance(records, list):
             continue
+
         for job in records:
             if not isinstance(job, dict):
                 continue
             job_id = str(job.get("job_primary_id") or "").strip()
             title = clean(str(job.get("job_title_bn") or job.get("job_title") or ""))
+            title_english = clean(str(job.get("job_title_en") or job.get("job_title") or ""))
             org = clean(str(job.get("org_name_bn") or job.get("org_name") or ""))
             org = org.replace("Feni Distric", "Feni District")
             if not job_id or not title:
@@ -358,29 +447,46 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 source_url = BASE + "/"
             else:
                 parsed_source = urlparse(source_url)
-                # Upgrade official HTTP links to HTTPS and discard any default port.
                 source_url = parsed_source._replace(
                     scheme="https", netloc=parsed_source.hostname
                 ).geturl()
-            published_raw = str(job.get("published_date") or job.get("publish_date") or job.get("created_at") or "")
+            published_raw = str(
+                job.get("published_date") or job.get("publish_date") or job.get("created_at") or ""
+            )
             published = parse_date(published_raw) if published_raw else None
             if published and published > today:
                 published = None
             location_parts = list(dict.fromkeys(
                 clean(str(job.get(k) or ""))
-                for k in ("district", "district_name", "location", "job_location", "address", "org_address")
+                for k in (
+                    "district", "district_name", "location", "job_location",
+                    "address", "org_address", "workplace"
+                )
                 if clean(str(job.get(k) or ""))
             ))
+            title_location = " ".join(value for value in (title_english, title, org) if value)
+            districts = infer_districts(" ".join(location_parts))
+            if not districts:
+                districts = infer_districts(title_location)
             location_text = ", ".join(location_parts)
-            if not location_text and re.search(r"anti[- ]corruption commission|দুর্নীতি দমন কমিশন", org, re.I):
+            if not location_text and len(districts) == 1:
+                location_text = DISTRICT_LABELS.get(districts[0], districts[0].title())
+            if not location_text and re.search(
+                r"anti[- ]corruption commission|দুর্নীতি দমন কমিশন", org, re.I
+            ):
                 location_text = "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়"
+
             key = "teletalk-" + job_id
             found[key] = {
                 "id": key,
                 "title": title[:240],
                 "organization": org[:140],
                 "category": "government",
-                "division": infer_division(" ".join(location_parts + [title, org, source_url])),
+                "division": infer_division(
+                    " ".join(location_parts + [title_location, org, source_url])
+                ),
+                "district": districts[0] if len(districts) == 1 else None,
+                "districts": districts,
                 "location": location_text[:240] if location_text else None,
                 "published_at": published.isoformat() if published else None,
                 "deadline": deadline.isoformat() if deadline else None,
@@ -390,12 +496,18 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 "vacancy": job.get("vacancy"),
                 "collected_at": datetime.now(timezone.utc).isoformat(),
             }
-        total = len(found)
-        print(f"DEBUG API keyword={keyword!r} records={len(records)} collected_total={total}")
-        # Empty keyword usually gives the whole published list; don't make needless calls.
-        if keyword == "" and records:
-            break
-    DEBUG_INFO["teletalk_api"] = {"endpoint": endpoint, "unique_jobs": total}
+
+    total = len(found)
+    DEBUG_INFO["teletalk_api"] = {
+        "endpoint": endpoint,
+        "unique_jobs": total,
+        "district_search_terms": list(LOCATION_SEARCH_TERMS),
+        "query_errors": query_errors,
+    }
+    print(
+        f"DEBUG API district searches={len(LOCATION_SEARCH_TERMS)} "
+        f"unique_jobs={total} query_errors={len(query_errors)}"
+    )
     return total
 
 
