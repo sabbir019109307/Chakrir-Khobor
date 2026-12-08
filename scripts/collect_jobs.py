@@ -1298,6 +1298,12 @@ def same_fakir_job_url(url: str) -> bool:
 def parse_fakir_date(value: str):
     """Parse dates shown on Fakir Group career pages, without guessing."""
     raw = clean(str(value or "")).replace(",", " ")
+    numeric = re.search(r"\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2})\b", raw)
+    if numeric:
+        try:
+            return date(int(numeric.group(3)), int(numeric.group(2)), int(numeric.group(1)))
+        except ValueError:
+            return None
     match = re.search(
         r"\b(\d{1,2})[-/ ]+([A-Za-z]{3,9})[-/ ]+(20\d{2})\b",
         raw,
@@ -1339,7 +1345,7 @@ def parse_fakir_listing(soup: BeautifulSoup, today: date) -> list[dict]:
                 break
 
         deadline_match = re.search(
-            r"\bLast\s*Date\s*:?\s*(\d{1,2}[-/ ]+[A-Za-z]{3,9}[-/ ]+20\d{2})",
+            r"\bLast\s*Date\s*:?\s*(\d{1,2}[-/ ]+[A-Za-z0-9]{1,9}[-/ ]+20\d{2})",
             context,
             re.I,
         )
