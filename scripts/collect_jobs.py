@@ -313,7 +313,7 @@ DISTRICT_LABELS = {
 
 
 def infer_districts(value: str) -> list[str]:
-    """Return only explicitly named districts, not nationwide or division-only areas."""
+    """Return explicitly named districts, excluding postings clearly scoped to a whole division."""
     text = clean(str(value or "")).casefold().replace(chr(96), "'")
     if not text or re.search(
         r"anywhere\s+in\s+bangladesh|বাংলাদেশের\s+যেকোনো\s+স্থানে|সারা\s+বাংলাদেশ",
@@ -329,23 +329,30 @@ def infer_districts(value: str) -> list[str]:
                 match = re.search(
                     rf"(?<![a-z]){re.escape(alias_text)}(?![a-z])", text
                 )
-            else:
-                match = None
-                position = text.find(alias_text)
-                if position >= 0:
-                    matches.append((position, district))
-                    break
-            if match:
-                if re.match(r"\s*(?:dvn|division|বিভাগ)\b", text[match.end():], re.I):
+                if not match:
                     continue
-                matches.append((match.start(), district))
-                break
+                position, end_position = match.start(), match.end()
+            else:
+                position = text.find(alias_text)
+                if position < 0:
+                    continue
+                end_position = position + len(alias_text)
+
+            following = text[end_position:]
+            # Bengali aliases need the same suffix guard as Latin aliases.
+            # This avoids treating "ময়মনসিংহ বিভাগ" as "ময়মনসিংহ জেলা".
+            if (
+                re.match(r"\s*(?:dvn|division)\b", following, re.I)
+                or re.match(r"\s*বিভাগ(?:\s|[^\w]|$)", following)
+            ):
+                continue
+            matches.append((position, district))
+            break
     ordered = []
     for _, district in sorted(matches, key=lambda item: item[0]):
         if district not in ordered:
             ordered.append(district)
     return ordered
-
 
 LOCATION_SEARCH_TERMS = (
     "Mymensingh", "Jamalpur", "Netrokona", "Sherpur", "Tangail", "Kishoreganj"
