@@ -237,7 +237,62 @@
     .quick-panel{max-height:min(70vh,520px);overflow-y:auto;overscroll-behavior:contain}
     .quick-panel a{display:block}
     @media(max-width:800px){main section[id],#deadlineTitle,#newJobsTitle,#pageEnd{scroll-margin-top:82px}}
-  </style>
+  
+    /* Premium colour accents and refined editorial hierarchy */
+    .hero h1 span{background:linear-gradient(90deg,#b8ffe0 0%,#ffe59b 52%,#b9d9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+    .eyebrow{border-color:#a9f1cf66;background:linear-gradient(100deg,#ffffff1c,#ffffff09);box-shadow:inset 0 1px 0 #ffffff22;color:#e8fff4;letter-spacing:.15px}
+    .hero-note{color:#e2fff1!important}
+    .section-head h2{color:#173d2e;letter-spacing:-.25px}
+    .section-head h2:after{content:"";display:block;width:46px;height:3px;margin-top:8px;border-radius:8px;background:linear-gradient(90deg,#0b9b6b,#f0b84b)}
+    .section-head p{line-height:1.65}
+    .stat:nth-child(1) .stat-icon{background:#e9efff;color:#4264c5}
+    .stat:nth-child(2) .stat-icon{background:#e5f7ed;color:#07845a}
+    .stat:nth-child(3) .stat-icon{background:#fff4df;color:#bd7b12}
+    .stat:nth-child(4) .stat-icon{background:#f2eaff;color:#8051bd}
+    .stat:nth-child(1) strong{color:#4264c5}.stat:nth-child(2) strong{color:#07845a}.stat:nth-child(3) strong{color:#bd7b12}.stat:nth-child(4) strong{color:#8051bd}
+    #divisionCategories .category:nth-child(4n+1) .cat-icon{background:#e9efff;color:#4264c5}
+    #divisionCategories .category:nth-child(4n+2) .cat-icon{background:#e3f7f7;color:#16858a}
+    #divisionCategories .category:nth-child(4n+3) .cat-icon{background:#fff3df;color:#bd7b12}
+    #divisionCategories .category:nth-child(4n) .cat-icon{background:#f0eaff;color:#8051bd}
+    #jobTypes .category:nth-child(4n+1) .cat-icon{background:#e9efff;color:#4264c5}
+    #jobTypes .category:nth-child(4n+2) .cat-icon{background:#e5f7ed;color:#07845a}
+    #jobTypes .category:nth-child(4n+3) .cat-icon{background:#fff3df;color:#bd7b12}
+    #jobTypes .category:nth-child(4n) .cat-icon{background:#f3eaff;color:#8051bd}
+    .category strong{color:#203e31}
+    .category:hover strong{color:#087b55}
+    .priority-card.deadline{background:linear-gradient(145deg,#fff 0%,#fff9f6 100%);border-top-color:#e16b50}
+    .priority-card.latest{background:linear-gradient(145deg,#fff 0%,#f5fcf8 100%);border-top-color:#0c9a6a}
+    .deadline-details .deadline-heading h2{color:#a94d37}
+    .latest-details .deadline-heading h2{color:#087b55}
+    .priority-card .deadline-hint{line-height:1.5}
+    .priority-card.latest .priority-chip{background:#ddf6e8;color:#08764f}
+    .priority-card.deadline .priority-chip{background:#ffebe5;color:#b54d36}
+    .guide{position:relative;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+    .guide:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(19,67,45,.09);border-color:#c5e4d1}
+    .guide:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#0c9a6a,#f0b84b)}
+    .guide:nth-child(2):before{background:linear-gradient(180deg,#5576d8,#9c75d1)}
+    .guide:nth-child(3):before{background:linear-gradient(180deg,#e16b50,#f0b84b)}
+    .guide-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#e5f7ed}
+    .guide:nth-child(2) .guide-icon{background:#eeeaff}
+    .guide:nth-child(3) .guide-icon{background:#fff0e9}
+    .guide h3{color:#1e4935;line-height:1.4}
+    .guide p{line-height:1.8}
+    .cta{background:radial-gradient(circle at 90% 20%,#d6f2e2 0,transparent 32%),linear-gradient(110deg,#e8f4ff 0%,#e9f8ef 52%,#fff6e5 100%);border-color:#d8e9df}
+    .cta h2{color:#174b36}
+    .cta p{line-height:1.7}
+    .cta a{background:linear-gradient(110deg,#087b55,#0c9a6a);box-shadow:0 5px 14px #087b5528;transition:transform .18s ease,box-shadow .18s ease}
+    .cta a:hover{transform:translateY(-2px);box-shadow:0 8px 18px #087b5538}
+    .viewall{background:#e9f7ef;padding:8px 13px;border-radius:999px}
+    .filter.active{background:linear-gradient(110deg,#087b55,#0c9a6a);border-color:#087b55;box-shadow:0 4px 12px #087b5528}
+    .empty{background:linear-gradient(145deg,#f7fbff,#f5fbf7);border-color:#cbdedb}
+    .empty h3{color:#24543e}
+    .empty .empty-icon{filter:saturate(1.2)}
+    .brand{background:linear-gradient(90deg,#087b55,#3287a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .footgrid h4{color:#b8f0d4}
+    .footlinks a:hover{color:#ffe09a}
+    @media(prefers-reduced-motion:reduce){.guide,.cta a,.category{transition:none!important}.guide:hover,.cta a:hover,.category:hover{transform:none!important}}
+
+</style>
 </head>
 <body>
   <div class="app-update" id="appUpdateBar" role="status" aria-live="polite"><div class="wrap"><p id="appUpdateText">নতুন আপডেট প্রস্তুত</p><button id="applyAppUpdate" type="button">এখন আপডেট করুন</button></div></div>
