@@ -485,7 +485,7 @@
           host==='rsc-bd.org'||host.endsWith('.rsc-bd.org')||
           host==='anfintbd.com'||host.endsWith('.anfintbd.com');
         const officialDocuments=host==='datum.bd'&&url.pathname.startsWith('/ESDO/erp/HR/PDF/VacancyAnnouncement/')&&url.pathname.toLowerCase().endsWith('.pdf');
-        const esdoApplication=host==='datum.bd'&&url.pathname.replace(/\\/+$/,'')==='/ESDO/career';
+        const esdoApplication=host==='datum.bd'&&(url.pathname==='/ESDO/career/'||url.pathname==='/ESDO/career');
         return url.protocol==='https:'&&(officialGovernment||officialEmployers||officialDocuments||esdoApplication||verifiedCompany===true)&&!url.username&&!url.password;
       }catch{return false;}
     }
