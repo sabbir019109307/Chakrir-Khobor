@@ -929,17 +929,17 @@ def same_rsc_listing_url(url: str) -> bool:
 
 def parse_rsc_deadline(value: str):
     """Parse explicit deadline values from RSC's official vacancy table."""
-    raw = clean(str(value or "")).replace("\\u00a0", " ")
+    raw = clean(str(value or "")).replace("\u00a0", " ")
     parsed = parse_english_date(raw)
     if parsed:
         return parsed
-    match = re.search(r"\\b(20\\d{2})[-/](\\d{1,2})[-/](\\d{1,2})\\b", raw)
+    match = re.search(r"\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b", raw)
     if match:
         try:
             return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
         except ValueError:
             return None
-    match = re.search(r"\\b(\\d{1,2})[-/ ]+([A-Za-z]{3,9})[,/ -]+(20\\d{2})\\b", raw)
+    match = re.search(r"\b(\d{1,2})[-/ ]+([A-Za-z]{3,9})[,/ -]+(20\d{2})\b", raw)
     if match:
         for month_format in ("%B", "%b"):
             try:
