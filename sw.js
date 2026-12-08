@@ -1,4 +1,4 @@
-const CACHE_NAME='chakrir-khobor-shell-v9';
+const CACHE_NAME='chakrir-khobor-shell-v10';
 const SHELL=['./','./index.html','./manifest.json?v=3','./favicon.svg','./app-icon.svg','./app-icon-192.png','./app-icon-512.png','./app-icon-512-maskable.png','./app-icon-192.png?v=3','./app-icon-512.png?v=3','./app-icon-512-maskable.png?v=3','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await Promise.allSettled(SHELL.map(path=>cache.add(path)));}));});
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
