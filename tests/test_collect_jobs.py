@@ -52,6 +52,19 @@ class CollectorSafetyTests(unittest.TestCase):
         )
         self.assertIsNone(collect_jobs.infer_division("জাতীয় পর্যায়ের নিয়োগ"))
 
+    def test_multi_city_location_uses_the_first_named_city(self):
+        self.assertEqual(
+            collect_jobs.infer_division("Chattogram, Dhaka"),
+            "chattogram",
+        )
+        self.assertEqual(
+            collect_jobs.infer_division("Dhaka, Chattogram"),
+            "dhaka",
+        )
+        self.assertIsNone(
+            collect_jobs.infer_division("Anywhere in Bangladesh")
+        )
+
     @patch("scripts.collect_jobs.requests.get")
     def test_api_rejects_expired_and_untrusted_application_links(self, mocked_get):
         mocked_get.return_value = FakeResponse({
