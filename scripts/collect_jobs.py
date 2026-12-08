@@ -1653,6 +1653,22 @@ def same_esdo_pdf_url(url: str) -> bool:
         return False
 
 
+def same_esdo_apply_url(url: str) -> bool:
+    """Accept only the official ESDO eRecruitment sign-in/application portal."""
+    try:
+        parsed = urlparse(url)
+        return (
+            parsed.scheme == "https"
+            and (parsed.hostname or "").lower().rstrip(".") == "datum.bd"
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in (None, 443)
+            and parsed.path.rstrip("/") == "/ESDO/career"
+        )
+    except ValueError:
+        return False
+
+
 def esdo_value_after(lines: list[str], label: str):
     wanted = label.casefold().rstrip(":")
     for index, value in enumerate(lines[:-1]):
@@ -1723,6 +1739,16 @@ def parse_esdo_careers(soup: BeautifulSoup, today: date) -> list[dict]:
         published = esdo_date_from_text(esdo_value_after(card_lines, "Published on") or "")
         vacancy_raw = esdo_value_after(card_lines, "Vacancy")
         vacancy_match = re.search(r"\b(\d{1,4})\b", vacancy_raw or "")
+        application_method = esdo_value_after(card_lines, "Application Method")
+        application_url = next(
+            (
+                urljoin(ESDO_CAREERS_URL, item["href"]).split("#", 1)[0]
+                for item in card.find_all("a", href=True)
+                if clean(item.get_text(" ", strip=True)).casefold() == "apply now"
+                and same_esdo_apply_url(urljoin(ESDO_CAREERS_URL, item["href"]))
+            ),
+            None,
+        )
         vacancy_count = vacancy_match.group(1) if vacancy_match else None
 
         filename = urlparse(source_url).path.rstrip("/").split("/")[-1]
@@ -1740,6 +1766,8 @@ def parse_esdo_careers(soup: BeautifulSoup, today: date) -> list[dict]:
             "deadline": deadline.isoformat(),
             "source_name": "ESDO Careers (official)",
             "source_url": source_url,
+            "application_url": application_url,
+            "application_method": application_method,
             "location": location[:240] if location else None,
             "vacancy": vacancy_count,
             "collected_at": datetime.now(timezone.utc).isoformat(),
