@@ -63,6 +63,15 @@ class CollectorSafetyTests(unittest.TestCase):
             [],
         )
         self.assertEqual(
+            collect_jobs.infer_districts("সিকিউরিটি গার্ড (ময়মনসিংহ বিভাগ)"),
+            [],
+        )
+        self.assertEqual(
+            collect_jobs.infer_districts("পোস্টম্যান (জামালপুর বিভাগ)"),
+            [],
+        )
+
+        self.assertEqual(
             collect_jobs.infer_districts("Anywhere in Bangladesh"),
             [],
         )
