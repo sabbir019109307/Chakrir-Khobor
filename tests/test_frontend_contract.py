@@ -12,15 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def inline_scripts(html: str):
-    for attributes, source in re.findall(
-        r"<script\\b([^>]*)>(.*?)</script\\s*>",
-        html,
-        flags=re.IGNORECASE | re.DOTALL,
-    ):
+    parts = re.split(r"<script([^>]*)>", html, flags=re.IGNORECASE)
+    for index in range(1, len(parts), 2):
+        attributes = parts[index]
+        source = parts[index + 1].split("</script>", 1)[0]
         if source.strip():
-            is_module = bool(re.search(r"""\\btype\\s*=\\s*['"]module['"]""", attributes, re.IGNORECASE))
+            lowered = attributes.lower()
+            is_module = 'type="module"' in lowered or "type='module'" in lowered
             yield source, is_module
-
 
 class FrontendContractTests(unittest.TestCase):
     def test_division_filters_use_the_same_location_resolver_for_counts_and_results(self):
