@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-08T09:12:54.869762+00:00",
+  "updated_at": "2026-12-08T09:23:09.791854+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
-  "count": 58,
+  "count": 104,
   "jobs": [
     {
       "id": "teletalk-15661",
@@ -10,14 +10,18 @@
       "organization": "রেঞ্জ ডিআইজির কার্যালয় চট্টগ্রাম",
       "category": "government",
       "division": "chattogram",
-      "location": null,
+      "district": "chattogram",
+      "districts": [
+        "chattogram"
+      ],
+      "location": "Chattogram",
       "published_at": null,
       "deadline": "2027-01-08",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://digctg.teletalk.com.bd/",
       "job_code": "15661",
       "vacancy": "04",
-      "collected_at": "2026-12-08T09:12:57.820377+00:00",
+      "collected_at": "2026-12-08T09:23:11.471671+00:00",
       "first_seen": "2026-12-08T09:12:54.869762+00:00",
       "new_until": "2026-12-15T09:12:54.869762+00:00"
     },
@@ -32,7 +36,16 @@
       "source_name": "ANF International Careers (official)",
       "source_url": "https://anfintbd.com/careers/?anf_job=8636",
       "location": "Sirajganj: Rayganj & Tarash; Pabna: Faridpur & Bhangura; Pabna: Chatmohar & Atgharia; Natore; Naogaon; Rajshahi",
-      "collected_at": "2026-12-08T09:13:36.061630+00:00",
+      "collected_at": "2026-12-08T09:23:58.233423+00:00",
+      "districts": [
+        "sirajganj",
+        "pabna",
+        "faridpur",
+        "natore",
+        "naogaon",
+        "rajshahi"
+      ],
+      "district": null,
       "first_seen": "2026-12-08T08:23:33.157402+00:00",
       "new_until": "2026-12-15T08:23:33.157402+00:00"
     },
@@ -47,7 +60,12 @@
       "source_name": "ANF International Careers (official)",
       "source_url": "https://anfintbd.com/careers/?anf_job=8637",
       "location": "Pabna and Joypurhat districts",
-      "collected_at": "2026-12-08T09:13:37.791301+00:00",
+      "collected_at": "2026-12-08T09:24:00.036015+00:00",
+      "districts": [
+        "pabna",
+        "joypurhat"
+      ],
+      "district": null,
       "first_seen": "2026-12-08T08:23:33.157402+00:00",
       "new_until": "2026-12-15T08:23:33.157402+00:00"
     },
@@ -62,7 +80,11 @@
       "source_name": "ANF International Careers (official)",
       "source_url": "https://anfintbd.com/careers/?anf_job=8654",
       "location": "Bogura, Bangladesh",
-      "collected_at": "2026-12-08T09:13:39.455558+00:00",
+      "collected_at": "2026-12-08T09:24:01.938468+00:00",
+      "districts": [
+        "bogura"
+      ],
+      "district": "bogura",
       "first_seen": "2026-12-08T08:23:33.157402+00:00",
       "new_until": "2026-12-15T08:23:33.157402+00:00"
     },
@@ -77,7 +99,11 @@
       "source_name": "ANF International Careers (official)",
       "source_url": "https://anfintbd.com/careers/?anf_job=8655",
       "location": "Bogura, Bangladesh",
-      "collected_at": "2026-12-08T09:13:41.462083+00:00",
+      "collected_at": "2026-12-08T09:24:03.916183+00:00",
+      "districts": [
+        "bogura"
+      ],
+      "district": "bogura",
       "first_seen": "2026-12-08T08:23:33.157402+00:00",
       "new_until": "2026-12-15T08:23:33.157402+00:00"
     },
@@ -87,14 +113,18 @@
       "organization": "Narail Distric (DCNARAIL)",
       "category": "government",
       "division": "khulna",
-      "location": null,
+      "district": "narail",
+      "districts": [
+        "narail"
+      ],
+      "location": "Narail",
       "published_at": null,
       "deadline": "2027-01-08",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15660",
       "vacancy": "27",
-      "collected_at": "2026-12-08T09:12:57.820447+00:00",
+      "collected_at": "2026-12-08T09:23:11.472252+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -104,14 +134,18 @@
       "organization": "Narail Distric (DCNARAIL)",
       "category": "government",
       "division": "khulna",
-      "location": null,
+      "district": "narail",
+      "districts": [
+        "narail"
+      ],
+      "location": "Narail",
       "published_at": null,
       "deadline": "2027-01-08",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15659",
       "vacancy": "03",
-      "collected_at": "2026-12-08T09:12:57.820490+00:00",
+      "collected_at": "2026-12-08T09:23:11.472735+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -121,14 +155,18 @@
       "organization": "Narail Distric (DCNARAIL)",
       "category": "government",
       "division": "khulna",
-      "location": null,
+      "district": "narail",
+      "districts": [
+        "narail"
+      ],
+      "location": "Narail",
       "published_at": null,
       "deadline": "2027-01-08",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15658",
       "vacancy": "02",
-      "collected_at": "2026-12-08T09:12:57.820527+00:00",
+      "collected_at": "2026-12-08T09:23:11.473223+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -138,14 +176,18 @@
       "organization": "Narail Distric (DCNARAIL)",
       "category": "government",
       "division": "khulna",
-      "location": null,
+      "district": "narail",
+      "districts": [
+        "narail"
+      ],
+      "location": "Narail",
       "published_at": null,
       "deadline": "2027-01-08",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15657",
       "vacancy": "02",
-      "collected_at": "2026-12-08T09:12:57.820580+00:00",
+      "collected_at": "2026-12-08T09:23:11.473706+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -155,14 +197,18 @@
       "organization": "Narail Distric (DCNARAIL)",
       "category": "government",
       "division": "khulna",
-      "location": null,
+      "district": "narail",
+      "districts": [
+        "narail"
+      ],
+      "location": "Narail",
       "published_at": null,
       "deadline": "2027-01-08",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcnarail.teletalk.com.bd/dcnarail202611/",
       "job_code": "15656",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.820623+00:00",
+      "collected_at": "2026-12-08T09:23:11.474157+00:00",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -177,7 +223,9 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-08T09:13:32.019420+00:00",
+      "collected_at": "2026-12-08T09:23:53.045078+00:00",
+      "districts": [],
+      "district": null,
       "first_seen": "2026-12-08T07:50:34.487378+00:00",
       "new_until": "2026-12-15T07:50:34.487378+00:00"
     },
@@ -192,7 +240,9 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-08T09:13:32.020289+00:00",
+      "collected_at": "2026-12-08T09:23:53.046838+00:00",
+      "districts": [],
+      "district": null,
       "first_seen": "2026-12-08T07:50:34.487378+00:00",
       "new_until": "2026-12-15T07:50:34.487378+00:00"
     },
@@ -207,7 +257,12 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram, Dhaka",
-      "collected_at": "2026-12-08T09:13:32.021127+00:00",
+      "collected_at": "2026-12-08T09:23:53.048590+00:00",
+      "districts": [
+        "chattogram",
+        "dhaka"
+      ],
+      "district": null,
       "first_seen": "2026-12-08T07:50:34.487378+00:00",
       "new_until": "2026-12-15T07:50:34.487378+00:00"
     },
@@ -217,14 +272,18 @@
       "organization": "কমাড্যান্ট এডিশনাল ডিআইজির এর কার্যালয় রংপুর",
       "category": "government",
       "division": "rangpur",
-      "location": null,
+      "district": "rangpur",
+      "districts": [
+        "rangpur"
+      ],
+      "location": "Rangpur",
       "published_at": null,
       "deadline": "2027-01-07",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://rrfrangpur.teletalk.com.bd/rrfrang2026/",
       "job_code": "15655",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.820670+00:00",
+      "collected_at": "2026-12-08T09:23:11.474684+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -234,14 +293,18 @@
       "organization": "কমাড্যান্ট এডিশনাল ডিআইজির এর কার্যালয় রংপুর",
       "category": "government",
       "division": "rangpur",
-      "location": null,
+      "district": "rangpur",
+      "districts": [
+        "rangpur"
+      ],
+      "location": "Rangpur",
       "published_at": null,
       "deadline": "2027-01-07",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://rrfrangpur.teletalk.com.bd/rrfrang2026/",
       "job_code": "15654",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.820706+00:00",
+      "collected_at": "2026-12-08T09:23:11.475133+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -251,6 +314,8 @@
       "organization": "Anti-Corruption Commission(ACC)",
       "category": "government",
       "division": null,
+      "district": null,
+      "districts": [],
       "location": "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়",
       "published_at": null,
       "deadline": "2026-12-31",
@@ -258,7 +323,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15653",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.820745+00:00",
+      "collected_at": "2026-12-08T09:23:11.475662+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -268,6 +333,8 @@
       "organization": "Anti-Corruption Commission(ACC)",
       "category": "government",
       "division": null,
+      "district": null,
+      "districts": [],
       "location": "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়",
       "published_at": null,
       "deadline": "2026-12-31",
@@ -275,7 +342,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15652",
       "vacancy": "120",
-      "collected_at": "2026-12-08T09:12:57.820781+00:00",
+      "collected_at": "2026-12-08T09:23:11.476167+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -285,6 +352,8 @@
       "organization": "Anti-Corruption Commission(ACC)",
       "category": "government",
       "division": null,
+      "district": null,
+      "districts": [],
       "location": "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়",
       "published_at": null,
       "deadline": "2026-12-31",
@@ -292,7 +361,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15651",
       "vacancy": "17",
-      "collected_at": "2026-12-08T09:12:57.820817+00:00",
+      "collected_at": "2026-12-08T09:23:11.476676+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -302,6 +371,8 @@
       "organization": "Anti-Corruption Commission(ACC)",
       "category": "government",
       "division": null,
+      "district": null,
+      "districts": [],
       "location": "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়",
       "published_at": null,
       "deadline": "2026-12-31",
@@ -309,7 +380,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15650",
       "vacancy": "03",
-      "collected_at": "2026-12-08T09:12:57.820854+00:00",
+      "collected_at": "2026-12-08T09:23:11.477202+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -319,6 +390,8 @@
       "organization": "Anti-Corruption Commission(ACC)",
       "category": "government",
       "division": null,
+      "district": null,
+      "districts": [],
       "location": "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়",
       "published_at": null,
       "deadline": "2026-12-31",
@@ -326,7 +399,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15649",
       "vacancy": "03",
-      "collected_at": "2026-12-08T09:12:57.820887+00:00",
+      "collected_at": "2026-12-08T09:23:11.477633+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -336,6 +409,8 @@
       "organization": "Anti-Corruption Commission(ACC)",
       "category": "government",
       "division": null,
+      "district": null,
+      "districts": [],
       "location": "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়",
       "published_at": null,
       "deadline": "2026-12-31",
@@ -343,7 +418,7 @@
       "source_url": "https://acc.teletalk.com.bd/acc_2026/",
       "job_code": "15648",
       "vacancy": "15",
-      "collected_at": "2026-12-08T09:12:57.820919+00:00",
+      "collected_at": "2026-12-08T09:23:11.478091+00:00",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -358,7 +433,11 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/deputy-manager-strategic-initiatives-frugal-innovation-forum-social-innovation-lab-3207?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:21.653440+00:00",
+      "collected_at": "2026-12-08T09:23:41.542365+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -373,7 +452,11 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/manager-events-advocacy-for-social-change-3206?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:21.653583+00:00",
+      "collected_at": "2026-12-08T09:23:41.542571+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -388,7 +471,9 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/মযনজমনট-অযসসযট-দব-মইকরফইনযনস-করমসচ-3205?bulk=false",
       "location": "ব্র্যাকের মাঠ কার্যালয় (বাংলাদেশের যেকোনো স্থানে কাজ করার জন্য প্রস্তুত থাকতে হবে)।",
-      "collected_at": "2026-12-08T09:13:21.653691+00:00",
+      "collected_at": "2026-12-08T09:23:41.542768+00:00",
+      "districts": [],
+      "district": null,
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -403,7 +488,11 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/deputy-manager-data-warehouse-reporting-microfinance-programme-3204?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:21.653771+00:00",
+      "collected_at": "2026-12-08T09:23:41.542934+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -418,7 +507,11 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/lead-narrative-insights-unit-advocacy-for-social-change-3200?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:21.653844+00:00",
+      "collected_at": "2026-12-08T09:23:41.543118+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -433,7 +526,11 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/senior-officer-learning-and-development-3198?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:21.653918+00:00",
+      "collected_at": "2026-12-08T09:23:41.543282+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -448,7 +545,11 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/manager-reporting-and-documentation-advocacy-for-social-change-3189?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:21.653986+00:00",
+      "collected_at": "2026-12-08T09:23:41.543438+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -463,7 +564,9 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/specialist-agriculture-and-food-security-integrated-development-programme-idp-3188?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-08T09:13:21.654056+00:00",
+      "collected_at": "2026-12-08T09:23:41.543593+00:00",
+      "districts": [],
+      "district": null,
       "first_seen": "2026-12-08T07:43:37.914564+00:00",
       "new_until": "2026-12-15T07:43:37.914564+00:00"
     },
@@ -473,14 +576,18 @@
       "organization": "DC Office Rajshahi (DCRAJSHAHI)",
       "category": "government",
       "division": "rajshahi",
-      "location": null,
+      "district": "rajshahi",
+      "districts": [
+        "rajshahi"
+      ],
+      "location": "Rajshahi",
       "published_at": "2026-12-08",
       "deadline": "2026-12-31",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15647",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.820962+00:00",
+      "collected_at": "2026-12-08T09:23:11.478553+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -490,14 +597,18 @@
       "organization": "DC Office Rajshahi (DCRAJSHAHI)",
       "category": "government",
       "division": "rajshahi",
-      "location": null,
+      "district": "rajshahi",
+      "districts": [
+        "rajshahi"
+      ],
+      "location": "Rajshahi",
       "published_at": "2026-12-08",
       "deadline": "2026-12-31",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15646",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.820997+00:00",
+      "collected_at": "2026-12-08T09:23:11.478998+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -507,14 +618,18 @@
       "organization": "DC Office Rajshahi (DCRAJSHAHI)",
       "category": "government",
       "division": "rajshahi",
-      "location": null,
+      "district": "rajshahi",
+      "districts": [
+        "rajshahi"
+      ],
+      "location": "Rajshahi",
       "published_at": "2026-12-08",
       "deadline": "2026-12-31",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15645",
       "vacancy": "07",
-      "collected_at": "2026-12-08T09:12:57.821033+00:00",
+      "collected_at": "2026-12-08T09:23:11.479517+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -524,14 +639,18 @@
       "organization": "Feni District (DCFENI)",
       "category": "government",
       "division": "chattogram",
-      "location": null,
+      "district": "feni",
+      "districts": [
+        "feni"
+      ],
+      "location": "Feni",
       "published_at": "2026-12-08",
       "deadline": "2027-01-17",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15644",
       "vacancy": "02",
-      "collected_at": "2026-12-08T09:12:57.821071+00:00",
+      "collected_at": "2026-12-08T09:23:11.479962+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -541,14 +660,18 @@
       "organization": "Feni District (DCFENI)",
       "category": "government",
       "division": "chattogram",
-      "location": null,
+      "district": "feni",
+      "districts": [
+        "feni"
+      ],
+      "location": "Feni",
       "published_at": "2026-12-08",
       "deadline": "2027-01-17",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15643",
       "vacancy": "10",
-      "collected_at": "2026-12-08T09:12:57.821104+00:00",
+      "collected_at": "2026-12-08T09:23:11.480405+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -558,14 +681,18 @@
       "organization": "Feni District (DCFENI)",
       "category": "government",
       "division": "chattogram",
-      "location": null,
+      "district": "feni",
+      "districts": [
+        "feni"
+      ],
+      "location": "Feni",
       "published_at": "2026-12-08",
       "deadline": "2027-01-17",
       "source_name": "Teletalk Alljobs",
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15642",
       "vacancy": "01",
-      "collected_at": "2026-12-08T09:12:57.821137+00:00",
+      "collected_at": "2026-12-08T09:23:11.480863+00:00",
       "first_seen": "2026-12-07T08:01:36.870623+00:00",
       "new_until": "2026-12-14T08:01:36.870623+00:00"
     },
@@ -580,7 +707,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557048+00:00",
+      "collected_at": "2026-12-08T09:23:42.667691+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -595,7 +726,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557221+00:00",
+      "collected_at": "2026-12-08T09:23:42.668027+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -610,7 +745,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557367+00:00",
+      "collected_at": "2026-12-08T09:23:42.668360+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -625,7 +764,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557489+00:00",
+      "collected_at": "2026-12-08T09:23:42.668633+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -640,7 +783,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557635+00:00",
+      "collected_at": "2026-12-08T09:23:42.668917+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -655,7 +802,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557752+00:00",
+      "collected_at": "2026-12-08T09:23:42.669207+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -670,7 +821,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557861+00:00",
+      "collected_at": "2026-12-08T09:23:42.669472+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -685,7 +840,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.557984+00:00",
+      "collected_at": "2026-12-08T09:23:42.669747+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -700,7 +859,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.558102+00:00",
+      "collected_at": "2026-12-08T09:23:42.670020+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -715,7 +878,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.558220+00:00",
+      "collected_at": "2026-12-08T09:23:42.670326+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -730,7 +897,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.558342+00:00",
+      "collected_at": "2026-12-08T09:23:42.670609+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -745,7 +916,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.558460+00:00",
+      "collected_at": "2026-12-08T09:23:42.670881+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -760,7 +935,11 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-08T09:13:22.558585+00:00",
+      "collected_at": "2026-12-08T09:23:42.671178+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
     },
@@ -778,7 +957,11 @@
       "application_method": "Online",
       "location": "ইএসিডও ঢাকা অফিস, হাউজ নং-৭৪৮, রোড নং-৮, বায়তুল আমান হাউজিং সোসাইটি, আদাবর, ঢাকা-১২০৭।",
       "vacancy": "1",
-      "collected_at": "2026-12-08T09:13:43.056833+00:00",
+      "collected_at": "2026-12-08T09:24:09.478944+00:00",
+      "districts": [
+        "dhaka"
+      ],
+      "district": "dhaka",
       "first_seen": "2026-12-08T08:28:45.460823+00:00",
       "new_until": "2026-12-15T08:28:45.460823+00:00"
     },
@@ -796,7 +979,11 @@
       "application_method": "Online",
       "location": "Cox`s Bazar (Teknaf, Ukhia)",
       "vacancy": "1",
-      "collected_at": "2026-12-08T09:13:43.057094+00:00",
+      "collected_at": "2026-12-08T09:24:09.479534+00:00",
+      "districts": [
+        "coxsbazar"
+      ],
+      "district": "coxsbazar",
       "first_seen": "2026-12-08T08:28:45.460823+00:00",
       "new_until": "2026-12-15T08:28:45.460823+00:00"
     },
@@ -814,7 +1001,11 @@
       "application_method": "Online",
       "location": "Cox`s Bazar",
       "vacancy": "1",
-      "collected_at": "2026-12-08T09:13:43.056550+00:00",
+      "collected_at": "2026-12-08T09:24:09.478325+00:00",
+      "districts": [
+        "coxsbazar"
+      ],
+      "district": "coxsbazar",
       "first_seen": "2026-12-08T08:28:45.460823+00:00",
       "new_until": "2026-12-15T08:28:45.460823+00:00"
     },
@@ -829,7 +1020,11 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='154'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T09:13:32.126768+00:00",
+      "collected_at": "2026-12-08T09:23:53.315249+00:00",
+      "districts": [
+        "narayanganj"
+      ],
+      "district": "narayanganj",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -844,7 +1039,11 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='153'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T09:13:32.126840+00:00",
+      "collected_at": "2026-12-08T09:23:53.315382+00:00",
+      "districts": [
+        "narayanganj"
+      ],
+      "district": "narayanganj",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -859,7 +1058,11 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='152'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T09:13:32.126889+00:00",
+      "collected_at": "2026-12-08T09:23:53.315483+00:00",
+      "districts": [
+        "narayanganj"
+      ],
+      "district": "narayanganj",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -874,9 +1077,937 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='151'",
       "location": "Kayempur, Fatullah, Narayanganj-1420.",
-      "collected_at": "2026-12-08T09:13:32.126935+00:00",
+      "collected_at": "2026-12-08T09:23:53.315591+00:00",
+      "districts": [
+        "narayanganj"
+      ],
+      "district": "narayanganj",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
+    },
+    {
+      "id": "teletalk-15497",
+      "title": "নিরাপত্তা প্রহরী (ময়মনসিংহ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15497",
+      "vacancy": "02",
+      "collected_at": "2026-12-08T09:23:12.705427+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15493",
+      "title": "নিরাপত্তা প্রহরী (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15493",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.705954+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15491",
+      "title": "রানার (ময়মনসিংহ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15491",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.706469+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15488",
+      "title": "রানার (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15488",
+      "vacancy": "20",
+      "collected_at": "2026-12-08T09:23:12.706958+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15483",
+      "title": "পরিচ্ছন্নতা কর্মী (সুইপার) (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15483",
+      "vacancy": "02",
+      "collected_at": "2026-12-08T09:23:12.707518+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15472",
+      "title": "প্যাকার-কাম-মেইল ক্যারিয়ার (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15472",
+      "vacancy": "02",
+      "collected_at": "2026-12-08T09:23:12.708178+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15470",
+      "title": "মেইল ক্যারিয়ার (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15470",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.708684+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15467",
+      "title": "প্যাকার (ময়মনসিংহ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15467",
+      "vacancy": "07",
+      "collected_at": "2026-12-08T09:23:12.709202+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15464",
+      "title": "প্যাকার (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15464",
+      "vacancy": "10",
+      "collected_at": "2026-12-08T09:23:12.709690+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15460",
+      "title": "স্ট্যাম্প ভেন্ডার (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15460",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.710198+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15455",
+      "title": "পোস্টম্যান (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15455",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.710679+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15448",
+      "title": "কম্পিউটার মুদ্রাক্ষরিক (টাইপিস্ট) (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15448",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.711238+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15441",
+      "title": "পোস্টাল অপারেটর (ময়মনসিংহ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15441",
+      "vacancy": "12",
+      "collected_at": "2026-12-08T09:23:12.711743+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15437",
+      "title": "পোস্টাল অপারেটর (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15437",
+      "vacancy": "15",
+      "collected_at": "2026-12-08T09:23:12.712256+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15432",
+      "title": "সাঁটমুদ্রাক্ষরিক-কাম-কম্পিউটার অপারেটর (স্টেনোটাইপিস্ট) (ময়মনসিংহ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "mymensingh",
+      "districts": [
+        "mymensingh"
+      ],
+      "location": "Mymensingh",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15432",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:12.712857+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15499",
+      "title": "নিরাপত্তা প্রহরী (জামালপুর প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15499",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.927823+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15490",
+      "title": "রানার (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15490",
+      "vacancy": "09",
+      "collected_at": "2026-12-08T09:23:13.928351+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15486",
+      "title": "পরিচ্ছন্নতা কর্মী (সুইপার) (জামালপুর প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15486",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.928890+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15480",
+      "title": "অফিস সহায়ক (জামালপুর প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15480",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.929422+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15477",
+      "title": "অফিস সহায়ক (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15477",
+      "vacancy": "02",
+      "collected_at": "2026-12-08T09:23:13.929927+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15473",
+      "title": "প্যাকার-কাম-মেইল ক্যারিয়ার (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15473",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.930477+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15468",
+      "title": "প্যাকার (জামালপুর প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15468",
+      "vacancy": "03",
+      "collected_at": "2026-12-08T09:23:13.930980+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15466",
+      "title": "প্যাকার (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15466",
+      "vacancy": "08",
+      "collected_at": "2026-12-08T09:23:13.931492+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15457",
+      "title": "পোস্টম্যান (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15457",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.931991+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15450",
+      "title": "কম্পিউটার মুদ্রাক্ষরিক (টাইপিস্ট) (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15450",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.932585+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15447",
+      "title": "ড্রাইভার (ভারী) (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15447",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:13.933115+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15443",
+      "title": "পোস্টাল অপারেটর (জামালপুর প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15443",
+      "vacancy": "05",
+      "collected_at": "2026-12-08T09:23:13.933644+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15439",
+      "title": "পোস্টাল অপারেটর (জামালপুর বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "jamalpur",
+      "districts": [
+        "jamalpur"
+      ],
+      "location": "Jamalpur",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15439",
+      "vacancy": "02",
+      "collected_at": "2026-12-08T09:23:13.934161+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15498",
+      "title": "নিরাপত্তা প্রহরী (টাঙ্গাইল প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15498",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.182581+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15494",
+      "title": "নিরাপত্তা প্রহরী (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15494",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.183139+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15489",
+      "title": "রানার (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15489",
+      "vacancy": "7",
+      "collected_at": "2026-12-08T09:23:17.183622+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15484",
+      "title": "পরিচ্ছন্নতা কর্মী (সুইপার) (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15484",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.184157+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15465",
+      "title": "প্যাকার (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15465",
+      "vacancy": "05",
+      "collected_at": "2026-12-08T09:23:17.184632+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15456",
+      "title": "পোস্টম্যান (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15456",
+      "vacancy": "03",
+      "collected_at": "2026-12-08T09:23:17.185126+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15449",
+      "title": "কম্পিউটার মুদ্রাক্ষরিক (টাইপিস্ট) (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15449",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.185679+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15442",
+      "title": "পোস্টাল অপারেটর (টাঙ্গাইল প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15442",
+      "vacancy": "05",
+      "collected_at": "2026-12-08T09:23:17.186236+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15438",
+      "title": "পোস্টাল অপারেটর (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15438",
+      "vacancy": "03",
+      "collected_at": "2026-12-08T09:23:17.186747+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15433",
+      "title": "সাঁটমুদ্রাক্ষরিক-কাম-কম্পিউটার অপারেটর (স্টেনোটাইপিস্ট) (টাঙ্গাইল বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "tangail",
+      "districts": [
+        "tangail"
+      ],
+      "location": "Tangail",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15433",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.187385+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15495",
+      "title": "নিরাপত্তা প্রহরী (কিশোরগঞ্জ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15495",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.914924+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15478",
+      "title": "অফিস সহায়ক (কিশোরগঞ্জ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15478",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.915478+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15474",
+      "title": "প্যাকার-কাম-মেইল ক্যারিয়ার (কিশোরগঞ্জ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15474",
+      "vacancy": "02",
+      "collected_at": "2026-12-08T09:23:17.916029+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15452",
+      "title": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক (কিশোরগঞ্জ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15452",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.917216+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15444",
+      "title": "পোস্টাল অপারেটর (কিশোরগঞ্জ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15444",
+      "vacancy": "04",
+      "collected_at": "2026-12-08T09:23:17.917739+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
+    },
+    {
+      "id": "teletalk-15440",
+      "title": "পোস্টাল অপারেটর (কিশোরগঞ্জ বিভাগ)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2026-11-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15440",
+      "vacancy": "08",
+      "collected_at": "2026-12-08T09:23:17.918287+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
     {
       "id": "esdo-0162613112022105308",
@@ -892,9 +2023,32 @@
       "application_method": "Offline",
       "location": "Dhaka Division",
       "vacancy": "30",
-      "collected_at": "2026-12-08T09:13:43.056234+00:00",
+      "collected_at": "2026-12-08T09:24:09.477699+00:00",
+      "districts": [],
+      "district": null,
       "first_seen": "2026-12-08T08:28:45.460823+00:00",
       "new_until": "2026-12-15T08:28:45.460823+00:00"
+    },
+    {
+      "id": "teletalk-15396",
+      "title": "ডাটা এন্ট্রি অপারেটর",
+      "organization": "কমাড্যান্ট পুলিশ সুপারের কার্যালয় নেত্রকোনা",
+      "category": "government",
+      "division": "mymensingh",
+      "district": "netrokona",
+      "districts": [
+        "netrokona"
+      ],
+      "location": "Netrokona",
+      "published_at": "2026-11-25",
+      "deadline": "2026-12-10",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://itcnetrokona.teletalk.com.bd/",
+      "job_code": "15396",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:15.164545+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
     {
       "id": "fakir-128",
@@ -907,7 +2061,11 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='128'",
       "location": "Kayempur, Fatullah, Narayanganj",
-      "collected_at": "2026-12-08T09:13:32.126980+00:00",
+      "collected_at": "2026-12-08T09:23:53.315688+00:00",
+      "districts": [
+        "narayanganj"
+      ],
+      "district": "narayanganj",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
     },
@@ -922,16 +2080,50 @@
       "source_name": "Fakir Group Careers (official)",
       "source_url": "https://career.fakirgroup.com/job_description.php?id='126'",
       "location": "Kayempur, Fatullah, Narayanganj",
-      "collected_at": "2026-12-08T09:13:32.127023+00:00",
+      "collected_at": "2026-12-08T09:23:53.315782+00:00",
+      "districts": [
+        "narayanganj"
+      ],
+      "district": "narayanganj",
       "first_seen": "2026-12-08T08:18:24.568127+00:00",
       "new_until": "2026-12-15T08:18:24.568127+00:00"
+    },
+    {
+      "id": "teletalk-15453",
+      "title": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক (কিশোরগঞ্জ প্রধান ডাকঘর)",
+      "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
+      "category": "government",
+      "division": "dhaka",
+      "district": "kishoreganj",
+      "districts": [
+        "kishoreganj"
+      ],
+      "location": "Kishoreganj",
+      "published_at": "2001-01-30",
+      "deadline": "2026-12-30",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://pmgcc.teletalk.com.bd/",
+      "job_code": "15453",
+      "vacancy": "01",
+      "collected_at": "2026-12-08T09:23:17.916629+00:00",
+      "first_seen": "2026-12-08T09:23:09.791854+00:00",
+      "new_until": "2026-12-15T09:23:09.791854+00:00"
     }
   ],
   "errors": [],
   "diagnostics": {
     "teletalk_api": {
       "endpoint": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
-      "unique_jobs": 20
+      "unique_jobs": 66,
+      "district_search_terms": [
+        "Mymensingh",
+        "Jamalpur",
+        "Netrokona",
+        "Sherpur",
+        "Tangail",
+        "Kishoreganj"
+      ],
+      "query_errors": []
     },
     "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1&posted=YES": {
       "status": 200,
