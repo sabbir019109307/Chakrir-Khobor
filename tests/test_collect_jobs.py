@@ -111,6 +111,28 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertIsNone(found["teletalk-124"]["deadline"])
         mocked_get.assert_called_once()
 
+    @patch("scripts.collect_jobs.requests.get")
+    def test_api_preserves_location_and_prefers_it_over_employer_name(self, mocked_get):
+        mocked_get.return_value = FakeResponse({
+            "govtJobs": [
+                {
+                    "job_primary_id": 126,
+                    "job_title_bn": "অফিস সহকারী",
+                    "org_name_bn": "ঢাকা জেলা কার্যালয়",
+                    "district": "Jamalpur",
+                    "location": "Jamalpur",
+                    "deadline_date": "2026-12-31",
+                    "published_date": "2026-12-07",
+                    "application_site_url": "https://alljobs.teletalk.com.bd/",
+                }
+            ]
+        })
+        found = {}
+        collect_jobs.collect_api_jobs(found, date(2026, 12, 8))
+        job = found["teletalk-126"]
+        self.assertEqual(job["location"], "Jamalpur")
+        self.assertEqual(job["division"], "mymensingh")
+
 
     def test_brac_collector_uses_searchable_official_listing(self):
         self.assertEqual(
