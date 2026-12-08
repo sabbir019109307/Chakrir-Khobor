@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: collect-job-notices
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   collect:
@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
             python scripts/collect_jobs.py
