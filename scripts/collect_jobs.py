@@ -1761,7 +1761,7 @@ def collect_anf_jobs(found: dict[str, dict], today: date) -> int:
     return matches
 
 
-ESDO_CAREERS_URL = "https://new.esdo.net.bd/career"
+ESDO_CAREERS_URL = "https://esdo.net.bd/career/"
 ESDO_PDF_PREFIX = "/ESDO/erp/HR/PDF/VacancyAnnouncement/"
 
 
