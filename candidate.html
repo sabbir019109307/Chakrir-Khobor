@@ -156,7 +156,21 @@ return '<article class="job-alert"><strong>CV '+(i+1)+': '+escapeHtml(a.full_nam
 }
 
 function escapeAttr(v){return escapeHtml(v).replace(/javascript:/gi,'');}
-async function loadAlerts(){const {data,error}=await supabase.from('job_alerts').select('*,application_id,cv_file_name').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);if(error){$('alertsList').textContent='অ্যালার্ট লোড হয়নি।';return}if(!data?.length){$('alertsList').innerHTML='<div class="muted">এখনো কোনো চাকরির অ্যালার্ট নেই।</div>';return}$('alertsList').innerHTML=data.map(a=>'<article class="job-alert"><strong>'+escapeHtml(a.job_title)+'</strong><small>'+escapeHtml(a.organization||'')+' · CV: '+escapeHtml(a.cv_file_name||'পুরোনো অ্যালার্ট—কোন CV থেকে এসেছে শনাক্ত করা যায়নি')+' · CV মিল: '+a.match_score+'%</small><p>'+escapeHtml((a.matched_reasons||[]).join(' · '))+'</p>'+(safeJobUrl(a.source_url)?'<a href="'+escapeHtml(safeJobUrl(a.source_url))+'" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>':'')+'</article>').join('')}
+async function loadAlerts(){
+ const {data:alerts,error}=await supabase.from('job_alerts').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+ if(error){$('alertsList').textContent='অ্যালার্ট লোড হয়নি: '+error.message;return}
+ if(!alerts?.length){$('alertsList').innerHTML='<div class="muted">এখনো কোনো চাকরির অ্যালার্ট নেই।</div>';return}
+ const {data:apps}=await supabase.from('candidate_applications').select('id,full_name,cv_file_name').eq('user_id',currentUser.id);
+ const ids=(apps||[]).map(a=>a.id);
+ let matches=[];
+ if(ids.length){const result=await supabase.from('candidate_cv_matches').select('application_id,job_id,match_score,is_match').in('application_id',ids).eq('user_id',currentUser.id);if(!result.error)matches=result.data||[]}
+ const appById=new Map((apps||[]).map(a=>[a.id,a]));
+ $('alertsList').innerHTML=alerts.map(a=>{
+  const related=matches.filter(m=>m.job_id===a.job_id).map(m=>({m,app:appById.get(m.application_id)})).filter(x=>x.app).sort((x,y)=>y.m.match_score-x.m.match_score);
+  const cvInfo=a.application_id&&appById.has(a.application_id)?'<b>'+escapeHtml(appById.get(a.application_id).full_name||'নাম দেওয়া হয়নি')+'</b> · '+escapeHtml(a.cv_file_name||appById.get(a.application_id).cv_file_name||'CV'):(related.length?related.map(x=>escapeHtml(x.app.full_name||x.app.cv_file_name||'নামবিহীন CV')+' ('+x.m.match_score+'%)').join(' · '):'এই পুরোনো অ্যালার্টটি কোনো নির্দিষ্ট CV-এর সঙ্গে যুক্ত ছিল না');
+  return '<article class="job-alert"><strong>'+escapeHtml(a.job_title)+'</strong><small>'+escapeHtml(a.organization||'')+' · অ্যালার্ট স্কোর: '+a.match_score+'%</small><p>যে CV-গুলোর সঙ্গে পরীক্ষা হয়েছে: '+cvInfo+'</p><p>'+escapeHtml((a.matched_reasons||[]).join(' · '))+'</p>'+(safeJobUrl(a.source_url)?'<a href="'+escapeHtml(safeJobUrl(a.source_url))+'" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>':'')+'</article>';
+ }).join('');
+}
 $('signupBtn').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:'https://chakrir-khobor.pages.dev/candidate.html'}});status('authStatus',error?error.message:'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করতে বলা হলে ইনবক্স দেখুন।');if(data.user&&!data.session)status('authStatus','অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল নিশ্চিত করে তারপর লগইন করুন।');if(data.session)await showAccount(data.user)};
 $('loginBtn').addEventListener('click',async(e)=>{e.preventDefault();const btn=$('loginBtn'),email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('authStatus','ইমেইল ও পাসওয়ার্ড লিখুন।');return}btn.disabled=true;btn.textContent='লগইন হচ্ছে…';status('authStatus','');try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){status('authStatus','লগইন হয়নি: '+error.message);return}if(!data?.user){status('authStatus','লগইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।');return}status('authStatus','লগইন সফল।');await showAccount(data.user)}catch(err){status('authStatus','লগইন করার সময় সমস্যা হয়েছে: '+(err?.message||'নেটওয়ার্ক বা সার্ভার সমস্যা।'))}finally{btn.disabled=false;btn.textContent='লগইন'}});
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();if(alertChannel){await supabase.removeChannel(alertChannel);alertChannel=null}currentUser=null;resetCandidateForm();$('accountArea').classList.add('hidden');$('authPanel').classList.remove('hidden');status('authStatus','আপনি লগআউট করেছেন।')};
