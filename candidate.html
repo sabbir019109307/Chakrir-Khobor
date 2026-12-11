@@ -168,10 +168,13 @@ const detectedFields=applyCvExtraction();
 const skillsInput=split($('skills').value),keywordsInput=split($('preferred').value),cvTextInput=$('cvText').value.trim();
 if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length)){status('profileStatus','নাম এবং CV/দক্ষতা/পছন্দের পদের অন্তত একটি তথ্য দিন।');return}
 const file=$('cvFile').files[0];
-const normalizedCvText=cvTextInput.toLowerCase().normalize('NFKC').replace(/\\s+/g,' ').trim();
+const normalizedCvText=cvTextInput.toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim();
 let cvFingerprint=null;
 if(normalizedCvText){
 const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalizedCvText));
+cvFingerprint=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}else if(file){
+const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
 cvFingerprint=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
 }
 let duplicateCv=null;
