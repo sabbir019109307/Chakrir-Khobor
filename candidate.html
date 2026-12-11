@@ -83,21 +83,21 @@ const patterns=[/(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s*(?:work\s*)
 for(const re of patterns){const found=[...t.matchAll(re)].map(m=>Number(m[1])).filter(n=>Number.isFinite(n));if(found.length){experience=Math.min(60,Math.max(...found));break;}}if(experience===null){const months=[...t.matchAll(/(?:duration|সময়কাল|সময়কাল)\s*[:：-]?\s*(\d+)\s*months?/g)].map(m=>Number(m[1]));if(months.length)experience=Math.min(60,Math.round(Math.max(...months)/12*10)/10)}
 if(experience===null&&/fresh graduate|no experience|entry.level|নতুন প্রার্থী|অভিজ্ঞতা নেই/.test(t))experience=0;
 const raw=String(rawText||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
-const lines=raw.split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean);
+const lines=raw.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
 let fullName='';
-const nameLine=lines.find(v=>/^(?:full\\s*name|name|নাম|পূর্ণ নাম)\\s*[:：-]/i.test(v));
-if(nameLine)fullName=nameLine.replace(/^(?:full\\s*name|name|নাম|পূর্ণ নাম)\\s*[:：-]\\s*/i,'').trim();
+const nameLine=lines.find(v=>/^(?:full\s*name|name|নাম|পূর্ণ নাম)\s*[:：-]/i.test(v));
+if(nameLine)fullName=nameLine.replace(/^(?:full\s*name|name|নাম|পূর্ণ নাম)\s*[:：-]\s*/i,'').trim();
 if(!fullName){
  const skip=/^(?:curriculum vitae|resume|cv|personal details|contact|profile|objective|career objective|বায়োডাটা|জীবনবৃত্তান্ত|ব্যক্তিগত তথ্য)$/i;
- fullName=lines.slice(0,6).map(v=>v.replace(/[|•·].*$/,'').trim()).find(v=>v.length>=5&&v.length<=55&&!skip.test(v)&&!/@|https?:|www\\.|\\+?\\d[\\d ()-]{7,}/i.test(v)&&!/(address|mobile|phone|email|date of birth|ঠিকানা|মোবাইল|ফোন|ইমেইল)/i.test(v)&&/^[\\p{L}][\\p{L} .'-]+$/u.test(v))||'';
+ fullName=lines.slice(0,6).map(v=>v.replace(/[|•·].*$/,'').trim()).find(v=>v.length>=5&&v.length<=55&&!skip.test(v)&&!/@|https?:|www\.|\+?\d[\d ()-]{7,}/i.test(v)&&!/(address|mobile|phone|email|date of birth|ঠিকানা|মোবাইল|ফোন|ইমেইল)/i.test(v)&&/^[\p{L}][\p{L} .'-]+$/u.test(v))||'';
 }
 let phone='';
-const phoneMatch=raw.match(/(?:\\+?88)?0?1[3-9][\\d০-৯\\s-]{8,14}/);
-if(phoneMatch)phone=phoneMatch[0].replace(/[\\s-]/g,'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const phoneMatch=raw.match(/(?:\+?88)?0?1[3-9][\d০-৯\s-]{8,14}/);
+if(phoneMatch)phone=phoneMatch[0].replace(/[\s-]/g,'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const divisionMap=[['dhaka',['dhaka','ঢাকা']],['chattogram',['chattogram','chittagong','চট্টগ্রাম']],['rajshahi',['rajshahi','রাজশাহী']],['khulna',['khulna','খুলনা']],['barishal',['barishal','barisal','বরিশাল']],['sylhet',['sylhet','সিলেট']],['rangpur',['rangpur','রংপুর']],['mymensingh',['mymensingh','ময়মনসিংহ','ময়মনসিংহ']]];
 const division=divisionMap.find(([key,terms])=>terms.some(term=>t.includes(term)))?.[0]||'';
 let salary=null;
-const salaryPatterns=[/(?:expected\\s+salary|salary\\s+expectation|minimum\\s+salary|desired\\s+salary|বেতন\\s*প্রত্যাশা|সর্বনিম্ন\\s*বেতন|প্রত্যাশিত\\s*বেতন)\\s*[:：-]?\\s*(?:bdt|৳|tk\\.?|টাকা)?\\s*([\\d,]+)/i,/(?:bdt|৳|tk\\.?|টাকা)\\s*([\\d,]+)\\s*(?:per\\s+month|monthly|মাসিক)?/i];
+const salaryPatterns=[/(?:expected\s+salary|salary\s+expectation|minimum\s+salary|desired\s+salary|বেতন\s*প্রত্যাশা|সর্বনিম্ন\s*বেতন|প্রত্যাশিত\s*বেতন)\s*[:：-]?\s*(?:bdt|৳|tk\.?|টাকা)?\s*([\d,]+)/i,/(?:bdt|৳|tk\.?|টাকা)\s*([\d,]+)\s*(?:per\s+month|monthly|মাসিক)?/i];
 for(const re of salaryPatterns){const m=raw.match(re);if(m){const n=Number(m[1].replace(/,/g,''));if(Number.isFinite(n)&&n>=1000&&n<=10000000){salary=n;break;}}}
 return {skills:[...new Set(skills)].slice(0,30),roles:[...new Set(roles)].slice(0,20),education,experience,fullName,phone,division,salary};
 }
