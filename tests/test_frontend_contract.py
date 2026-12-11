@@ -84,7 +84,10 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_service_worker_cache_version_refreshes_after_ui_update(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("chakrir-khobor-shell-v12", worker)
+        match = re.search(r"chakrir-khobor-shell-v(\\d+)", worker)
+        self.assertIsNotNone(match, "Service worker cache version is missing")
+        self.assertGreaterEqual(int(match.group(1)), 14)
+        self.assertIn("cache:'reload'", worker)
 
     def test_all_inline_javascript_parses_with_node(self):
         node = shutil.which("node")
