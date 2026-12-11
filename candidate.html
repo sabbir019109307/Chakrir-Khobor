@@ -46,7 +46,7 @@ const skillMap=[
 ['Customer Relationship',['crm','customer relationship']],
 ['Safety and Security',['safety','security','নিরাপত্তা']],
 ['Maintenance',['maintenance','মেরামত']],
-['First Aid',['first aid','প্রাথমিক চিকিৎসা']],['IT Support',['it support','technical support','help desk','হেল্প ডেস্ক']],['Computer Hardware',['computer hardware','hardware troubleshooting','কম্পিউটার হার্ডওয়্যার']],['Networking',['networking','network support','lan','নেটওয়ার্কিং']],['Software Installation',['software installation','installing software']],['Printer Setup',['printer setup','প্রিন্টার সেটআপ']]
+['First Aid',['first aid','প্রাথমিক চিকিৎসা']],['Community Health',['community health','community health support','স্বাস্থ্য সচেতনতা']],['Health Awareness',['health awareness','স্বাস্থ্য সচেতনতা']],['Community Outreach',['community outreach','community engagement','কমিউনিটি আউটরিচ']],['Field Coordination',['field coordination','field work','মাঠ পর্যায়ের কাজ']],['IT Support',['it support','technical support','help desk','হেল্প ডেস্ক']],['Computer Hardware',['computer hardware','hardware troubleshooting','কম্পিউটার হার্ডওয়্যার']],['Networking',['networking','network support','lan','নেটওয়ার্কিং']],['Software Installation',['software installation','installing software']],['Printer Setup',['printer setup','প্রিন্টার সেটআপ']]
 ];
 const roleMap=[
 ['Office Assistant',['office assistant','office support','office staff','অফিস সহকারী']],
@@ -65,7 +65,7 @@ const roleMap=[
 ['Technician',['technician','technical assistant']],
 ['Waiter',['waiter','server','service staff']],
 ['Cook',['cook','chef','রাঁধুনি']],
-['Nurse',['nurse','নার্স']],
+['Nurse',['nurse','নার্স']],['Health Worker',['health worker','community health worker','স্বাস্থ্য কর্মী','স্বাস্থ্যকর্মী']],['Community Outreach Assistant',['community outreach assistant','community outreach','কমিউনিটি আউটরিচ']],
 ['Teacher',['teacher','শিক্ষক']],
 ['HR Assistant',['hr assistant','human resources assistant']],
 ['Marketing Executive',['marketing executive','marketing officer']],['IT Support Assistant',['it support assistant','it support technician','help desk assistant']],['Sales Associate',['sales associate','retail sales']],['Customer Service Executive',['customer service executive','customer experience executive']]
@@ -136,7 +136,7 @@ resetCandidateForm();
 const {data,error}=await supabase.from('candidate_profiles').select('alerts_enabled').eq('user_id',currentUser.id).maybeSingle();
 if(error){status('profileStatus','অ্যালার্ট সেটিংস লোড হয়নি: '+error.message);return}
 profileRecord=data||{alerts_enabled:true};
-$('disableAlertsBtn').textContent=profileRecord.alerts_enabled?'চাকরির অ্যালার্ট বন্ধ':'চাকরির অ্যালার্ট চালু করুন';
+$('disableAlertsBtn').textContent=profileRecord.alerts_enabled?'চাকরির অ্যালার্ট বন্ধ করুন':'চাকরির অ্যালার্ট চালু করুন';
 status('profileStatus','নতুন আবেদন/তথ্য দেওয়ার জন্য ফর্মটি ফাঁকা রাখা হয়েছে। আগের আবেদনগুলো সংরক্ষিত থাকবে।');
 }
 async function loadCvDashboard(){
@@ -148,27 +148,27 @@ const ids=apps.map(a=>a.id);
 const {data:matches,error:matchError}=await supabase.from('candidate_cv_matches').select('application_id,job_id,job_title,organization,source_url,deadline,match_score,matched_reasons,is_match,checked_at').in('application_id',ids).eq('user_id',currentUser.id).order('match_score',{ascending:false});
 if(matchError){host.textContent='ম্যাচের ফলাফল লোড হয়নি: '+matchError.message;return}
 host.innerHTML=apps.map((a,i)=>{
-const rows=(matches||[]).filter(m=>m.application_id===a.id),good=rows.filter(m=>m.is_match),avg=rows.length?Math.round(rows.reduce((sum,m)=>sum+m.match_score,0)/rows.length):0;
+const rows=(matches||[]).filter(m=>m.application_id===a.id),good=rows.filter(m=>m.is_match),avg=rows.length?Math.round(rows.reduce((sum,m)=>sum+m.match_score,0)/rows.length):0,best=rows.length?Math.max(...rows.map(m=>m.match_score)):0;
 const date=a.submitted_at?new Date(a.submitted_at).toLocaleString('bn-BD'):'';
-const jobs=good.length?good.map(m=>'<div class="job-alert"><strong>'+escapeHtml(m.job_title)+'</strong><small>'+escapeHtml(m.organization||'প্রতিষ্ঠানের নাম নেই')+' · ম্যাচ '+m.match_score+'%</small><p class="muted">'+escapeHtml((m.matched_reasons||[]).join(', '))+'</p>'+(m.source_url?'<a href="'+escapeAttr(m.source_url)+'" target="_blank" rel="noopener">চাকরির বিস্তারিত দেখুন</a>':'')+'</div>').join(''):'<p class="muted">এখনো কোনো চাকরির সঙ্গে ২০% বা তার বেশি ম্যাচ পাওয়া যায়নি।</p>';
-return '<article class="job-alert"><strong>CV '+(i+1)+': '+escapeHtml(a.full_name||a.cv_file_name||'নামবিহীন CV')+'</strong><small>'+escapeHtml(a.cv_file_name||'CV ফাইলের নাম নেই')+' · '+escapeHtml(date)+'</small><p><b>'+good.length+'</b>টি ম্যাচ · গড় স্কোর '+avg+'%</p><details><summary>মিলে যাওয়া চাকরি দেখুন ('+good.length+')</summary>'+jobs+'</details></article>';
+const jobs=good.length?good.map(m=>'<div class="job-alert"><strong>'+escapeHtml(m.job_title)+'</strong><small>'+escapeHtml(m.organization||'প্রতিষ্ঠানের নাম নেই')+' · CV ম্যাচ '+m.match_score+'%</small><p class="muted">'+escapeHtml((m.matched_reasons||[]).join(' · '))+'</p>'+(m.deadline?'<small>আবেদনের শেষ তারিখ: '+escapeHtml(new Date(m.deadline+'T00:00:00').toLocaleDateString('bn-BD'))+'</small><br>':'')+(safeJobUrl(m.source_url)?'<a href="'+escapeHtml(safeJobUrl(m.source_url))+'" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>':'')+'</div>').join(''):'<p class="muted">এখনো নির্ধারিত ম্যাচ সীমা পূরণ করা কোনো চাকরি পাওয়া যায়নি।</p>';
+return '<article class="job-alert"><strong>CV '+(i+1)+': '+escapeHtml(a.full_name||a.cv_file_name||'নামবিহীন CV')+'</strong><small>'+escapeHtml(a.cv_file_name||'CV ফাইলের নাম নেই')+' · '+escapeHtml(date)+'</small><p><b>'+good.length+'</b>টি ম্যাচ · সর্বোচ্চ স্কোর <b>'+best+'%</b> · সব যাচাই করা চাকরির গড় '+avg+'%</p><small>'+rows.length+'টি চাকরি যাচাই করা হয়েছে</small><details><summary>মিলে যাওয়া চাকরি দেখুন ('+good.length+')</summary>'+jobs+'</details></article>';
 }).join('');
 }
 
 function escapeAttr(v){return escapeHtml(v).replace(/javascript:/gi,'');}
 async function loadAlerts(){
- const {data:alerts,error}=await supabase.from('job_alerts').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+ const {data:alerts,error}=await supabase.from('job_alerts').select('*').eq('user_id',currentUser.id).not('application_id','is',null).order('created_at',{ascending:false}).limit(30);
  if(error){$('alertsList').textContent='অ্যালার্ট লোড হয়নি: '+error.message;return}
- if(!alerts?.length){$('alertsList').innerHTML='<div class="muted">এখনো কোনো চাকরির অ্যালার্ট নেই।</div>';return}
- const {data:apps}=await supabase.from('candidate_applications').select('id,full_name,cv_file_name').eq('user_id',currentUser.id);
- const ids=(apps||[]).map(a=>a.id);
- let matches=[];
- if(ids.length){const result=await supabase.from('candidate_cv_matches').select('application_id,job_id,match_score,is_match').in('application_id',ids).eq('user_id',currentUser.id);if(!result.error)matches=result.data||[]}
+ if(!alerts?.length){$('alertsList').innerHTML='<div class="muted">এখনো কোনো CV-এর সঙ্গে মিলে যাওয়া চাকরির অ্যালার্ট নেই।</div>';return}
+ const {data:apps,error:appsError}=await supabase.from('candidate_applications').select('id,full_name,cv_file_name').eq('user_id',currentUser.id);
+ if(appsError){$('alertsList').textContent='CV তথ্য লোড হয়নি: '+appsError.message;return}
  const appById=new Map((apps||[]).map(a=>[a.id,a]));
- $('alertsList').innerHTML=alerts.map(a=>{
-  const related=matches.filter(m=>m.job_id===a.job_id).map(m=>({m,app:appById.get(m.application_id)})).filter(x=>x.app).sort((x,y)=>y.m.match_score-x.m.match_score);
-  const cvInfo=a.application_id&&appById.has(a.application_id)?'<b>'+escapeHtml(appById.get(a.application_id).full_name||'নাম দেওয়া হয়নি')+'</b> · '+escapeHtml(a.cv_file_name||appById.get(a.application_id).cv_file_name||'CV'):(related.length?related.map(x=>escapeHtml(x.app.full_name||x.app.cv_file_name||'নামবিহীন CV')+' ('+x.m.match_score+'%)').join(' · '):'এই পুরোনো অ্যালার্টটি কোনো নির্দিষ্ট CV-এর সঙ্গে যুক্ত ছিল না');
-  return '<article class="job-alert"><strong>'+escapeHtml(a.job_title)+'</strong><small>'+escapeHtml(a.organization||'')+' · অ্যালার্ট স্কোর: '+a.match_score+'%</small><p>যে CV-গুলোর সঙ্গে পরীক্ষা হয়েছে: '+cvInfo+'</p><p>'+escapeHtml((a.matched_reasons||[]).join(' · '))+'</p>'+(safeJobUrl(a.source_url)?'<a href="'+escapeHtml(safeJobUrl(a.source_url))+'" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>':'')+'</article>';
+ const validAlerts=alerts.filter(a=>appById.has(a.application_id));
+ if(!validAlerts.length){$('alertsList').innerHTML='<div class="muted">এখনো কোনো CV-এর সঙ্গে মিলে যাওয়া চাকরির অ্যালার্ট নেই। পুরোনো CV-সংযোগহীন অ্যালার্ট এখানে দেখানো হয় না।</div>';return}
+ $('alertsList').innerHTML=validAlerts.map(a=>{
+  const app=appById.get(a.application_id);
+  const cvInfo='<b>'+escapeHtml(app.full_name||'নাম দেওয়া হয়নি')+'</b> · '+escapeHtml(a.cv_file_name||app.cv_file_name||'CV');
+  return '<article class="job-alert"><strong>'+escapeHtml(a.job_title)+'</strong><small>'+escapeHtml(a.organization||'')+' · এই CV-এর ম্যাচ স্কোর: '+a.match_score+'%</small><p>মিলে যাওয়া CV: '+cvInfo+'</p><p>'+escapeHtml((a.matched_reasons||[]).join(' · '))+'</p>'+(safeJobUrl(a.source_url)?'<a href="'+escapeHtml(safeJobUrl(a.source_url))+'" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>':'')+'</article>';
  }).join('');
 }
 $('signupBtn').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:'https://chakrir-khobor.pages.dev/candidate.html'}});status('authStatus',error?error.message:'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করতে বলা হলে ইনবক্স দেখুন।');if(data.user&&!data.session)status('authStatus','অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল নিশ্চিত করে তারপর লগইন করুন।');if(data.session)await showAccount(data.user)};
@@ -230,7 +230,7 @@ await loadAlerts();
 await loadCvDashboard();
 };
 $('pushBtn').onclick=async()=>{if(!currentUser){status('profileStatus','আগে লগইন করুন।');return}if(!('serviceWorker'in navigator)||!('PushManager'in window)){status('profileStatus','এই ব্রাউজারে Push Notification সমর্থিত নয়। Chrome দিয়ে চেষ্টা করুন।');return}try{const permission=await Notification.requestPermission();if(permission!=='granted')throw new Error('নোটিফিকেশনের অনুমতি দেওয়া হয়নি।');const reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64urlToBytes(VAPID_PUBLIC_KEY)});const json=sub.toJSON();const {error}=await supabase.from('push_subscriptions').upsert({user_id:currentUser.id,endpoint:json.endpoint,subscription:json,user_agent:navigator.userAgent,updated_at:new Date().toISOString()},{onConflict:'user_id,endpoint'});if(error)throw error;await updatePushButtonLabel();status('profileStatus','ফোনের নোটিফিকেশন চালু হয়েছে। নতুন চাকরি আপনার CV-এর সঙ্গে মিললে নোটিফিকেশন পাঠানো হবে।')}catch(err){status('profileStatus','নোটিফিকেশন চালু হয়নি: '+err.message)}};
-$('disableAlertsBtn').onclick=async()=>{if(!currentUser)return;const nextEnabled=!(profileRecord?.alerts_enabled??true);const {error}=await supabase.from('candidate_profiles').update({alerts_enabled:nextEnabled,updated_at:new Date().toISOString()}).eq('user_id',currentUser.id);if(error){status('profileStatus','পরিবর্তন হয়নি: '+error.message);return}profileRecord={...(profileRecord||{}),alerts_enabled:nextEnabled};$('disableAlertsBtn').textContent=nextEnabled?'চাকরির অ্যালার্ট বন্ধ':'চাকরির অ্যালার্ট চালু করুন';status('profileStatus',nextEnabled?'চাকরির অ্যালার্ট আবার চালু করা হয়েছে।':'চাকরির অ্যালার্ট বন্ধ করা হয়েছে।')};
-$('deleteDataBtn').onclick=async()=>{if(!currentUser||!confirm('আপনার CV ফাইল, প্রোফাইল, নোটিফিকেশন সাবস্ক্রিপশন ও চাকরির অ্যালার্ট মুছে যাবে। অ্যাকাউন্টের ইমেইল লগইন থাকবে। এগোবেন?'))return;try{const {data:profile}=await supabase.from('candidate_profiles').select('cv_path').eq('user_id',currentUser.id).maybeSingle();if(profile?.cv_path){const {error}=await supabase.storage.from('candidate-cvs').remove([profile.cv_path]);if(error)throw error}for(const table of ['push_subscriptions','job_alerts','candidate_profiles']){const {error}=await supabase.from(table).delete().eq('user_id',currentUser.id);if(error)throw error}if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration('./');const sub=await reg?.pushManager?.getSubscription();if(sub)await sub.unsubscribe();}cvPath=null;$('accountArea').classList.add('hidden');$('authPanel').classList.remove('hidden');status('authStatus','আপনার CV ও চাকরির অ্যালার্টের তথ্য মুছে ফেলা হয়েছে। অ্যাকাউন্টটি লগইন করার জন্য রয়ে গেছে।')}catch(error){status('profileStatus','সব তথ্য মুছে ফেলা যায়নি: '+error.message)}};
+$('disableAlertsBtn').onclick=async()=>{if(!currentUser)return;const nextEnabled=!(profileRecord?.alerts_enabled??true);const {error}=await supabase.from('candidate_profiles').update({alerts_enabled:nextEnabled,updated_at:new Date().toISOString()}).eq('user_id',currentUser.id);if(error){status('profileStatus','পরিবর্তন হয়নি: '+error.message);return}profileRecord={...(profileRecord||{}),alerts_enabled:nextEnabled};$('disableAlertsBtn').textContent=nextEnabled?'চাকরির অ্যালার্ট বন্ধ করুন':'চাকরির অ্যালার্ট চালু করুন';status('profileStatus',nextEnabled?'চাকরির অ্যালার্ট আবার চালু করা হয়েছে।':'চাকরির অ্যালার্ট বন্ধ করা হয়েছে।')};
+$('deleteDataBtn').onclick=async()=>{if(!currentUser||!confirm('আপনার সব CV ফাইল, CV আবেদন, ম্যাচের ফলাফল, প্রোফাইল, নোটিফিকেশন সাবস্ক্রিপশন ও চাকরির অ্যালার্ট মুছে যাবে। অ্যাকাউন্টের ইমেইল লগইন থাকবে। এগোবেন?'))return;try{const {data:applications,error:appReadError}=await supabase.from('candidate_applications').select('cv_path').eq('user_id',currentUser.id);if(appReadError)throw appReadError;const paths=[...new Set((applications||[]).map(x=>x.cv_path).filter(Boolean))];if(paths.length){const {error}=await supabase.storage.from('candidate-cvs').remove(paths);if(error)throw error}for(const table of ['push_subscriptions','job_alerts','candidate_applications','candidate_profiles']){const {error}=await supabase.from(table).delete().eq('user_id',currentUser.id);if(error)throw error}if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.getRegistration('./');const sub=await reg?.pushManager?.getSubscription();if(sub)await sub.unsubscribe();}cvPath=null;$('accountArea').classList.add('hidden');$('authPanel').classList.remove('hidden');status('authStatus','আপনার সব CV, আবেদন, ম্যাচের ফলাফল ও চাকরির অ্যালার্ট মুছে ফেলা হয়েছে। অ্যাকাউন্টটি লগইন করার জন্য রয়ে গেছে।')}catch(error){status('profileStatus','সব তথ্য মুছে ফেলা যায়নি: '+error.message)}};
 const {data:{user}}=await supabase.auth.getUser();if(user)await showAccount(user);supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!currentUser)showAccount(session.user)});
 </script></body></html>
