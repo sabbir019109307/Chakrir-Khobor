@@ -16,6 +16,7 @@ let pdfjsLibPromise=null;async function getPdfJs(){if(!pdfjsLibPromise)pdfjsLibP
 const SUPABASE_URL='https://bvheinxardnqafrjkvsf.supabase.co',SUPABASE_KEY='sb_publishable_EinzyTp1ud-_CPxRz0KVzg_uCAExLyn',VAPID_PUBLIC_KEY='BAPB7iJZ7oMUmqQADuuXJQsHLIJA9NQmO_qeweAeaLvzicxSdmqNNNPIqqnNxzdyFBM0Zuv6ouyqJSgCXfxQfpQ';const $=id=>document.getElementById(id);let supabase,currentUser=null,cvPath=null,alertChannel=null,profileRecord=null;
 function autoExtractProfileFromCv(rawText){
 const t=String(rawText||'').toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const raw=String(rawText||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 if(!t.trim())return {skills:[],roles:[],education:'',experience:null,fullName:'',phone:'',division:'',salary:null};
 const skillMap=[
 ['MS Word',['ms word','microsoft word','word processing','ওয়ার্ড','ওয়ার্ড']],
@@ -70,7 +71,7 @@ const roleMap=[
 ['Marketing Executive',['marketing executive','marketing officer']],['IT Support Assistant',['it support assistant','it support technician','help desk assistant']],['Sales Associate',['sales associate','retail sales']],['Customer Service Executive',['customer service executive','customer experience executive']]
 ];
 const skillSection=(rawText.match(/(?:key skills|skills|দক্ষতা)\s*[:：-]?([\s\S]*?)(?=\n\s*(?:education|academic|experience|professional experience|languages|preferred roles|matching keywords|শিক্ষা|অভিজ্ঞতা|ভাষা)\b|$)/i)||[])[1];
-const skillText=(skillSection||rawText).toLowerCase();
+const skillText=(skillSection||'').toLowerCase();
 const skills=skillMap.filter(x=>x[1].some(k=>skillText.includes(k))).map(x=>x[0]);
 const roles=roleMap.filter(x=>x[1].some(k=>t.includes(k))).map(x=>x[0]);
 let education='';
@@ -88,7 +89,6 @@ if(experience===null){
  if(months.length){const m=months[0],startYear=Number(m[1]),endPart=m[0].split(/[–—-]/)[1].trim();const startMonth='jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').findIndex(x=>m[0].slice(0,m[0].indexOf(' ')).toLowerCase().startsWith(x));const endMatch=endPart.match(/([a-z]+)\s+(20\d{2})/i);const endMonth=endMatch?'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').findIndex(x=>endMatch[1].toLowerCase().startsWith(x)):new Date().getMonth();const endYear=endMatch?Number(endMatch[2]):new Date().getFullYear();if(startMonth>=0&&endMonth>=0){const total=Math.max(0,(endYear-startYear)*12+endMonth-startMonth+1);experience=Math.round(total/12*10)/10;}}
 }
 if(experience===null&&/fresh graduate|no experience|নতুন প্রার্থী|অভিজ্ঞতা নেই/.test(t))experience=0;
-const raw=String(rawText||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const lines=raw.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
 let fullName='';
 const nameLine=lines.find(v=>/^(?:full\s*name|name|নাম|পূর্ণ নাম)\s*[:：-]/i.test(v));
