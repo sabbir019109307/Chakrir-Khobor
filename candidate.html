@@ -168,8 +168,20 @@ const detectedFields=applyCvExtraction();
 const skillsInput=split($('skills').value),keywordsInput=split($('preferred').value),cvTextInput=$('cvText').value.trim();
 if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length)){status('profileStatus','নাম এবং CV/দক্ষতা/পছন্দের পদের অন্তত একটি তথ্য দিন।');return}
 const file=$('cvFile').files[0];
+const normalizedCvText=cvTextInput.toLowerCase().normalize('NFKC').replace(/\\s+/g,' ').trim();
+let cvFingerprint=null;
+if(normalizedCvText){
+const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalizedCvText));
+cvFingerprint=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+let duplicateCv=null;
+if(cvFingerprint){
+const {data:found,error:findError}=await supabase.from('candidate_applications').select('id,cv_path,cv_file_name,cv_mime_type,cv_uploaded_at').eq('user_id',currentUser.id).eq('cv_fingerprint',cvFingerprint).maybeSingle();
+if(findError){status('profileStatus','আগের CV যাচাই করা যায়নি: '+findError.message);return}
+duplicateCv=found;
+}
 let uploadedPath=null;
-if(file){
+if(file&&!duplicateCv){
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
 uploadedPath=currentUser.id+'/'+Date.now()+'-'+safeName;
 const {error:upErr}=await supabase.storage.from('candidate-cvs').upload(uploadedPath,file,{contentType:getCvMimeType(file),upsert:false});
@@ -178,21 +190,25 @@ if(upErr){status('profileStatus','CV আপলোড হয়নি: '+upErr.messa
 const submittedAt=new Date().toISOString();
 const application={
 user_id:currentUser.id,full_name:$('fullName').value.trim(),phone:$('phone').value.trim()||null,
-cv_path:uploadedPath,cv_file_name:file?.name||null,cv_mime_type:file?getCvMimeType(file):null,cv_uploaded_at:file?submittedAt:null,
-cv_text:cvTextInput.slice(0,40000),skills:skillsInput,education_level:$('education').value||null,
+cv_path:duplicateCv?.cv_path||uploadedPath,cv_file_name:duplicateCv?.cv_file_name||file?.name||null,cv_mime_type:duplicateCv?.cv_mime_type||(file?getCvMimeType(file):null),cv_uploaded_at:duplicateCv?.cv_uploaded_at||(file?submittedAt:null),
+cv_text:cvTextInput.slice(0,40000),cv_fingerprint:cvFingerprint,skills:skillsInput,education_level:$('education').value||null,
 experience_years:$('experience').value?Number($('experience').value):null,preferred_keywords:keywordsInput,
 preferred_divisions:$('division').value?[$('division').value]:[],minimum_salary_bdt:$('salary').value?Number($('salary').value):null,
 consent_at:submittedAt,submitted_at:submittedAt
 };
-const {error:appError}=await supabase.from('candidate_applications').insert(application);
+const appResult=duplicateCv
+?await supabase.from('candidate_applications').update(application).eq('id',duplicateCv.id).eq('user_id',currentUser.id)
+:await supabase.from('candidate_applications').insert(application);
+const appError=appResult.error;
 if(appError){if(uploadedPath)await supabase.storage.from('candidate-cvs').remove([uploadedPath]);status('profileStatus','আবেদন সংরক্ষণ হয়নি: '+appError.message);return}
 const profilePayload={...application,alerts_enabled:profileRecord?.alerts_enabled??true,updated_at:submittedAt};
 delete profilePayload.submitted_at;
+delete profilePayload.cv_fingerprint;
 const {error:profileError}=await supabase.from('candidate_profiles').upsert(profilePayload,{onConflict:'user_id'});
 if(profileError){status('profileStatus','আপনার আবেদন সংরক্ষিত হয়েছে, তবে Job Alert প্রোফাইল আপডেট হয়নি: '+profileError.message);return}
 profileRecord={alerts_enabled:profilePayload.alerts_enabled};
 resetCandidateForm();
-status('profileStatus','আপনার আবেদন সফলভাবে জমা হয়েছে। আগের আবেদন অক্ষত আছে। নতুন আবেদন করতে আবার ফর্ম পূরণ করুন।'+(detectedFields.length?' CV থেকে শনাক্ত হয়েছে: '+detectedFields.join(', '):''));
+status('profileStatus',duplicateCv?'এই CV আগে জমা ছিল। নতুন প্রোফাইল না বানিয়ে আগের প্রোফাইলটি আপডেট করা হয়েছে।'+(detectedFields.length?' CV থেকে শনাক্ত হয়েছে: '+detectedFields.join(', '):''):'আপনার আবেদন সফলভাবে জমা হয়েছে। আগের আবেদন অক্ষত আছে। নতুন আবেদন করতে আবার ফর্ম পূরণ করুন।'+(detectedFields.length?' CV থেকে শনাক্ত হয়েছে: '+detectedFields.join(', '):''));
 await loadAlerts();
 await loadCvDashboard();
 };
