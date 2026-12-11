@@ -323,7 +323,29 @@
     .district-filter-status{margin-top:0!important}
     @media(max-width:520px){.district-filter{align-items:stretch}.district-filter label{width:100%}.district-filter select{width:100%;min-width:0}.district-filter .hint{line-height:1.55}}
 
-</style>
+
+    /* Subtle floating glow for mixed Bangla/English headings */
+    @keyframes chakriFloatGlow {
+      0%,100% { transform: translateY(0); text-shadow: 0 0 0 rgba(190,255,220,0); }
+      50% { transform: translateY(-4px); text-shadow: 0 5px 22px rgba(8,123,85,.18); }
+    }
+    .hero h1,
+    .section-head h2,
+    .priority-title h2,
+    .job-type-head h2 {
+      animation: chakriFloatGlow 4.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .hero h1 { text-shadow: 0 3px 18px rgba(190,255,220,.16); }
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1, .section-head h2, .priority-title h2, .job-type-head h2 {
+        animation: none !important;
+        transform: none !important;
+        will-change: auto;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <div class="app-update" id="appUpdateBar" role="status" aria-live="polite"><div class="wrap"><p id="appUpdateText">নতুন আপডেট প্রস্তুত</p><button id="applyAppUpdate" type="button">এখন আপডেট করুন</button></div></div>
