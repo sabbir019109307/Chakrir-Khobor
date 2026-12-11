@@ -45,7 +45,7 @@ const skillMap=[
 ['Customer Relationship',['crm','customer relationship']],
 ['Safety and Security',['safety','security','নিরাপত্তা']],
 ['Maintenance',['maintenance','মেরামত']],
-['First Aid',['first aid','প্রাথমিক চিকিৎসা']]
+['First Aid',['first aid','প্রাথমিক চিকিৎসা']],['IT Support',['it support','technical support','help desk','হেল্প ডেস্ক']],['Computer Hardware',['computer hardware','hardware troubleshooting','কম্পিউটার হার্ডওয়্যার']],['Networking',['networking','network support','lan','নেটওয়ার্কিং']],['Software Installation',['software installation','installing software']],['Printer Setup',['printer setup','প্রিন্টার সেটআপ']]
 ];
 const roleMap=[
 ['Office Assistant',['office assistant','office support','office staff','অফিস সহকারী']],
@@ -67,20 +67,20 @@ const roleMap=[
 ['Nurse',['nurse','নার্স']],
 ['Teacher',['teacher','শিক্ষক']],
 ['HR Assistant',['hr assistant','human resources assistant']],
-['Marketing Executive',['marketing executive','marketing officer']]
+['Marketing Executive',['marketing executive','marketing officer']],['IT Support Assistant',['it support assistant','it support technician','help desk assistant']],['Sales Associate',['sales associate','retail sales']],['Customer Service Executive',['customer service executive','customer experience executive']]
 ];
 const skills=skillMap.filter(x=>x[1].some(k=>t.includes(k))).map(x=>x[0]);
 const roles=roleMap.filter(x=>x[1].some(k=>t.includes(k))).map(x=>x[0]);
 let education='';
 if(/\b(master|masters|mba|msc|ma)\b|স্নাতকোত্তর/.test(t))education='Masters';
-else if(/\b(honours|honors|bachelor|bsc|ba|bba|bcom)\b|স্নাতক/.test(t))education='Honours';
+else if(/\b(honours|honors|bachelor|bsc|ba|bba|bcom|bbs)\b|স্নাতক/.test(t))education='Honours';
 else if(/\bdiploma\b|ডিপ্লোমা/.test(t))education='Diploma';
 else if(/\b(hsc|higher secondary)\b|উচ্চ মাধ্যমিক/.test(t))education='HSC';
 else if(/\b(ssc|secondary school)\b|মাধ্যমিক/.test(t))education='SSC';
 else if(/\bjsc\b|জেএসসি/.test(t))education='JSC';
 let experience=null;
 const patterns=[/(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s*(?:work\s*)?experience/g,/(?:experience|worked|working)\s*(?:for|of)?\s*(\d+(?:\.\d+)?)\s*(?:years?|yrs?)/g,/অভিজ্ঞতা\s*[:：-]?\s*(\d+(?:\.\d+)?)\s*বছর/g,/ (\d+(?:\.\d+)?)\s*বছরের\s*অভিজ্ঞতা/g];
-for(const re of patterns){const found=[...t.matchAll(re)].map(m=>Number(m[1])).filter(n=>Number.isFinite(n));if(found.length){experience=Math.min(60,Math.max(...found));break;}}
+for(const re of patterns){const found=[...t.matchAll(re)].map(m=>Number(m[1])).filter(n=>Number.isFinite(n));if(found.length){experience=Math.min(60,Math.max(...found));break;}}if(experience===null){const months=[...t.matchAll(/(?:duration|সময়কাল|সময়কাল)\s*[:：-]?\s*(\d+)\s*months?/g)].map(m=>Number(m[1]));if(months.length)experience=Math.min(60,Math.round(Math.max(...months)/12*10)/10)}
 if(experience===null&&/fresh graduate|no experience|entry.level|নতুন প্রার্থী|অভিজ্ঞতা নেই/.test(t))experience=0;
 const raw=String(rawText||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
 const lines=raw.split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean);
@@ -153,7 +153,7 @@ async function loadAlerts(){const {data,error}=await supabase.from('job_alerts')
 $('signupBtn').onclick=async()=>{const {data,error}=await supabase.auth.signUp({email:$('email').value.trim(),password:$('password').value,options:{emailRedirectTo:'https://chakrir-khobor.pages.dev/candidate.html'}});status('authStatus',error?error.message:'অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল যাচাই করতে বলা হলে ইনবক্স দেখুন।');if(data.user&&!data.session)status('authStatus','অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল নিশ্চিত করে তারপর লগইন করুন।');if(data.session)await showAccount(data.user)};
 $('loginBtn').addEventListener('click',async(e)=>{e.preventDefault();const btn=$('loginBtn'),email=$('email').value.trim(),password=$('password').value;if(!email||!password){status('authStatus','ইমেইল ও পাসওয়ার্ড লিখুন।');return}btn.disabled=true;btn.textContent='লগইন হচ্ছে…';status('authStatus','');try{const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){status('authStatus','লগইন হয়নি: '+error.message);return}if(!data?.user){status('authStatus','লগইন সম্পন্ন হয়নি। আবার চেষ্টা করুন।');return}status('authStatus','লগইন সফল।');await showAccount(data.user)}catch(err){status('authStatus','লগইন করার সময় সমস্যা হয়েছে: '+(err?.message||'নেটওয়ার্ক বা সার্ভার সমস্যা।'))}finally{btn.disabled=false;btn.textContent='লগইন'}});
 $('logoutBtn').onclick=async()=>{await supabase.auth.signOut();if(alertChannel){await supabase.removeChannel(alertChannel);alertChannel=null}currentUser=null;resetCandidateForm();$('accountArea').classList.add('hidden');$('authPanel').classList.remove('hidden');status('authStatus','আপনি লগআউট করেছেন।')};
-$('cvFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;const mime=getCvMimeType(file);if(!mime){status('profileStatus','শুধু PDF অথবা DOCX ফাইল দিন।');e.target.value='';return}if(file.size>5*1024*1024){status('profileStatus','CV ৫ MB-এর বেশি হতে পারবে না।');e.target.value='';return}try{let text='';if(mime==='application/pdf'){const pdfjsLib=await getPdfJs();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;for(let p=1;p<=Math.min(pdf.numPages,25);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();text+=content.items.map(i=>i.str).join(' ')+'\n'}}else{const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});text=result.value}if(text.trim()){$('cvText').value=text.slice(0,40000);const detected=applyCvExtraction();status('profileStatus','CV-এর লেখা পড়া হয়েছে। '+(detected.length?'স্বয়ংক্রিয়ভাবে শনাক্ত: '+detected.join(', ')+'. ':'')+'তথ্য যাচাই করে সংরক্ষণ করুন।')}else status('profileStatus','CV ফাইলে পড়ার মতো লেখা পাওয়া যায়নি। স্ক্যান করা PDF হলে তথ্য হাতে লিখুন।')}catch(err){status('profileStatus','CV-এর লেখা পড়া যায়নি: '+err.message)}};
+$('cvFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;const mime=getCvMimeType(file);if(!mime){status('profileStatus','শুধু PDF অথবা DOCX ফাইল দিন।');e.target.value='';return}if(file.size>5*1024*1024){status('profileStatus','CV ৫ MB-এর বেশি হতে পারবে না।');e.target.value='';return}try{let text='';if(mime==='application/pdf'){const pdfjsLib=await getPdfJs();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;for(let p=1;p<=Math.min(pdf.numPages,25);p++){const page=await pdf.getPage(p);const content=await page.getTextContent();const rows=[];for(const item of content.items){const value=String(item.str||'').trim();if(!value)continue;const y=Number(item.transform?.[5]||0),x=Number(item.transform?.[4]||0);let row=rows.find(r=>Math.abs(r.y-y)<2.5);if(!row){row={y,items:[]};rows.push(row)}row.items.push({x,value})}rows.sort((a,b)=>b.y-a.y);text+=rows.map(r=>r.items.sort((a,b)=>a.x-b.x).map(v=>v.value).join(' ')).join('\n')+'\n'}}else{const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});text=result.value}if(text.trim()){$('cvText').value=text.slice(0,40000);const detected=applyCvExtraction();status('profileStatus','CV-এর লেখা পড়া হয়েছে। '+(detected.length?'স্বয়ংক্রিয়ভাবে শনাক্ত: '+detected.join(', ')+'. ':'')+'তথ্য যাচাই করে সংরক্ষণ করুন।')}else status('profileStatus','CV ফাইলে পড়ার মতো লেখা পাওয়া যায়নি। স্ক্যান করা PDF হলে তথ্য হাতে লিখুন।')}catch(err){status('profileStatus','CV-এর লেখা পড়া যায়নি: '+err.message)}};
 $('saveBtn').onclick=async()=>{
 if(!$('consent').checked){status('profileStatus','তথ্য জমা দেওয়ার আগে সম্মতি দিন।');return}
 if(!currentUser){status('profileStatus','আগে লগইন করুন।');return}
