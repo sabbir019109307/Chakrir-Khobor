@@ -80,7 +80,7 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
-        self.assertIn("if(!cvTextInput&&!skillsInput.length&&!keywordsInput.length)", html)
+        self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
 
     def test_service_worker_cache_version_refreshes_after_ui_update(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
