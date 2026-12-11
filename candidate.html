@@ -15,7 +15,7 @@ import * as pdfjsLib from 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38
 const SUPABASE_URL='https://bvheinxardnqafrjkvsf.supabase.co',SUPABASE_KEY='sb_publishable_EinzyTp1ud-_CPxRz0KVzg_uCAExLyn',VAPID_PUBLIC_KEY='BAPB7iJZ7oMUmqQADuuXJQsHLIJA9NQmO_qeweAeaLvzicxSdmqNNNPIqqnNxzdyFBM0Zuv6ouyqJSgCXfxQfpQ';const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const $=id=>document.getElementById(id);let currentUser=null,cvPath=null,alertChannel=null,profileRecord=null;
 function autoExtractProfileFromCv(rawText){
 const t=String(rawText||'').toLowerCase().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
-if(!t.trim())return {skills:[],roles:[],education:'',experience:null};
+if(!t.trim())return {skills:[],roles:[],education:'',experience:null,fullName:'',phone:'',division:'',salary:null};
 const skillMap=[
 ['MS Word',['ms word','microsoft word','word processing','ওয়ার্ড','ওয়ার্ড']],
 ['MS Excel',['ms excel','microsoft excel','excel','spreadsheet','স্প্রেডশিট']],
@@ -81,14 +81,35 @@ let experience=null;
 const patterns=[/(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)(?:\s+of)?\s*(?:work\s*)?experience/g,/(?:experience|worked|working)\s*(?:for|of)?\s*(\d+(?:\.\d+)?)\s*(?:years?|yrs?)/g,/অভিজ্ঞতা\s*[:：-]?\s*(\d+(?:\.\d+)?)\s*বছর/g,/ (\d+(?:\.\d+)?)\s*বছরের\s*অভিজ্ঞতা/g];
 for(const re of patterns){const found=[...t.matchAll(re)].map(m=>Number(m[1])).filter(n=>Number.isFinite(n));if(found.length){experience=Math.min(60,Math.max(...found));break;}}
 if(experience===null&&/fresh graduate|no experience|entry.level|নতুন প্রার্থী|অভিজ্ঞতা নেই/.test(t))experience=0;
-return {skills:[...new Set(skills)].slice(0,30),roles:[...new Set(roles)].slice(0,20),education,experience};
+const raw=String(rawText||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const lines=raw.split(/\\r?\\n/).map(v=>v.trim()).filter(Boolean);
+let fullName='';
+const nameLine=lines.find(v=>/^(?:full\\s*name|name|নাম|পূর্ণ নাম)\\s*[:：-]/i.test(v));
+if(nameLine)fullName=nameLine.replace(/^(?:full\\s*name|name|নাম|পূর্ণ নাম)\\s*[:：-]\\s*/i,'').trim();
+if(!fullName){
+ const skip=/^(?:curriculum vitae|resume|cv|personal details|contact|profile|objective|career objective|বায়োডাটা|জীবনবৃত্তান্ত|ব্যক্তিগত তথ্য)$/i;
+ fullName=lines.slice(0,6).map(v=>v.replace(/[|•·].*$/,'').trim()).find(v=>v.length>=5&&v.length<=55&&!skip.test(v)&&!/@|https?:|www\\.|\\+?\\d[\\d ()-]{7,}/i.test(v)&&!/(address|mobile|phone|email|date of birth|ঠিকানা|মোবাইল|ফোন|ইমেইল)/i.test(v)&&/^[\\p{L}][\\p{L} .'-]+$/u.test(v))||'';
+}
+let phone='';
+const phoneMatch=raw.match(/(?:\\+?88)?0?1[3-9][\\d০-৯\\s-]{8,14}/);
+if(phoneMatch)phone=phoneMatch[0].replace(/[\\s-]/g,'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d));
+const divisionMap=[['dhaka',['dhaka','ঢাকা']],['chattogram',['chattogram','chittagong','চট্টগ্রাম']],['rajshahi',['rajshahi','রাজশাহী']],['khulna',['khulna','খুলনা']],['barishal',['barishal','barisal','বরিশাল']],['sylhet',['sylhet','সিলেট']],['rangpur',['rangpur','রংপুর']],['mymensingh',['mymensingh','ময়মনসিংহ','ময়মনসিংহ']]];
+const division=divisionMap.find(([key,terms])=>terms.some(term=>t.includes(term)))?.[0]||'';
+let salary=null;
+const salaryPatterns=[/(?:expected\\s+salary|salary\\s+expectation|minimum\\s+salary|desired\\s+salary|বেতন\\s*প্রত্যাশা|সর্বনিম্ন\\s*বেতন|প্রত্যাশিত\\s*বেতন)\\s*[:：-]?\\s*(?:bdt|৳|tk\\.?|টাকা)?\\s*([\\d,]+)/i,/(?:bdt|৳|tk\\.?|টাকা)\\s*([\\d,]+)\\s*(?:per\\s+month|monthly|মাসিক)?/i];
+for(const re of salaryPatterns){const m=raw.match(re);if(m){const n=Number(m[1].replace(/,/g,''));if(Number.isFinite(n)&&n>=1000&&n<=10000000){salary=n;break;}}}
+return {skills:[...new Set(skills)].slice(0,30),roles:[...new Set(roles)].slice(0,20),education,experience,fullName,phone,division,salary};
 }
 function applyCvExtraction(){
 const x=autoExtractProfileFromCv($('cvText').value),added=[];
 const merge=(field,detected)=>{const current=split($(field).value);const combined=[...current];for(const item of detected)if(!combined.some(v=>v.toLowerCase()===item.toLowerCase()))combined.push(item);if(combined.length!==current.length){$(field).value=combined.join(', ');added.push(field==='skills'?'দক্ষতা':'পছন্দের চাকরি');}};
 merge('skills',x.skills);merge('preferred',x.roles);
+if(!$('fullName').value.trim()&&x.fullName){$('fullName').value=x.fullName;added.push('পূর্ণ নাম');}
+if(!$('phone').value.trim()&&x.phone){$('phone').value=x.phone;added.push('মোবাইল নম্বর');}
 if(!$('education').value&&x.education){$('education').value=x.education;added.push('শিক্ষাগত যোগ্যতা');}
 if(!$('experience').value&&x.experience!==null){$('experience').value=String(x.experience);added.push('অভিজ্ঞতা');}
+if(!$('division').value&&x.division){$('division').value=x.division;added.push('পছন্দের বিভাগ');}
+if(!$('salary').value&&x.salary!==null){$('salary').value=String(x.salary);added.push('সর্বনিম্ন বেতন');}
 return [...new Set(added)];
 }function resetCandidateForm(){
 for(const id of ['fullName','phone','skills','experience','preferred','salary','cvText'])$(id).value='';
