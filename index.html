@@ -324,31 +324,42 @@
     @media(max-width:520px){.district-filter{align-items:stretch}.district-filter label{width:100%}.district-filter select{width:100%;min-width:0}.district-filter .hint{line-height:1.55}}
 
 
-    /* Reveal content as the visitor scrolls down the page */
-    @keyframes chakriScrollIn {
-      0% { opacity: 0; transform: translate3d(0, 30px, 0) scale(.985); }
-      70% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1); }
+    /* Main headings bounce into view; supporting text uses a softer reveal */
+    @keyframes chakriMainBounce {
+      0% { opacity: 0; transform: translate3d(0, 34px, 0) scale(.96); }
+      65% { opacity: 1; transform: translate3d(0, -5px, 0) scale(1.01); }
+      82% { transform: translate3d(0, 2px, 0) scale(1); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    #mainContent .scroll-reveal {
+    @keyframes chakriSoftReveal {
+      from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(2px); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+    }
+    @keyframes chakriCardReveal {
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.975); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    #mainContent .main-reveal,
+    #mainContent .support-reveal,
+    #mainContent .card-reveal {
       opacity: 0;
-      transform: translate3d(0, 30px, 0) scale(.985);
-      transition: opacity .25s ease, transform .25s ease;
       will-change: opacity, transform;
     }
-    #mainContent .scroll-reveal.is-visible {
-      animation: chakriScrollIn .75s cubic-bezier(.2,.75,.25,1) both;
-    }
+    #mainContent .main-reveal.is-visible { animation: chakriMainBounce .82s cubic-bezier(.2,.75,.25,1) both; }
+    #mainContent .support-reveal.is-visible { animation: chakriSoftReveal .65s ease-out both; }
+    #mainContent .card-reveal.is-visible { animation: chakriCardReveal .7s cubic-bezier(.2,.75,.25,1) both; }
     @media (prefers-reduced-motion: reduce) {
-      #mainContent .scroll-reveal,
-      #mainContent .scroll-reveal.is-visible {
+      #mainContent .main-reveal,
+      #mainContent .support-reveal,
+      #mainContent .card-reveal {
         opacity: 1 !important;
         transform: none !important;
+        filter: none !important;
         animation: none !important;
-        transition: none !important;
+        will-change: auto;
       }
     }
-  </style>
+</style>
 </head>
 <body>
   <div class="app-update" id="appUpdateBar" role="status" aria-live="polite"><div class="wrap"><p id="appUpdateText">নতুন আপডেট প্রস্তুত</p><button id="applyAppUpdate" type="button">এখন আপডেট করুন</button></div></div>
@@ -661,11 +672,18 @@
     setInterval(loadAutomaticJobs,5*60*1000);
     setInterval(loadBpscUpdates,30*60*1000);
 
-    // Scroll reveal: each content item moves into view as the visitor scrolls.
+    // Separate scroll effects: headline bounce, supporting text fade, cards lift in.
     (() => {
+      const root = document.getElementById('mainContent');
+      if (!root) return;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const groups = [
+        { selector: 'h1,h2,h3', className: 'main-reveal' },
+        { selector: 'p,li,small,blockquote', className: 'support-reveal' },
+        { selector: '.job-card,.category-card,.guide-card,.stat-card,.priority-card,.job-type-card', className: 'card-reveal' }
+      ];
+      const allSelectors = groups.map(group => group.selector).join(',');
       if (reduceMotion || !('IntersectionObserver' in window)) return;
-      const revealSelector = 'h1,h2,h3,h4,h5,h6,p,li,.job-card,.category-card,.guide-card,.stat-card,.priority-card,.job-type-card';
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
@@ -674,23 +692,26 @@
           }
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-      const observeRevealItems = root => {
-        if (root.matches && root.matches(revealSelector) && !root.classList.contains('scroll-reveal')) {
-          root.classList.add('scroll-reveal');
-          observer.observe(root);
-        }
-        if (root.querySelectorAll) root.querySelectorAll(revealSelector + ':not(.scroll-reveal)').forEach(el => {
-          el.classList.add('scroll-reveal');
-          observer.observe(el);
+      const prepare = node => {
+        if (!node || node.nodeType !== 1) return;
+        groups.forEach(group => {
+          if (node.matches && node.matches(group.selector) && !node.classList.contains(group.className)) {
+            node.classList.add(group.className);
+            observer.observe(node);
+          }
+          if (node.querySelectorAll) node.querySelectorAll(group.selector).forEach(el => {
+            if (!el.classList.contains(group.className)) {
+              el.classList.add(group.className);
+              observer.observe(el);
+            }
+          });
         });
       };
-      observeRevealItems(document.getElementById('mainContent'));
+      prepare(root);
       const contentWatcher = new MutationObserver(records => {
-        records.forEach(record => record.addedNodes.forEach(node => {
-          if (node.nodeType === 1) observeRevealItems(node);
-        }));
+        records.forEach(record => record.addedNodes.forEach(prepare));
       });
-      contentWatcher.observe(document.getElementById('mainContent'), { childList: true, subtree: true });
+      contentWatcher.observe(root, { childList: true, subtree: true });
     })();
 
     // Installable app support. The existing notification worker is preserved.
