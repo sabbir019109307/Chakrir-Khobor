@@ -190,8 +190,8 @@ class FrontendContractTests(unittest.TestCase):
     def test_candidate_can_delete_one_cv_without_deleting_other_profiles(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("data-delete-cv=\"'+escapeHtml(a.id)+'\">", html)
-        self.assertIn("supabase.from('candidate_applications').delete().eq('id',appId).eq('user_id',currentUser.id)", html)
-        self.assertIn("supabase.storage.from('candidate-cvs').remove([application.cv_path])", html)
+        self.assertIn("supabase.rpc('delete_candidate_application',{p_application_id:appId})", html)
+        self.assertIn("supabase.storage.from('candidate-cvs').remove([cvPath])", html)
         self.assertIn("Promise.all([loadCvDashboard(),loadAlerts()])", html)
 
     def test_scheduled_cv_matcher_requires_explicit_candidate_consent(self):
@@ -205,6 +205,25 @@ class FrontendContractTests(unittest.TestCase):
         migration = ROOT / "supabase/migrations/20261212105025_remove_obsolete_profile_alert_index.sql"
         sql = migration.read_text(encoding="utf-8")
         self.assertIn("drop index if exists public.candidate_profiles_alerts_idx", sql)
+
+    def test_cv_and_account_deletion_use_owner_scoped_atomic_database_functions(self):
+        html = (ROOT / "candidate.html").read_text(encoding="utf-8")
+        self.assertIn("supabase.rpc('delete_candidate_application',{p_application_id:appId})", html)
+        self.assertIn("supabase.rpc('delete_my_candidate_data')", html)
+        self.assertNotIn("for(const table of ['push_subscriptions','job_alerts','candidate_applications','candidate_profiles'])", html)
+
+    def test_atomic_cv_delete_clears_profile_copy_and_cascades_matches_and_alerts(self):
+        migration = ROOT / "supabase/migrations/20261212111000_atomic_candidate_cv_and_account_data_deletion.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("create or replace function public.delete_candidate_application", sql.lower())
+        self.assertIn("security definer", sql.lower())
+        self.assertIn("set search_path = ''", sql.lower())
+        self.assertIn("update public.candidate_profiles", sql)
+        self.assertIn("delete from public.candidate_applications", sql)
+        self.assertIn("grant execute on function public.delete_candidate_application(uuid) to authenticated", sql)
+        self.assertIn("grant execute on function public.delete_my_candidate_data() to authenticated", sql)
+        self.assertIn("delete from public.push_subscriptions", sql)
+        self.assertIn("delete from public.candidate_profiles", sql)
 
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
