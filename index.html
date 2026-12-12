@@ -324,35 +324,28 @@
     @media(max-width:520px){.district-filter{align-items:stretch}.district-filter label{width:100%}.district-filter select{width:100%;min-width:0}.district-filter .hint{line-height:1.55}}
 
 
-    /* Fade & bounce for all readable text across the site */
-    @keyframes chakriFadeBounce {
-      0% { opacity: 0; transform: translateY(14px); }
-      62% { opacity: 1; transform: translateY(-3px); }
-      82% { transform: translateY(1px); }
-      100% { opacity: 1; transform: translateY(0); }
+    /* Reveal content as the visitor scrolls down the page */
+    @keyframes chakriScrollIn {
+      0% { opacity: 0; transform: translate3d(0, 30px, 0) scale(.985); }
+      70% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td) {
-      animation: chakriFadeBounce 1.15s cubic-bezier(.2,.75,.25,1) both;
+    #mainContent .scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 30px, 0) scale(.985);
+      transition: opacity .25s ease, transform .25s ease;
       will-change: opacity, transform;
     }
-    body :is(input,textarea,select,[contenteditable="true"]) {
-      animation: chakriFadeBounce 1.15s cubic-bezier(.2,.75,.25,1) both;
+    #mainContent .scroll-reveal.is-visible {
+      animation: chakriScrollIn .75s cubic-bezier(.2,.75,.25,1) both;
     }
-    /* Stagger sibling text elements so each one appears separately */
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(1) { animation-delay: 0s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(2) { animation-delay: .10s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(3) { animation-delay: .20s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(4) { animation-delay: .30s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(5) { animation-delay: .40s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(6) { animation-delay: .50s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(7) { animation-delay: .60s; }
-    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(8) { animation-delay: .70s; }
     @media (prefers-reduced-motion: reduce) {
-      body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td,input,textarea,select,[contenteditable="true"]) {
-        animation: none !important;
+      #mainContent .scroll-reveal,
+      #mainContent .scroll-reveal.is-visible {
         opacity: 1 !important;
         transform: none !important;
-        will-change: auto;
+        animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -667,6 +660,38 @@
     loadBpscUpdates();
     setInterval(loadAutomaticJobs,5*60*1000);
     setInterval(loadBpscUpdates,30*60*1000);
+
+    // Scroll reveal: each content item moves into view as the visitor scrolls.
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) return;
+      const revealSelector = 'h1,h2,h3,h4,h5,h6,p,li,.job-card,.category-card,.guide-card,.stat-card,.priority-card,.job-type-card';
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      const observeRevealItems = root => {
+        if (root.matches && root.matches(revealSelector) && !root.classList.contains('scroll-reveal')) {
+          root.classList.add('scroll-reveal');
+          observer.observe(root);
+        }
+        if (root.querySelectorAll) root.querySelectorAll(revealSelector + ':not(.scroll-reveal)').forEach(el => {
+          el.classList.add('scroll-reveal');
+          observer.observe(el);
+        });
+      };
+      observeRevealItems(document.getElementById('mainContent'));
+      const contentWatcher = new MutationObserver(records => {
+        records.forEach(record => record.addedNodes.forEach(node => {
+          if (node.nodeType === 1) observeRevealItems(node);
+        }));
+      });
+      contentWatcher.observe(document.getElementById('mainContent'), { childList: true, subtree: true });
+    })();
 
     // Installable app support. The existing notification worker is preserved.
     let deferredInstallPrompt=null;
