@@ -121,8 +121,8 @@ class FrontendContractTests(unittest.TestCase):
     def test_candidate_applications_access_policies_support_owner_update_and_delete(self):
         migration = ROOT / "supabase/migrations/20261212102759_candidate_applications_owner_update_delete_and_disable_legacy_matcher.sql"
         sql = migration.read_text(encoding="utf-8")
-        self.assertIn('for update\\nto authenticated', sql)
-        self.assertIn('for delete\\nto authenticated', sql)
+        self.assertIn('for update\nto authenticated', sql)
+        self.assertIn('for delete\nto authenticated', sql)
         self.assertIn('using ((select auth.uid()) = user_id)', sql)
         self.assertIn("cron.unschedule(old_job_id)", sql)
         self.assertIn("match-cv-jobs-every-30-minutes", sql)
@@ -162,7 +162,7 @@ class FrontendContractTests(unittest.TestCase):
                     self.assertEqual(
                         result.returncode,
                         0,
-                        f"JavaScript syntax error in {filename}:\\n{result.stderr}",
+                        f"JavaScript syntax error in {filename}:\n{result.stderr}",
                     )
 
             service_worker = ROOT / "sw.js"
