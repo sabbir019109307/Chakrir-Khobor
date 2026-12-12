@@ -2025,12 +2025,16 @@ def main() -> None:
         jobs.append(item)
 
     jobs.sort(key=lambda item: item.get("published_at") or item.get("first_seen") or "", reverse=True)
+    # Keep the published array and its count derived from the exact same list.
+    # This prevents the headline count from disagreeing with the number of
+    # records actually delivered to the website.
+    published_jobs = jobs[:300]
     payload = {
         "updated_at": now.isoformat(),
         "source": BASE + "/api/v1/published-jobs/search",
         "source_name": "Teletalk Alljobs",
-        "count": len(jobs),
-        "jobs": jobs[:300],
+        "count": len(published_jobs),
+        "jobs": published_jobs,
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
@@ -2047,7 +2051,7 @@ def main() -> None:
         "note": "শুধু BPSC-এর অফিসিয়াল নোটিশ পৃষ্ঠা থেকে পরীক্ষার সময়সূচি, প্রবেশপত্র ও ফলাফল সংক্রান্ত তথ্য সংগ্রহ করা হয়। আবেদন বা পরীক্ষার চূড়ান্ত তথ্য মূল নোটিশে যাচাই করুন।",
     }
     UPDATES_OUTPUT.write_text(json.dumps(updates_payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Collected {len(payload['jobs'])} job notices and {len(bpsc_updates)} BPSC updates.")
+    print(f"Collected {payload['count']} job notices (published array: {len(payload['jobs'])}) and {len(bpsc_updates)} BPSC updates.")
 
 
 if __name__ == "__main__":
