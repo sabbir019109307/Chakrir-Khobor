@@ -225,6 +225,15 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("delete from public.push_subscriptions", sql)
         self.assertIn("delete from public.candidate_profiles", sql)
 
+    def test_delete_all_removes_legacy_alerts_without_application_links(self):
+        migration = ROOT / "supabase/migrations/20261212111400_delete_orphan_candidate_job_alerts_with_account_data.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("delete from public.candidate_applications", sql)
+        self.assertIn("delete from public.job_alerts where user_id=v_user_id", sql)
+        self.assertIn("delete from public.push_subscriptions", sql)
+        self.assertIn("delete from public.candidate_profiles", sql)
+        self.assertIn("grant execute on function public.delete_my_candidate_data() to authenticated", sql)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
