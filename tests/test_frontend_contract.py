@@ -280,7 +280,7 @@ class FrontendContractTests(unittest.TestCase):
         )
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(
-            len(re.findall(r"adsbygoogle\\.js\\?client=ca-pub-3067558202989023", homepage)),
+            homepage.count("adsbygoogle.js?client=ca-pub-3067558202989023"),
             1,
         )
         self.assertEqual(homepage.count("ca-pub-3067558202989023"), 1)
