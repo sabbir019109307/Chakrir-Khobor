@@ -62,10 +62,10 @@
         <a class="action" href="./terms.html" data-bn="ব্যবহারের শর্ত" data-en="Terms of Use">ব্যবহারের শর্ত</a>
       </div>
     </main>
-    <footer>© ২০২৬ চাকরির খবর · <a href="./" data-bn="হোম" data-en="Home">হোম</a> · <a href="./privacy.html" data-bn="গোপনীয়তা নীতি" data-en="Privacy Policy">গোপনীয়তা নীতি</a></footer>
+    <footer><span data-bn="© ২০২৬ চাকরির খবর" data-en="© 2026 Chakrir Khobor">© ২০২৬ চাকরির খবর</span> · <a href="./" data-bn="হোম" data-en="Home">হোম</a> · <a href="./privacy.html" data-bn="গোপনীয়তা নীতি" data-en="Privacy Policy">গোপনীয়তা নীতি</a></footer>
   </div>
   <script>
-    (()=>{const key='chakri-language';const btn=document.getElementById('langBtn');function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||''});btn.textContent=lang==='bn'?'English':'বাংলা';try{localStorage.setItem(key,lang)}catch{}}let current='bn';try{current=localStorage.getItem(key)==='en'?'en':'bn'}catch{}setLang(current);btn.addEventListener('click',()=>setLang(document.documentElement.lang==='bn'?'en':'bn'));})();
+    (()=>{const key='chakri-language';const btn=document.getElementById('langBtn');function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||''});btn.textContent=lang==='bn'?'English':'বাংলা';btn.setAttribute('aria-label',lang==='bn'?'ভাষা পরিবর্তন করুন':'Change language');document.title=lang==='bn'?"যোগাযোগ | চাকরির খবর":"Contact | Chakrir Khobor";const description=document.querySelector('meta[name="description"]');if(description)description.content=lang==='bn'?"চাকরির খবরের সঙ্গে যোগাযোগ, চাকরির বিজ্ঞপ্তির সংশোধন, কোম্পানির নিয়োগ জমা এবং CV অ্যাকাউন্ট সহায়তার উপায় জানুন।":"Contact Chakrir Khobor to report job-listing issues, request corrections, submit company vacancies or manage CV accounts.";try{localStorage.setItem(key,lang)}catch{}}document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||''});btn.textContent=lang==='bn'?'English':'বাংলা';try{localStorage.setItem(key,lang)}catch{}}let current='bn';try{current=localStorage.getItem(key)==='en'?'en':'bn'}catch{}setLang(current);btn.addEventListener('click',()=>setLang(document.documentElement.lang==='bn'?'en':'bn'));})();
   </script>
 </body>
 </html>

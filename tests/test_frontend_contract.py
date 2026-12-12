@@ -257,6 +257,39 @@ class FrontendContractTests(unittest.TestCase):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
 
+    def test_about_and_contact_pages_are_bilingual_and_listed_in_sitemap(self):
+        for filename, route in (("about.html", "about.html"), ("contact.html", "contact.html")):
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn('<meta name="description"', page)
+            self.assertIn(f'https://chakrir-khobor.pages.dev/{route}', page)
+            self.assertIn('data-bn=', page)
+            self.assertIn('data-en=', page)
+            self.assertIn("document.title=lang==='bn'?", page)
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="./about.html"', homepage)
+        self.assertIn('href="./contact.html"', homepage)
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://chakrir-khobor.pages.dev/about.html", sitemap)
+        self.assertIn("https://chakrir-khobor.pages.dev/contact.html", sitemap)
+
+    def test_ads_txt_matches_the_single_homepage_adsense_loader(self):
+        ads = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
+        self.assertEqual(
+            ads,
+            "google.com, pub-3067558202989023, DIRECT, f08c47fec0942fa0",
+        )
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(
+            len(re.findall(r"adsbygoogle\\.js\\?client=ca-pub-3067558202989023", homepage)),
+            1,
+        )
+        self.assertEqual(homepage.count("ca-pub-3067558202989023"), 1)
+
+    def test_service_worker_shell_includes_all_public_information_pages(self):
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        for page in ("career-guide.html", "about.html", "contact.html", "privacy.html", "terms.html"):
+            self.assertIn(f"'./{page}'", worker)
+
     def test_service_worker_cache_version_refreshes_after_ui_update(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         match = re.search(r"chakrir-khobor-shell-v(\d+)", worker)
@@ -269,7 +302,7 @@ class FrontendContractTests(unittest.TestCase):
         if not node:
             self.skipTest("Node.js is not installed in this test environment")
 
-        files = ["index.html", "candidate.html", "company-jobs.html"]
+        files = ["index.html", "candidate.html", "company-jobs.html", "career-guide.html", "about.html", "contact.html", "privacy.html", "terms.html"]
         with tempfile.TemporaryDirectory() as temp_dir:
             for filename in files:
                 html = (ROOT / filename).read_text(encoding="utf-8")
