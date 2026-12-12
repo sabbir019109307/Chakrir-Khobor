@@ -181,7 +181,7 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_candidate_can_delete_one_cv_without_deleting_other_profiles(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
-        self.assertIn('data-delete-cv="'+ "escapeHtml(a.id)" +'"', html)
+        self.assertIn("data-delete-cv=\"'+escapeHtml(a.id)+'\">", html)
         self.assertIn("supabase.from('candidate_applications').delete().eq('id',appId).eq('user_id',currentUser.id)", html)
         self.assertIn("supabase.storage.from('candidate-cvs').remove([application.cv_path])", html)
         self.assertIn("Promise.all([loadCvDashboard(),loadAlerts()])", html)
