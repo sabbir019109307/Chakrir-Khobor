@@ -1,0 +1,108 @@
+from __future__ import annotations
+
+import re
+import threading
+import unittest
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args) -> None:
+        pass
+
+
+def number_from_text(value: str) -> int:
+    digits = value.translate(BANGLA_DIGITS)
+    match = re.search(r"\d+", digits)
+    if not match:
+        raise AssertionError(f"No number found in text: {value!r}")
+    return int(match.group())
+
+
+class HomepageBrowserSmokeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        handler = partial(QuietHandler, directory=str(ROOT))
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.server_thread = threading.Thread(
+            target=cls.server.serve_forever, daemon=True
+        )
+        cls.server_thread.start()
+        cls.base_url = f"http://127.0.0.1:{cls.server.server_port}"
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(headless=True)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.browser.close()
+        cls.playwright.stop()
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.server_thread.join(timeout=3)
+
+    def open_homepage(self, english: bool = False):
+        context = self.browser.new_context(service_workers="block")
+        if english:
+            context.add_init_script(
+                "localStorage.setItem('chakri-language', 'en');"
+            )
+        page = context.new_page()
+        page.route("**/rest/v1/**", lambda route: route.abort())
+        page_errors: list[str] = []
+        page.on("pageerror", lambda error: page_errors.append(str(error)))
+        page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
+        page.wait_for_function(
+            "window.allJobs?.length > 0 || "
+            "document.querySelector('#feedStatus')?.textContent.includes('206') || "
+            "document.querySelector('#feedStatus')?.textContent.includes('২০৬')",
+            timeout=20000,
+        )
+        return context, page, page_errors
+
+    def test_bengali_homepage_loads_job_data_and_division_filters(self) -> None:
+        context, page, page_errors = self.open_homepage(english=False)
+        try:
+            self.assertEqual(page.locator("html").get_attribute("lang"), "bn")
+            self.assertEqual(number_from_text(page.locator("#filterAll").inner_text()), 206)
+            self.assertEqual(page.locator("#jobList .priority-job").count(), 5)
+
+            division_counts = [
+                number_from_text(page.locator(f"#count-{key}").inner_text())
+                for key in (
+                    "dhaka", "chattogram", "rajshahi", "khulna",
+                    "barishal", "sylhet", "rangpur", "mymensingh", "unknown",
+                )
+            ]
+            self.assertEqual(sum(division_counts), 206)
+
+            page.locator('[data-division="dhaka"]').click()
+            self.assertGreater(number_from_text(page.locator("#resultCount").inner_text()), 0)
+            page.locator('[data-division="unknown"]').click()
+            self.assertGreater(number_from_text(page.locator("#resultCount").inner_text()), 0)
+            self.assertEqual(page_errors, [], f"Uncaught JavaScript errors: {page_errors}")
+        finally:
+            context.close()
+
+    def test_english_language_saved_before_startup_does_not_break_job_loading(self) -> None:
+        context, page, page_errors = self.open_homepage(english=True)
+        try:
+            self.assertEqual(page.locator("html").get_attribute("lang"), "en")
+            self.assertIn("All jobs", page.locator("#filterAll").inner_text())
+            self.assertEqual(number_from_text(page.locator("#filterAll").inner_text()), 206)
+            self.assertEqual(page.locator("#jobList .priority-job").count(), 5)
+            self.assertGreater(number_from_text(page.locator("#count-dhaka").inner_text()), 0)
+            self.assertEqual(page_errors, [], f"Uncaught JavaScript errors: {page_errors}")
+        finally:
+            context.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
