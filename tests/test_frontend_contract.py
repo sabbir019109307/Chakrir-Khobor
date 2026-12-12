@@ -290,6 +290,25 @@ class FrontendContractTests(unittest.TestCase):
         for page in ("career-guide.html", "about.html", "contact.html", "privacy.html", "terms.html"):
             self.assertIn(f"'./{page}'", worker)
 
+    def test_about_and_contact_titles_and_descriptions_are_localised(self):
+        expected = {
+            "about.html": ("About us | Chakrir Khobor", "Learn about Chakrir Khobor"),
+            "contact.html": ("Contact | Chakrir Khobor", "Contact Chakrir Khobor to report"),
+        }
+        for filename, (english_title, english_description) in expected.items():
+            page = (ROOT / filename).read_text(encoding="utf-8")
+            self.assertIn(english_title, page)
+            self.assertIn(english_description, page)
+            self.assertIn("document.title=lang==='bn'?", page)
+            self.assertIn("description.content=lang==='bn'?", page)
+
+    def test_privacy_policy_explains_regional_consent_requirements(self):
+        policy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+        self.assertIn("Google-certified Consent Management Platform", policy)
+        self.assertIn("Transparency and Consent Framework", policy)
+        self.assertIn("support.google.com/adsense/answer/13554116", policy)
+        self.assertIn("Google's CMP requirements", policy)
+
     def test_service_worker_cache_version_refreshes_after_ui_update(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         match = re.search(r"chakrir-khobor-shell-v(\d+)", worker)
