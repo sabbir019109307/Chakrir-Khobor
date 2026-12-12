@@ -14,10 +14,10 @@ SITE = "https://chakrir-khobor.pages.dev"
 class SiteDiscoveryTests(unittest.TestCase):
     def test_robots_allows_public_crawling_and_points_to_sitemap(self):
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-        self.assertRegex(robots, r"(?mi)^User-agent:\\s*\\*\\s*$")
-        self.assertRegex(robots, r"(?mi)^Allow:\\s*/\\s*$")
+        self.assertRegex(robots, r"(?mi)^User-agent:\s*\*\s*$")
+        self.assertRegex(robots, r"(?mi)^Allow:\s*/\s*$")
         self.assertIn(f"Sitemap: {SITE}/sitemap.xml", robots)
-        self.assertNotRegex(robots, r"(?mi)^Disallow:\\s*/\\s*$")
+        self.assertNotRegex(robots, r"(?mi)^Disallow:\s*/\s*$")
 
     def test_sitemap_is_valid_xml_and_uses_only_this_site(self):
         sitemap = ET.parse(ROOT / "sitemap.xml")
@@ -52,7 +52,7 @@ class SiteDiscoveryTests(unittest.TestCase):
         )
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertEqual(
-            len(re.findall(r"adsbygoogle\\.js\\?client=ca-pub-3067558202989023", homepage)),
+            len(re.findall(r"adsbygoogle\.js\?client=ca-pub-3067558202989023", homepage)),
             1,
         )
 
