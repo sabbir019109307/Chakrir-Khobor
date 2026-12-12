@@ -38,6 +38,11 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("host==='anfintbd.com'", html)
         self.assertIn("host.endsWith('.anfintbd.com')", html)
 
+    def test_fakir_group_official_career_source_is_allowed_for_job_cards(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("host==='career.fakirgroup.com'", html)
+        self.assertIn("host.endsWith('.career.fakirgroup.com')", html)
+
     def test_esdo_apply_portal_is_separate_from_circular_pdf_link(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("esdoApplication=host==='datum.bd'", html)
