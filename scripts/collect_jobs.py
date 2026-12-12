@@ -496,6 +496,19 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 )
                 if clean(str(job.get(k) or ""))
             ))
+            # The official DME 2026 circular explicitly states that these
+            # vacancies are for the Bangladesh Madrasah Teachers Training
+            # Institute (BMTTI), Gazipur. Do not infer this from the Teletalk
+            # host alone; require the exact circular path.
+            source_parts = urlparse(source_url)
+            if (
+                source_parts.hostname == "dme.teletalk.com.bd"
+                and source_parts.path.rstrip("/") == "/dme_2026"
+            ):
+                location_parts.append(
+                    "বাংলাদেশ মাদ্রাসা শিক্ষক প্রশিক্ষণ ইনস্টিটিউট (বিএমটিটিআই), গাজীপুর"
+                )
+            location_parts = list(dict.fromkeys(location_parts))
             title_location = " ".join(value for value in (title_english, title, org) if value)
             districts = infer_districts(" ".join(location_parts))
             if not districts:
