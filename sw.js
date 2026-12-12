@@ -1,4 +1,4 @@
-const CACHE_NAME='chakrir-khobor-shell-v65';
+const CACHE_NAME='chakrir-khobor-shell-v66';
 const SHELL=['./','./index.html','./candidate.html','./company-jobs.html','./career-guide.html','./about.html','./contact.html','./privacy.html','./terms.html','./manifest.json?v=3','./favicon.svg','./brand-logo.svg','./brand-icon.svg','./app-icon.svg','./app-icon-192.png','./app-icon-512.png','./app-icon-512-maskable.png','./app-icon-192.png?v=3','./app-icon-512.png?v=3','./app-icon-512-maskable.png?v=3','./apple-touch-icon.png','./favicon-32.png','./assets/job-seeker-illustration.svg','./assets/professional-office-illustration.svg'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(async cache=>{await Promise.allSettled(SHELL.map(path=>cache.add(new Request(path,{cache:'reload'}))));}));});
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting()});
@@ -17,7 +17,7 @@ self.addEventListener('fetch',event=>{
   }));
   return;
  }
- if(/\\.(json|xml)$/i.test(url.pathname))return;
+ if(/\.(json|xml)$/i.test(url.pathname))return;
  event.respondWith(fetch(request).then(response=>{
   if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(request,copy));}
   return response;
