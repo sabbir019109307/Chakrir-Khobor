@@ -324,33 +324,28 @@
     @media(max-width:520px){.district-filter{align-items:stretch}.district-filter label{width:100%}.district-filter select{width:100%;min-width:0}.district-filter .hint{line-height:1.55}}
 
 
-    /* Gentle fade-in with a soft bounce for Bangla/English headings */
+    /* Fade & bounce for all readable text across the site */
     @keyframes chakriFadeBounce {
-      0% { opacity: 0; transform: translateY(18px) scale(.97); }
-      58% { opacity: 1; transform: translateY(-5px) scale(1.01); }
-      78% { transform: translateY(2px) scale(1); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% { opacity: 0; transform: translateY(14px); }
+      62% { opacity: 1; transform: translateY(-3px); }
+      82% { transform: translateY(1px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
-    .hero h1,
-    .section-head h2,
-    .priority-title h2,
-    .job-type-head h2 {
-      animation: chakriFadeBounce 1.35s cubic-bezier(.2,.75,.25,1) both;
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td) {
+      animation: chakriFadeBounce 1.15s cubic-bezier(.2,.75,.25,1) both;
       will-change: opacity, transform;
     }
-    .hero h1 { text-shadow: 0 3px 18px rgba(190,255,220,.16); }
-    .section-head h2 { animation-delay: .12s; }
-    .priority-title h2 { animation-delay: .2s; }
-    .job-type-head h2 { animation-delay: .16s; }
+    body :is(input,textarea,select,[contenteditable="true"]) {
+      animation: chakriFadeBounce 1.15s cubic-bezier(.2,.75,.25,1) both;
+    }
     @media (prefers-reduced-motion: reduce) {
-      .hero h1, .section-head h2, .priority-title h2, .job-type-head h2 {
+      body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td,input,textarea,select,[contenteditable="true"]) {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
         will-change: auto;
       }
     }
-
   </style>
 </head>
 <body>
