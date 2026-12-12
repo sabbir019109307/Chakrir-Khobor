@@ -58,7 +58,17 @@
     <footer><span data-bn="© ২০২৬ চাকরির খবর" data-en="© 2026 Chakrir Khobor">© ২০২৬ চাকরির খবর</span> · <a href="./" data-bn="হোম" data-en="Home">হোম</a> · <a href="./contact.html" data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</a></footer>
   </div>
   <script>
-    (()=>{const key='chakri-language';const btn=document.getElementById('langBtn');function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||''});btn.textContent=lang==='bn'?'English':'বাংলা';btn.setAttribute('aria-label',lang==='bn'?'ভাষা পরিবর্তন করুন':'Change language');document.title=lang==='bn'?"আমাদের সম্পর্কে | চাকরির খবর":"About us | Chakrir Khobor";const description=document.querySelector('meta[name="description"]');if(description)description.content=lang==='bn'?"চাকরির খবর সম্পর্কে জানুন—আমাদের কাজ, চাকরির তথ্যের উৎস, যাচাই প্রক্রিয়া ও সীমাবদ্ধতা।":"Learn about Chakrir Khobor, our job-information sources, review process and limitations.";try{localStorage.setItem(key,lang)}catch{}}document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||''});btn.textContent=lang==='bn'?'English':'বাংলা';try{localStorage.setItem(key,lang)}catch{}}let current='bn';try{current=localStorage.getItem(key)==='en'?'en':'bn'}catch{}setLang(current);btn.addEventListener('click',()=>setLang(document.documentElement.lang==='bn'?'en':'bn'));})();
+    (()=>{const key='chakri-language';const btn=document.getElementById('langBtn');function setLang(lang){
+      document.documentElement.lang=lang;
+      document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||''});
+      btn.textContent=lang==='bn'?'English':'বাংলা';
+      btn.setAttribute('aria-label',lang==='bn'?'ভাষা পরিবর্তন করুন':'Change language');
+      document.title=lang==='bn'?"আমাদের সম্পর্কে | চাকরির খবর":"About us | Chakrir Khobor";
+      const description=document.querySelector('meta[name="description"]');
+      if(description)description.content=lang==='bn'?"চাকরির খবর সম্পর্কে জানুন—আমাদের কাজ, চাকরির তথ্যের উৎস, যাচাই প্রক্রিয়া ও সীমাবদ্ধতা।":"Learn about Chakrir Khobor, our job-information sources, review process and limitations.";
+      try{localStorage.setItem(key,lang)}catch{}
+    }
+    let current='bn';try{current=localStorage.getItem(key)==='en'?'en':'bn'}catch{}setLang(current);btn.addEventListener('click',()=>setLang(document.documentElement.lang==='bn'?'en':'bn'));})();
   </script>
 </body>
 </html>
