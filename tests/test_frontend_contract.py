@@ -213,10 +213,9 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("for(const table of ['push_subscriptions','job_alerts','candidate_applications','candidate_profiles'])", html)
 
     def test_atomic_cv_delete_clears_profile_copy_and_cascades_matches_and_alerts(self):
-        migration = ROOT / "supabase/migrations/20261212111000_atomic_candidate_cv_and_account_data_deletion.sql"
+        migration = ROOT / "supabase/migrations/20261212110943_atomic_candidate_cv_and_account_data_deletion.sql"
         sql = migration.read_text(encoding="utf-8")
         self.assertIn("create or replace function public.delete_candidate_application", sql.lower())
-        self.assertIn("security definer", sql.lower())
         self.assertIn("set search_path = ''", sql.lower())
         self.assertIn("update public.candidate_profiles", sql)
         self.assertIn("delete from public.candidate_applications", sql)
@@ -226,12 +225,20 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("delete from public.candidate_profiles", sql)
 
     def test_delete_all_removes_legacy_alerts_without_application_links(self):
-        migration = ROOT / "supabase/migrations/20261212111400_delete_orphan_candidate_job_alerts_with_account_data.sql"
+        migration = ROOT / "supabase/migrations/20261212111122_delete_orphan_candidate_job_alerts_with_account_data.sql"
         sql = migration.read_text(encoding="utf-8")
         self.assertIn("delete from public.candidate_applications", sql)
         self.assertIn("delete from public.job_alerts where user_id=v_user_id", sql)
         self.assertIn("delete from public.push_subscriptions", sql)
         self.assertIn("delete from public.candidate_profiles", sql)
+        self.assertIn("grant execute on function public.delete_my_candidate_data() to authenticated", sql)
+
+    def test_candidate_deletion_functions_use_invoker_security(self):
+        migration = ROOT / "supabase/migrations/20261212111225_use_invoker_security_for_candidate_data_deletion.sql"
+        sql = migration.read_text(encoding="utf-8").lower()
+        self.assertEqual(sql.count("security invoker"), 2)
+        self.assertNotIn("security definer", sql)
+        self.assertIn("revoke all on function public.delete_candidate_application(uuid)", sql)
         self.assertIn("grant execute on function public.delete_my_candidate_data() to authenticated", sql)
 
     def test_candidate_profile_cannot_save_without_matching_information(self):
