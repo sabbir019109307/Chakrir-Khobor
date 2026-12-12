@@ -514,6 +514,35 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(job["deadline"], "2026-12-31")
 
     @patch("scripts.collect_jobs.requests.get")
+    def test_pulsetech_collector_falls_back_to_www_when_apex_dns_fails(self, mocked_get):
+        mocked_get.side_effect = [
+            collect_jobs.requests.exceptions.ConnectionError("temporary DNS failure"),
+            FakeResponse("""
+            <html><body>
+              <article>
+                <a href="/careers/26-nov-26/executive-finance-accounts/">
+                  Executive - Finance &amp; Accounts
+                </a>
+                <p>Head Office, Dhaka Full-time 2 openings 31 Dec 2026</p>
+              </article>
+            </body></html>
+            """),
+        ]
+        found = {}
+        count = collect_jobs.collect_pulsetech_jobs(found, date(2026, 12, 8))
+        self.assertEqual(count, 1)
+        self.assertEqual(mocked_get.call_count, 2)
+        self.assertEqual(
+            mocked_get.call_args_list[1].args[0],
+            "https://www.pulsetechltd.com/careers/",
+        )
+        job = found["pulsetech-executive-finance-accounts"]
+        self.assertEqual(
+            job["source_url"],
+            "https://www.pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
+        )
+
+    @patch("scripts.collect_jobs.requests.get")
     def test_rsc_collector_parses_deadline_and_location(self, mocked_get):
         mocked_get.return_value = FakeResponse("""
         <html><body>
