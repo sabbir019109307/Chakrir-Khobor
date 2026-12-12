@@ -120,7 +120,7 @@ def parse_date(text: str):
 
 
 def fetch_soup(url: str) -> BeautifulSoup:
-    response = requests.get(url, headers=HEADERS, timeout=40)
+    response = HTTP_SESSION.get(url, headers=HEADERS, timeout=40)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     DEBUG_INFO[url] = {"status": response.status_code, "html_bytes": len(response.content), "anchors": len(soup.find_all("a", href=True)), "headings": len(soup.find_all(["h1", "h2", "h3", "h4", "h5"])), "job_codes": len(JOB_ID_RE.findall(response.text)), "page_title": clean(soup.title.get_text(" ", strip=True)) if soup.title else None}
