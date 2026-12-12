@@ -169,6 +169,16 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("coalesce(s.application_url, s.source_url)", sql)
         self.assertIn("public.candidate_cv_matches", sql)
 
+    def test_signup_requires_a_strong_password_before_auth_request(self):
+        html = (ROOT / "candidate.html").read_text(encoding="utf-8")
+        self.assertIn('minlength="12"', html)
+        self.assertIn("password.length<12", html)
+        self.assertIn("!/[a-z]/.test(password)", html)
+        self.assertIn("!/[A-Z]/.test(password)", html)
+        self.assertIn("!/[0-9]/.test(password)", html)
+        self.assertIn("!/[^A-Za-z0-9]/.test(password)", html)
+        self.assertIn("supabase.auth.signUp({email,password", html)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
