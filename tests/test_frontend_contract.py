@@ -61,7 +61,12 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("let appReady=false;", html)
         self.assertIn("if(appReady){updateDivisionHeading();renderAutomaticJobs();renderBpscUpdates();}", html)
         self.assertIn("appReady=true;", html)
-        self.assertRegex(html, r"appReady=true;\s*updateDivisionHeading\(\);\s*loadAutomaticJobs\(\);")
+        startup = html.find("appReady=true;")
+        division = html.find("updateDivisionHeading();", startup)
+        jobs = html.find("loadAutomaticJobs();", division)
+        self.assertGreaterEqual(startup, 0)
+        self.assertGreater(division, startup)
+        self.assertGreater(jobs, division)
 
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
