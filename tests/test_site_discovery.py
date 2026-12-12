@@ -44,6 +44,12 @@ class SiteDiscoveryTests(unittest.TestCase):
             local = ROOT / (path.lstrip("/") or "index.html")
             self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url}")
 
+    def test_service_worker_does_not_cache_dynamic_json_or_xml(self):
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn(r"if(/\.(json|xml)$/i.test(url.pathname))return;", worker)
+        self.assertIn("chakrir-khobor-shell-v66", worker)
+
+
     def test_ads_txt_publisher_matches_the_single_adsense_loader(self):
         ads = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
         self.assertEqual(
