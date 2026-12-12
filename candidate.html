@@ -167,14 +167,17 @@ document.addEventListener('click',async event=>{
   const {data:application,error:readError}=await supabase.from('candidate_applications').select('cv_path').eq('id',appId).eq('user_id',currentUser.id).maybeSingle();
   if(readError)throw readError;
   if(!application)throw new Error(lang==='en'?'This CV was not found.':'এই CV পাওয়া যায়নি।');
-  if(application.cv_path){
-   const {error:storageError}=await supabase.storage.from('candidate-cvs').remove([application.cv_path]);
-   if(storageError)throw storageError;
-  }
   const {error:deleteError}=await supabase.from('candidate_applications').delete().eq('id',appId).eq('user_id',currentUser.id);
   if(deleteError)throw deleteError;
+  let cleanupWarning=false;
+  if(application.cv_path){
+   const {error:storageError}=await supabase.storage.from('candidate-cvs').remove([application.cv_path]);
+   cleanupWarning=Boolean(storageError);
+  }
   await Promise.all([loadCvDashboard(),loadAlerts()]);
-  status('profileStatus',lang==='en'?'The selected CV and its matches were deleted.':'নির্বাচিত CV ও এর ম্যাচের ফলাফল মুছে ফেলা হয়েছে।');
+  status('profileStatus',cleanupWarning
+   ?(lang==='en'?'The CV and matches were deleted, but its stored file could not be cleaned up.':'CV ও ম্যাচ মুছে গেছে, তবে ফাইল স্টোরেজ থেকে মুছতে সমস্যা হয়েছে।')
+   :(lang==='en'?'The selected CV and its matches were deleted.':'নির্বাচিত CV ও এর ম্যাচের ফলাফল মুছে ফেলা হয়েছে।'));
  }catch(error){
   status('profileStatus',(lang==='en'?'Could not delete this CV: ':'এই CV মুছতে সমস্যা হয়েছে: ')+error.message);
   button.disabled=false;
