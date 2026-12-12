@@ -138,6 +138,26 @@ class CollectorSafetyTests(unittest.TestCase):
         for district in ("Khulna", "Barishal", "Sylhet", "Rangpur", "Chattogram", "Rajshahi"):
             self.assertIn(district, collect_jobs.LOCATION_SEARCH_TERMS)
 
+    @patch("scripts.collect_jobs.requests.get")
+    def test_dme_2026_jobs_use_gazipur_from_official_circular_scope(self, mocked_get):
+        mocked_get.return_value = FakeResponse({
+            "govtJobs": [{
+                "job_primary_id": 15672,
+                "job_title_bn": "প্রশাসনিক কর্মকর্তা",
+                "org_name_bn": "মাদ্রাসা শিক্ষা অধিদপ্তর",
+                "deadline_date": "2026-12-31",
+                "application_site_url": "https://dme.teletalk.com.bd/dme_2026/",
+            }]
+        })
+        found = {}
+        collect_jobs.collect_api_jobs(found, date(2026, 12, 12))
+        job = found["teletalk-15672"]
+        self.assertEqual(job["district"], "gazipur")
+        self.assertEqual(job["districts"], ["gazipur"])
+        self.assertEqual(job["division"], "dhaka")
+        self.assertIn("বিএমটিটিআই", job["location"])
+        self.assertIn("গাজীপুর", job["location"])
+
     def test_division_is_inferred_from_explicit_official_host(self):
         self.assertEqual(
             collect_jobs.infer_division("https://dcfeni.teletalk.com.bd/"),
