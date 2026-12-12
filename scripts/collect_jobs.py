@@ -311,6 +311,12 @@ DISTRICT_LABELS = {
     key: aliases[0] for key, aliases in DISTRICT_NAMES.items()
 }
 
+# Search every district, not only Mymensingh and nearby districts. Keep the
+# original high-value terms first, then query all remaining official district names.
+LOCATION_SEARCH_TERMS = tuple(dict.fromkeys((
+    "Mymensingh", "Jamalpur", "Netrokona", "Sherpur", "Tangail", "Kishoreganj",
+) + tuple(aliases[0] for aliases in DISTRICT_NAMES.values())))
+
 
 def infer_districts(value: str) -> list[str]:
     """Return explicitly named districts, excluding postings clearly scoped to a whole division."""
@@ -354,9 +360,6 @@ def infer_districts(value: str) -> list[str]:
             ordered.append(district)
     return ordered
 
-LOCATION_SEARCH_TERMS = (
-    "Mymensingh", "Jamalpur", "Netrokona", "Sherpur", "Tangail", "Kishoreganj"
-)
 
 
 def infer_division(value: str):
@@ -407,7 +410,7 @@ def nearest_card(node, marker: str):
 
 
 def collect_api_jobs(found: dict[str, dict], today: date) -> int:
-    """Collect Teletalk notices plus targeted district searches beyond the default first page."""
+    """Collect Teletalk notices plus nationwide district searches beyond the default first page."""
     endpoint = BASE + "/api/v1/published-jobs/search"
     query_errors = []
     search_terms = ("",) + LOCATION_SEARCH_TERMS
