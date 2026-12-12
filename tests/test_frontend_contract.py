@@ -241,6 +241,12 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("revoke all on function public.delete_candidate_application(uuid)", sql)
         self.assertIn("grant execute on function public.delete_my_candidate_data() to authenticated", sql)
 
+    def test_company_cv_matches_keep_the_original_source_url(self):
+        migration = ROOT / "supabase/migrations/20261212111602_preserve_company_source_url_for_cv_match_cards.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("'source_url', s.source_url", sql)
+        self.assertNotIn("coalesce(s.application_url, s.source_url)", sql)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
