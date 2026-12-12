@@ -44,6 +44,14 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("valid.filter(j=>!getJobDivision(j)).length", html)
         self.assertIn("Division not specified", html)
 
+
+    def test_header_and_footer_use_the_same_full_brand_logo(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="logo brand-logo-img" src="./brand-logo.svg"', html)
+        self.assertIn('<div class="footbrand"><img src="./brand-logo.svg"', html)
+        self.assertNotIn('<div class="footbrand"><img src="./app-icon-192.png"', html)
+        self.assertIn(".footbrand img{display:block;width:min(190px,100%)", html)
+
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("host==='anfintbd.com'", html)
