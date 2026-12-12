@@ -177,6 +177,12 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("coalesce(s.application_url, s.source_url)", sql)
         self.assertIn("public.candidate_cv_matches", sql)
 
+    def test_signup_and_cv_delete_language_use_document_lang(self):
+        html = (ROOT / "candidate.html").read_text(encoding="utf-8")
+        self.assertIn("const lang=document.documentElement.lang==='en'?'en':'bn';", html)
+        self.assertIn("password=$('password').value,lang=document.documentElement.lang==='en'?'en':'bn';", html)
+        self.assertNotIn("const lang=localStorage.getItem('chakri-language')==='en'?'en':'bn';", html)
+
     def test_signup_requires_a_strong_password_before_auth_request(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn('minlength="12"', html)
