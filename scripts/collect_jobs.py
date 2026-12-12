@@ -931,6 +931,7 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
 
 
 PULSETECH_CAREERS_URL = "https://pulsetechltd.com/careers/"
+PULSETECH_CAREERS_FALLBACK_URL = "https://www.pulsetechltd.com/careers/"
 RSC_CAREERS_URL = "https://rsc-bd.org/career/"
 
 
@@ -952,23 +953,39 @@ def same_employer_job_url(url: str, host: str, path_prefix: str) -> bool:
 
 def collect_pulsetech_jobs(found: dict[str, dict], today: date) -> int:
     """Collect jobs directly from PulseTech's public official careers page."""
-    response = requests.get(
-        PULSETECH_CAREERS_URL,
-        headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
-        timeout=40,
-    )
-    response.raise_for_status()
+    response = None
+    page_url = PULSETECH_CAREERS_URL
+    request_errors = []
+    for careers_url in (PULSETECH_CAREERS_URL, PULSETECH_CAREERS_FALLBACK_URL):
+        try:
+            candidate_response = requests.get(
+                careers_url,
+                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=40,
+            )
+            candidate_response.raise_for_status()
+            response = candidate_response
+            page_url = getattr(candidate_response, "url", None) or careers_url
+            break
+        except requests.RequestException as exc:
+            request_errors.append(exc)
+    if response is None:
+        raise request_errors[-1] if request_errors else RuntimeError("PulseTech careers page unavailable")
+
     soup = BeautifulSoup(response.text, "html.parser")
     matches = 0
     seen = set()
     for anchor in soup.find_all("a", href=True):
-        source_url = urljoin(PULSETECH_CAREERS_URL, anchor["href"]).split("#", 1)[0]
+        source_url = urljoin(page_url, anchor["href"]).split("#", 1)[0]
         if not (
             same_employer_job_url(source_url, "pulsetechltd.com", "/careers/")
             or same_employer_job_url(source_url, "www.pulsetechltd.com", "/careers/")
         ):
             continue
-        if source_url.rstrip("/") == PULSETECH_CAREERS_URL.rstrip("/") or source_url in seen:
+        if source_url.rstrip("/") in {
+            PULSETECH_CAREERS_URL.rstrip("/"),
+            PULSETECH_CAREERS_FALLBACK_URL.rstrip("/"),
+        } or source_url in seen:
             continue
         seen.add(source_url)
         title = clean(anchor.get_text(" ", strip=True))
