@@ -35,6 +35,15 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("Work location not specified in notice", html)
         self.assertIn("Division counts include only jobs with confirmed locations.", html)
 
+
+    def test_jobs_without_confirmed_division_have_a_dedicated_filter(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-division="unknown"', html)
+        self.assertIn('id="count-unknown"', html)
+        self.assertIn("activeDivision==='unknown'?!getJobDivision(j)", html)
+        self.assertIn("valid.filter(j=>!getJobDivision(j)).length", html)
+        self.assertIn("Division not specified", html)
+
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("host==='anfintbd.com'", html)
