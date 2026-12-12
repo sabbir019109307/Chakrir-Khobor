@@ -56,6 +56,13 @@ class FrontendContractTests(unittest.TestCase):
             self.assertIn('<img src="./brand-logo.svg" alt="চাকরির খবর"', page_html)
             self.assertNotIn('<img src="./brand-icon.svg" alt="" width="40" height="40">', page_html)
 
+    def test_english_language_startup_does_not_render_before_app_initialization(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("let appReady=false;", html)
+        self.assertIn("if(appReady){updateDivisionHeading();renderAutomaticJobs();renderBpscUpdates();}", html)
+        self.assertIn("appReady=true;", html)
+        self.assertIn("appReady=true;\\n    updateDivisionHeading();\\n    loadAutomaticJobs();", html)
+
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("host==='anfintbd.com'", html)
