@@ -338,6 +338,15 @@
     body :is(input,textarea,select,[contenteditable="true"]) {
       animation: chakriFadeBounce 1.15s cubic-bezier(.2,.75,.25,1) both;
     }
+    /* Stagger sibling text elements so each one appears separately */
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(1) { animation-delay: 0s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(2) { animation-delay: .10s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(3) { animation-delay: .20s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(4) { animation-delay: .30s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(5) { animation-delay: .40s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(6) { animation-delay: .50s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(7) { animation-delay: .60s; }
+    body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td):nth-child(8) { animation-delay: .70s; }
     @media (prefers-reduced-motion: reduce) {
       body :is(h1,h2,h3,h4,h5,h6,p,a,button,label,span,strong,small,em,b,i,li,summary,legend,dt,dd,th,td,input,textarea,select,[contenteditable="true"]) {
         animation: none !important;
