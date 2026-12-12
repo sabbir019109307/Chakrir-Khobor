@@ -148,7 +148,7 @@ const ids=apps.map(a=>a.id);
 const {data:matches,error:matchError}=await supabase.from('candidate_cv_matches').select('application_id,job_id,job_title,organization,source_url,deadline,match_score,matched_reasons,is_match,checked_at').in('application_id',ids).eq('user_id',currentUser.id).order('match_score',{ascending:false});
 if(matchError){host.textContent='ম্যাচের ফলাফল লোড হয়নি: '+matchError.message;return}
 host.innerHTML=apps.map((a,i)=>{
-const rows=(matches||[]).filter(m=>m.application_id===a.id),good=rows.filter(m=>m.is_match),avg=rows.length?Math.round(rows.reduce((sum,m)=>sum+m.match_score,0)/rows.length):0,best=rows.length?Math.max(...rows.map(m=>m.match_score)):0;
+const today=new Date();today.setHours(0,0,0,0);const rows=(matches||[]).filter(m=>m.application_id===a.id&&(!m.deadline||new Date(m.deadline+'T00:00:00')>=today)),good=rows.filter(m=>m.is_match),avg=rows.length?Math.round(rows.reduce((sum,m)=>sum+m.match_score,0)/rows.length):0,best=rows.length?Math.max(...rows.map(m=>m.match_score)):0;
 const date=a.submitted_at?new Date(a.submitted_at).toLocaleString('bn-BD'):'';
 const jobs=good.length?good.map(m=>'<div class="job-alert"><strong>'+escapeHtml(m.job_title)+'</strong><small>'+escapeHtml(m.organization||'প্রতিষ্ঠানের নাম নেই')+' · CV ম্যাচ '+m.match_score+'%</small><p class="muted">'+escapeHtml((m.matched_reasons||[]).join(' · '))+'</p>'+(m.deadline?'<small>আবেদনের শেষ তারিখ: '+escapeHtml(new Date(m.deadline+'T00:00:00').toLocaleDateString('bn-BD'))+'</small><br>':'')+(safeJobUrl(m.source_url)?'<a href="'+escapeHtml(safeJobUrl(m.source_url))+'" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>':'')+'</div>').join(''):'<p class="muted">এখনো নির্ধারিত ম্যাচ সীমা পূরণ করা কোনো চাকরি পাওয়া যায়নি।</p>';
 return '<article class="job-alert"><strong>CV '+(i+1)+': '+escapeHtml(a.full_name||a.cv_file_name||'নামবিহীন CV')+'</strong><small>'+escapeHtml(a.cv_file_name||'CV ফাইলের নাম নেই')+' · '+escapeHtml(date)+'</small><p><b>'+good.length+'</b>টি ম্যাচ · সর্বোচ্চ স্কোর <b>'+best+'%</b> · সব যাচাই করা চাকরির গড় '+avg+'%</p><small>'+rows.length+'টি চাকরি যাচাই করা হয়েছে</small><details><summary>মিলে যাওয়া চাকরি দেখুন ('+good.length+')</summary>'+jobs+'</details></article>';
@@ -163,7 +163,7 @@ async function loadAlerts(){
  const {data:apps,error:appsError}=await supabase.from('candidate_applications').select('id,full_name,cv_file_name').eq('user_id',currentUser.id);
  if(appsError){$('alertsList').textContent='CV তথ্য লোড হয়নি: '+appsError.message;return}
  const appById=new Map((apps||[]).map(a=>[a.id,a]));
- const validAlerts=alerts.filter(a=>appById.has(a.application_id));
+ const today=new Date();today.setHours(0,0,0,0);const validAlerts=alerts.filter(a=>appById.has(a.application_id)&&(!a.deadline||new Date(a.deadline+'T00:00:00')>=today));
  if(!validAlerts.length){$('alertsList').innerHTML='<div class="muted">এখনো কোনো CV-এর সঙ্গে মিলে যাওয়া চাকরির অ্যালার্ট নেই। পুরোনো CV-সংযোগহীন অ্যালার্ট এখানে দেখানো হয় না।</div>';return}
  $('alertsList').innerHTML=validAlerts.map(a=>{
   const app=appById.get(a.application_id);
