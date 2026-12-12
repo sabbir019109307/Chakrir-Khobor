@@ -58,13 +58,22 @@ class HomepageBrowserSmokeTests(unittest.TestCase):
         page = context.new_page()
         page.route("**/rest/v1/**", lambda route: route.abort())
         page_errors: list[str] = []
+        network_errors: list[str] = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
+        page.on("console", lambda message: network_errors.append("console: " + message.text) if message.type == "error" else None)
+        page.on("requestfailed", lambda request: network_errors.append("request failed: " + request.url + " :: " + str(request.failure)))
         page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
         page.wait_for_function(
-            "document.querySelector('#feedStatus')?.textContent.includes('notices') || "
-            "document.querySelector('#feedStatus')?.textContent.includes('বিজ্ঞপ্তি')",
+            """(() => {
+              const status = document.querySelector('#feedStatus')?.textContent || '';
+              return status.includes(' notices') || status.includes('বিজ্ঞপ্তি') ||
+                status.includes('could not be loaded') || status.includes('লোড হচ্ছে না');
+            })()""",
             timeout=20000,
         )
+        status = page.locator("#feedStatus").inner_text()
+        if "notices" not in status and "বিজ্ঞপ্তি" not in status:
+            page_errors.append("Job feed error state: " + status + " | " + " | ".join(network_errors))
         return context, page, page_errors
 
     def test_bengali_homepage_loads_job_data_and_division_filters(self) -> None:
