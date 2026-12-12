@@ -154,6 +154,21 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("contact_email", insert_columns)
         self.assertIn("source_url", insert_columns)
 
+    def test_cv_dashboard_excludes_expired_matches_and_alerts(self):
+        html = (ROOT / "candidate.html").read_text(encoding="utf-8")
+        self.assertIn("m.application_id===a.id&&(!m.deadline||new Date(m.deadline+'T00:00:00')>=today)", html)
+        self.assertIn("appById.has(a.application_id)&&(!a.deadline||new Date(a.deadline+'T00:00:00')>=today)", html)
+
+    def test_application_aware_cv_matcher_includes_approved_company_jobs(self):
+        migration = ROOT / "supabase/migrations/20261212104524_include_approved_company_jobs_in_cv_matching.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("public.company_job_submissions", sql)
+        self.assertIn("s.status = 'approved'", sql)
+        self.assertIn("s.deadline >= current_date", sql)
+        self.assertIn("'company-' || s.id::text", sql)
+        self.assertIn("coalesce(s.application_url, s.source_url)", sql)
+        self.assertIn("public.candidate_cv_matches", sql)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
