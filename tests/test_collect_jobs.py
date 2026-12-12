@@ -29,7 +29,9 @@ class FakeResponse:
 class CollectorSafetyTests(unittest.TestCase):
     def test_published_feed_limit_includes_more_than_150_jobs(self):
         source = (Path(__file__).resolve().parents[1] / "scripts" / "collect_jobs.py").read_text(encoding="utf-8")
-        self.assertIn('"jobs": jobs[:300]', source)
+        self.assertIn('published_jobs = jobs[:300]', source)
+        self.assertIn('"count": len(published_jobs)', source)
+        self.assertIn('"jobs": published_jobs', source)
 
     def test_teletalk_host_validation_rejects_lookalikes(self):
         self.assertTrue(collect_jobs.same_source("https://alljobs.teletalk.com.bd/"))
