@@ -63,14 +63,21 @@ class HomepageBrowserSmokeTests(unittest.TestCase):
         page.on("console", lambda message: network_errors.append("console: " + message.text) if message.type == "error" else None)
         page.on("requestfailed", lambda request: network_errors.append("request failed: " + request.url + " :: " + str(request.failure)))
         page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
-        page.wait_for_function(
-            """(() => {
-              const status = document.querySelector('#feedStatus')?.textContent || '';
-              return status.includes(' notices') || status.includes('বিজ্ঞপ্তি') ||
-                status.includes('could not be loaded') || status.includes('লোড হচ্ছে না');
-            })()""",
-            timeout=20000,
-        )
+        try:
+            page.wait_for_function(
+                """(() => {
+                  const status = document.querySelector('#feedStatus')?.textContent || '';
+                  return status.includes(' notices') || status.includes('বিজ্ঞপ্তি') ||
+                    status.includes('could not be loaded') || status.includes('লোড হচ্ছে না');
+                })()""",
+                timeout=20000,
+            )
+        except Exception as error:
+            status = page.locator("#feedStatus").inner_text()
+            raise AssertionError(
+                f"Job feed did not finish. language={page.locator('html').get_attribute('lang')}; "
+                f"status={status!r}; page_errors={page_errors}; network_errors={network_errors}"
+            ) from error
         status = page.locator("#feedStatus").inner_text()
         if "notices" not in status and "বিজ্ঞপ্তি" not in status:
             page_errors.append("Job feed error state: " + status + " | " + " | ".join(network_errors))
