@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import threading
 import unittest
@@ -60,18 +61,18 @@ class HomepageBrowserSmokeTests(unittest.TestCase):
         page.on("pageerror", lambda error: page_errors.append(str(error)))
         page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
         page.wait_for_function(
-            "window.allJobs?.length > 0 || "
-            "document.querySelector('#feedStatus')?.textContent.includes('206') || "
-            "document.querySelector('#feedStatus')?.textContent.includes('২০৬')",
+            "document.querySelector('#feedStatus')?.textContent.includes('notices') || "
+            "document.querySelector('#feedStatus')?.textContent.includes('বিজ্ঞপ্তি')",
             timeout=20000,
         )
         return context, page, page_errors
 
     def test_bengali_homepage_loads_job_data_and_division_filters(self) -> None:
         context, page, page_errors = self.open_homepage(english=False)
+        expected_total = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))["count"]
         try:
             self.assertEqual(page.locator("html").get_attribute("lang"), "bn")
-            self.assertEqual(number_from_text(page.locator("#filterAll").inner_text()), 206)
+            self.assertEqual(number_from_text(page.locator("#filterAll").inner_text()), expected_total)
             self.assertEqual(page.locator("#jobList .priority-job").count(), 5)
 
             division_counts = [
@@ -81,7 +82,7 @@ class HomepageBrowserSmokeTests(unittest.TestCase):
                     "barishal", "sylhet", "rangpur", "mymensingh", "unknown",
                 )
             ]
-            self.assertEqual(sum(division_counts), 206)
+            self.assertEqual(sum(division_counts), expected_total)
 
             page.locator('[data-division="dhaka"]').click()
             self.assertGreater(number_from_text(page.locator("#resultCount").inner_text()), 0)
@@ -93,10 +94,11 @@ class HomepageBrowserSmokeTests(unittest.TestCase):
 
     def test_english_language_saved_before_startup_does_not_break_job_loading(self) -> None:
         context, page, page_errors = self.open_homepage(english=True)
+        expected_total = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))["count"]
         try:
             self.assertEqual(page.locator("html").get_attribute("lang"), "en")
             self.assertIn("All jobs", page.locator("#filterAll").inner_text())
-            self.assertEqual(number_from_text(page.locator("#filterAll").inner_text()), 206)
+            self.assertEqual(number_from_text(page.locator("#filterAll").inner_text()), expected_total)
             self.assertEqual(page.locator("#jobList .priority-job").count(), 5)
             self.assertGreater(number_from_text(page.locator("#count-dhaka").inner_text()), 0)
             self.assertEqual(page_errors, [], f"Uncaught JavaScript errors: {page_errors}")
