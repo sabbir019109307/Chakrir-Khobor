@@ -186,6 +186,13 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("supabase.storage.from('candidate-cvs').remove([application.cv_path])", html)
         self.assertIn("Promise.all([loadCvDashboard(),loadAlerts()])", html)
 
+    def test_scheduled_cv_matcher_requires_explicit_candidate_consent(self):
+        migration = ROOT / "supabase/migrations/20261212105000_require_candidate_consent_for_cv_matching.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("from public.candidate_applications where consent_at is not null loop", sql)
+        self.assertIn("public.candidate_cv_matches", sql)
+        self.assertIn("public.job_alerts", sql)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
