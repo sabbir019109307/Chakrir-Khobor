@@ -101,15 +101,16 @@ class CollectorSafetyTests(unittest.TestCase):
                 "vacancy": 9,
             }]
         }
-        mocked_get.side_effect = [
-            FakeResponse(default_payload),
-            FakeResponse(mymensingh_payload),
-            FakeResponse(jamalpur_payload),
-            FakeResponse({"govtJobs": []}),
-            FakeResponse({"govtJobs": []}),
-            FakeResponse({"govtJobs": []}),
-            FakeResponse({"govtJobs": []}),
-        ]
+        def fake_get(url, params, **kwargs):
+            keyword = params.get("searchKeyword", "")
+            payloads = {
+                "": default_payload,
+                "Mymensingh": mymensingh_payload,
+                "Jamalpur": jamalpur_payload,
+            }
+            return FakeResponse(payloads.get(keyword, {"govtJobs": []}))
+
+        mocked_get.side_effect = fake_get
         found = {}
         collect_jobs.collect_api_jobs(found, date(2026, 12, 8))
 
@@ -127,6 +128,8 @@ class CollectorSafetyTests(unittest.TestCase):
             [call.kwargs["params"]["searchKeyword"] for call in mocked_get.call_args_list],
             [""] + list(collect_jobs.LOCATION_SEARCH_TERMS),
         )
+        for district in ("Khulna", "Barishal", "Sylhet", "Rangpur", "Chattogram", "Rajshahi"):
+            self.assertIn(district, collect_jobs.LOCATION_SEARCH_TERMS)
 
     def test_division_is_inferred_from_explicit_official_host(self):
         self.assertEqual(
