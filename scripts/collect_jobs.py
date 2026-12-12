@@ -13,6 +13,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlparse
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 
@@ -68,6 +70,26 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbir019109307/Chakrir-Khobor)",
     "Accept": "text/html,application/xhtml+xml",
 }
+
+# Retry temporary network failures on official career pages. This helps when a
+# source has a short DNS/connection outage; it never bypasses HTTPS validation.
+RETRY_STATUS_CODES = (429, 500, 502, 503, 504)
+HTTP_SESSION = requests.Session()
+HTTP_RETRY = Retry(
+    total=3,
+    connect=3,
+    read=2,
+    status=3,
+    backoff_factor=1.0,
+    status_forcelist=RETRY_STATUS_CODES,
+    allowed_methods=frozenset({"GET"}),
+    raise_on_status=False,
+)
+HTTP_ADAPTER = HTTPAdapter(max_retries=HTTP_RETRY)
+HTTP_SESSION.mount("https://", HTTP_ADAPTER)
+HTTP_SESSION.mount("http://", HTTP_ADAPTER)
+
+
 BANGLA_DIGITS = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 DATE_RE = re.compile(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})")
 JOB_ID_RE = re.compile(r"\bGJOB\d{3,}\b", re.I)
@@ -1549,7 +1571,7 @@ def fakir_detail_value(soup: BeautifulSoup, label: str):
 
 def collect_fakirgroup_jobs(found: dict[str, dict], today: date) -> int:
     """Collect open Fakir Group vacancies from its official career portal."""
-    response = requests.get(
+    response = HTTP_SESSION.get(
         FAKIR_CAREERS_URL,
         headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
         timeout=40,
@@ -1564,7 +1586,7 @@ def collect_fakirgroup_jobs(found: dict[str, dict], today: date) -> int:
     detail_errors = []
     for vacancy in vacancies:
         try:
-            detail_response = requests.get(
+            detail_response = HTTP_SESSION.get(
                 vacancy["source_url"],
                 headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
                 timeout=30,
