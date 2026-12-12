@@ -32,6 +32,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("getJobDivision(j)===activeDivision", html)
         self.assertIn("getJobDivision(j)===key", html)
         self.assertIn("location:[row.workplace,row.district].filter(Boolean).join(', ')", html)
+        self.assertIn("Work location not specified in notice", html)
+        self.assertIn("Division counts include only jobs with confirmed locations.", html)
 
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
