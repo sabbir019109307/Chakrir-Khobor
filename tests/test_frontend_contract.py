@@ -51,6 +51,10 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn('<div class="footbrand"><img src="./brand-logo.svg"', html)
         self.assertNotIn('<div class="footbrand"><img src="./app-icon-192.png"', html)
         self.assertIn(".footbrand img{display:block;width:min(190px,100%)", html)
+        for page in ("candidate.html", "company-jobs.html"):
+            page_html = (ROOT / page).read_text(encoding="utf-8")
+            self.assertIn('<img src="./brand-logo.svg" alt="চাকরির খবর"', page_html)
+            self.assertNotIn('<img src="./brand-icon.svg" alt="" width="40" height="40">', page_html)
 
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
