@@ -408,6 +408,7 @@
         <button class="category" data-division="rangpur"><span class="cat-icon">🌻</span><span><strong data-bn="রংপুর বিভাগ" data-en="Rangpur Division">রংপুর বিভাগ</strong><small id="count-rangpur">০টি চাকরি</small></span></button>
         <button class="category" data-division="mymensingh"><span class="cat-icon">🌳</span><span><strong data-bn="ময়মনসিংহ বিভাগ" data-en="Mymensingh Division">ময়মনসিংহ বিভাগ</strong><small id="count-mymensingh">০টি চাকরি</small></span></button>
       </div>
+      <p class="hint" id="divisionCoverageHint" data-bn="বিভাগভিত্তিক সংখ্যায় শুধু নিশ্চিত কর্মস্থলের চাকরি গণনা করা হয়। কর্মস্থল উল্লেখ না থাকা বিজ্ঞপ্তিগুলো সব চাকরির তালিকায় পাওয়া যাবে।" data-en="Division counts include only jobs with confirmed locations. Notices without a specified work location remain available in the All Jobs list.">বিভাগভিত্তিক সংখ্যায় শুধু নিশ্চিত কর্মস্থলের চাকরি গণনা করা হয়। কর্মস্থল উল্লেখ না থাকা বিজ্ঞপ্তিগুলো সব চাকরির তালিকায় পাওয়া যাবে।</p>
       <div class="division-status" id="divisionStatus" role="status" aria-live="polite" hidden><span id="divisionStatusText"></span><strong id="divisionResultCount"></strong></div>
       <div class="district-filter">
         <label for="districtFilter" id="districtFilterLabel" data-bn="জেলা অনুযায়ী চাকরি খুঁজুন" data-en="Find jobs by district">জেলা অনুযায়ী চাকরি খুঁজুন</label>
@@ -595,7 +596,7 @@ function localizedJobText(value){const text=String(value??'');if(language!=='en'
       const vacancy=job.vacancy?escapeHTML(job.vacancy):'',jobCode=job.job_code?escapeHTML(job.job_code):'';
       const deadline=deadlineValue(job.deadline),source=escapeHTML(localizedJobText(job.source_name||'মূল উৎস'));
       const divisionKey=job.division||getJobDivision(job),divisionLabels=language==='bn'?{dhaka:'ঢাকা বিভাগ',chattogram:'চট্টগ্রাম বিভাগ',rajshahi:'রাজশাহী বিভাগ',khulna:'খুলনা বিভাগ',barishal:'বরিশাল বিভাগ',sylhet:'সিলেট বিভাগ',rangpur:'রংপুর বিভাগ',mymensingh:'ময়মনসিংহ বিভাগ'}:{dhaka:'Dhaka Division',chattogram:'Chattogram Division',rajshahi:'Rajshahi Division',khulna:'Khulna Division',barishal:'Barishal Division',sylhet:'Sylhet Division',rangpur:'Rangpur Division',mymensingh:'Mymensingh Division'};
-      const jobLocation=job.location||job.workplace||job.district||divisionLabels[divisionKey]||'';
+      const jobLocation=job.location||job.workplace||job.district||divisionLabels[divisionKey]||(language==='bn'?'কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়':'Work location not specified in notice');
       const locationMarkup=jobLocation?'<small>📍 '+escapeHTML(jobLocation)+'</small>':'';
       const applicationUrl=job.application_url&&trustedJobSource(job.application_url,job.verified_company)?escapeHTML(job.application_url):'';
       const isNew=dateValue(job.new_until)&&dateValue(job.new_until)>new Date();
