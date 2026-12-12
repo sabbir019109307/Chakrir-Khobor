@@ -603,6 +603,15 @@ class CollectorSafetyTests(unittest.TestCase):
         mocked_render.assert_called_once()
 
 
+    def test_official_career_fetch_retries_transient_network_errors(self):
+        self.assertEqual(
+            collect_jobs.RETRY_STATUS_CODES,
+            (429, 500, 502, 503, 504),
+        )
+        self.assertEqual(collect_jobs.HTTP_RETRY.total, 3)
+        self.assertEqual(collect_jobs.HTTP_RETRY.connect, 3)
+        self.assertEqual(collect_jobs.HTTP_RETRY.read, 2)
+
     def test_fakir_group_source_validation_is_exact(self):
         self.assertTrue(collect_jobs.same_fakir_job_url(
             "https://career.fakirgroup.com/job_description.php?id='154'"
@@ -663,7 +672,7 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(jobs[0]["deadline"], "2026-12-12")
         self.assertEqual(jobs[0]["source_name"], "Fakir Group Careers (official)")
 
-    @patch("scripts.collect_jobs.requests.get")
+    @patch("scripts.collect_jobs.HTTP_SESSION.get")
     def test_fakir_collector_enriches_active_job_with_official_location(self, mocked_get):
         listing = """
         <html><body><article>
