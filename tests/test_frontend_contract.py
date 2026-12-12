@@ -307,6 +307,9 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("Google-certified Consent Management Platform", policy)
         self.assertIn("Transparency and Consent Framework", policy)
         self.assertIn("support.google.com/adsense/answer/13554116", policy)
+        self.assertIn("Google Fonts", policy)
+        self.assertIn("jsDelivr CDN", policy)
+        self.assertIn("Google Fonts", policy.split("const dict=", 1)[1])
         self.assertIn("Google's CMP requirements", policy)
 
     def test_service_worker_cache_version_refreshes_after_ui_update(self):
