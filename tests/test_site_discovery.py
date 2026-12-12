@@ -1,0 +1,61 @@
+from __future__ import annotations
+
+import re
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import urlparse
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://chakrir-khobor.pages.dev"
+
+
+class SiteDiscoveryTests(unittest.TestCase):
+    def test_robots_allows_public_crawling_and_points_to_sitemap(self):
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertRegex(robots, r"(?mi)^User-agent:\s*\\*\\s*$")
+        self.assertRegex(robots, r"(?mi)^Allow:\s*/\\s*$")
+        self.assertIn(f"Sitemap: {SITE}/sitemap.xml", robots)
+        self.assertNotRegex(robots, r"(?mi)^Disallow:\s*/\\s*$")
+
+    def test_sitemap_is_valid_xml_and_uses_only_this_site(self):
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locations = [
+            node.text
+            for node in sitemap.findall(".//sm:loc", namespace)
+            if node.text
+        ]
+        self.assertTrue(locations, "Sitemap must contain at least one URL")
+        self.assertEqual(len(locations), len(set(locations)), "Sitemap URLs must be unique")
+        for url in locations:
+            parsed = urlparse(url)
+            self.assertEqual(parsed.scheme, "https")
+            self.assertEqual(parsed.netloc, "chakrir-khobor.pages.dev")
+            self.assertNotIn("?", parsed.query)
+
+    def test_every_sitemap_page_exists_in_repository(self):
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        for node in sitemap.findall(".//sm:loc", namespace):
+            url = node.text or ""
+            path = urlparse(url).path
+            local = ROOT / (path.lstrip("/") or "index.html")
+            self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url}")
+
+    def test_ads_txt_publisher_matches_the_single_adsense_loader(self):
+        ads = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
+        self.assertEqual(
+            ads,
+            "google.com, pub-3067558202989023, DIRECT, f08c47fec0942fa0",
+        )
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(
+            len(re.findall(r"adsbygoogle\\.js\\?client=ca-pub-3067558202989023", homepage)),
+            1,
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
