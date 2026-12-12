@@ -135,6 +135,14 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("headers:{apikey:'sb_publishable_EinzyTp1ud-_CPxRz0KVzg_uCAExLyn'}", html)
         self.assertNotIn("Authorization:'Bearer sb_publishable_", html)
 
+    def test_company_job_insert_policy_allows_pending_submission_without_public_pending_read(self):
+        migration = ROOT / "supabase/migrations/20261212105234_fix_company_job_public_insert_rls_policy.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("for insert", sql)
+        self.assertIn("to anon, authenticated", sql)
+        self.assertIn("with check (true)", sql)
+        self.assertIn("cannot INSERT status or moderation columns", sql)
+
     def test_company_job_public_access_is_limited_to_safe_fields(self):
         migration = ROOT / "supabase/migrations/20261212103142_least_privilege_company_jobs_and_candidate_api_grants.sql"
         sql = migration.read_text(encoding="utf-8")
