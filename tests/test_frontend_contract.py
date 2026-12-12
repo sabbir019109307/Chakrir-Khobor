@@ -58,14 +58,17 @@ class FrontendContractTests(unittest.TestCase):
 
     def test_english_language_startup_does_not_render_before_app_initialization(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("let appReady=false;", html)
+        self.assertIn("let appReady=false,initialLanguage='bn';", html)
+        self.assertIn("initialLanguage=localStorage.getItem('chakri-language')==='en'?'en':'bn'", html)
         self.assertIn("if(appReady){updateDivisionHeading();renderAutomaticJobs();renderBpscUpdates();}", html)
-        self.assertIn("appReady=true;", html)
+        self.assertNotIn("if(savedLang==='en')setLang('en')", html)
         startup = html.find("appReady=true;")
-        division = html.find("updateDivisionHeading();", startup)
+        language = html.find("setLang(initialLanguage)", startup)
+        division = html.find("updateDivisionHeading();", language)
         jobs = html.find("loadAutomaticJobs();", division)
         self.assertGreaterEqual(startup, 0)
-        self.assertGreater(division, startup)
+        self.assertGreater(language, startup)
+        self.assertGreater(division, language)
         self.assertGreater(jobs, division)
 
     def test_anfinternational_official_source_is_allowed_for_job_cards(self):
@@ -140,6 +143,16 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("contact_email", sql.split("grant select (", 1)[1].split(") on public.company_job_submissions", 1)[0])
         self.assertIn("using (status = 'approved')", sql)
         self.assertIn("with check (status = 'pending')", sql)
+
+    def test_company_job_submitter_cannot_set_internal_review_fields(self):
+        migration = ROOT / "supabase/migrations/20261212103403_restrict_company_job_public_insert_columns.sql"
+        sql = migration.read_text(encoding="utf-8").lower()
+        self.assertIn("revoke insert on table public.company_job_submissions", sql)
+        insert_columns = sql.split("grant insert (", 1)[1].split(")", 1)[0]
+        for forbidden in ("status", "review_note", "reviewed_at", "published_at", "id"):
+            self.assertNotIn(forbidden, insert_columns)
+        self.assertIn("contact_email", insert_columns)
+        self.assertIn("source_url", insert_columns)
 
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
