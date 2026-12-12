@@ -2030,7 +2030,7 @@ def main() -> None:
         "source": BASE + "/api/v1/published-jobs/search",
         "source_name": "Teletalk Alljobs",
         "count": len(jobs),
-        "jobs": jobs[:150],
+        "jobs": jobs[:300],
         "errors": errors,
         "diagnostics": DEBUG_INFO,
         "note": (
