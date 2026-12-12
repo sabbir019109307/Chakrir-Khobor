@@ -127,6 +127,20 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("cron.unschedule(old_job_id)", sql)
         self.assertIn("match-cv-jobs-every-30-minutes", sql)
 
+    def test_company_job_feed_uses_publishable_key_without_bearer_key(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("headers:{apikey:'sb_publishable_EinzyTp1ud-_CPxRz0KVzg_uCAExLyn'}", html)
+        self.assertNotIn("Authorization:'Bearer sb_publishable_", html)
+
+    def test_company_job_public_access_is_limited_to_safe_fields(self):
+        migration = ROOT / "supabase/migrations/20261212103142_least_privilege_company_jobs_and_candidate_api_grants.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("grant insert on public.company_job_submissions to anon, authenticated", sql)
+        self.assertIn("grant select (", sql)
+        self.assertNotIn("contact_email", sql.split("grant select (", 1)[1].split(") on public.company_job_submissions", 1)[0])
+        self.assertIn("using (status = 'approved')", sql)
+        self.assertIn("with check (status = 'pending')", sql)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
