@@ -1,6 +1,7 @@
 CREATE OR REPLACE FUNCTION public.delete_candidate_application(p_application_id uuid)
  RETURNS text
  LANGUAGE plpgsql
+ SECURITY INVOKER
  SET search_path TO ''
 AS $function$
 declare
@@ -63,6 +64,7 @@ $function$
 CREATE OR REPLACE FUNCTION public.delete_my_candidate_data()
  RETURNS text[]
  LANGUAGE plpgsql
+ SECURITY INVOKER
  SET search_path TO ''
 AS $function$
 declare
