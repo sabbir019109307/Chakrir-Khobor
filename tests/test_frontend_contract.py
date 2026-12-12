@@ -193,6 +193,11 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("public.candidate_cv_matches", sql)
         self.assertIn("public.job_alerts", sql)
 
+    def test_obsolete_profile_alert_index_is_removed(self):
+        migration = ROOT / "supabase/migrations/20261212105500_remove_obsolete_profile_alert_index.sql"
+        sql = migration.read_text(encoding="utf-8")
+        self.assertIn("drop index if exists public.candidate_profiles_alerts_idx", sql)
+
     def test_candidate_profile_cannot_save_without_matching_information(self):
         html = (ROOT / "candidate.html").read_text(encoding="utf-8")
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
