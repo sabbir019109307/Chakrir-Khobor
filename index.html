@@ -699,7 +699,7 @@ function localizedJobText(value){const text=String(value??'');if(language!=='en'
       const groups = [
         { selector: 'h1,h2,h3', className: 'main-reveal' },
         { selector: 'p,li,small,blockquote', className: 'support-reveal' },
-        { selector: '.job-card,.category-card,.guide-card,.stat-card,.priority-card,.job-type-card', className: 'card-reveal' }
+        { selector: '.priority-job,.category,.guide,.stat,.priority-card,.job-type-area,.job-type-card', className: 'card-reveal' }
       ];
       const allSelectors = groups.map(group => group.selector).join(',');
       if (reduceMotion || !('IntersectionObserver' in window)) return;
