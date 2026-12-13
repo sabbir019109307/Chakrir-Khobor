@@ -47,7 +47,16 @@ class SiteDiscoveryTests(unittest.TestCase):
     def test_service_worker_does_not_cache_dynamic_json_or_xml(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn(r"if(/\.(json|xml)$/i.test(url.pathname))return;", worker)
-        self.assertIn("chakrir-khobor-shell-v66", worker)
+        cache_version = re.search(r"const CACHE_NAME='chakrir-khobor-shell-v(\d+)';", worker)
+        self.assertIsNotNone(cache_version, "Service worker must use a versioned shell cache")
+        self.assertGreaterEqual(int(cache_version.group(1)), 67)
+
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        worker_manifest = re.search(r"'\./manifest\.json\?v=(\d+)'", worker)
+        homepage_manifest = re.search(r'href="\./manifest\.json\?v=(\d+)"', homepage)
+        self.assertIsNotNone(worker_manifest, "Service worker must precache the current manifest")
+        self.assertIsNotNone(homepage_manifest, "Homepage must reference a versioned manifest")
+        self.assertEqual(worker_manifest.group(1), homepage_manifest.group(1))
 
 
     def test_ads_txt_publisher_matches_the_single_adsense_loader(self):
