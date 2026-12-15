@@ -46,5 +46,5 @@ begin
   return new;
 end;
 $$;
-create trigger guard_employer_job_owner before insert or update on public.company_job_submissions for each row execute function public.guard_employer_records();
+create trigger guard_employer_job_owner before insert on public.company_job_submissions for each row execute function public.guard_employer_records();
 create trigger guard_employer_application_updates before update on public.employer_applications for each row execute function public.guard_employer_records();
