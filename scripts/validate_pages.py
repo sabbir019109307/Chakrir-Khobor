@@ -3,11 +3,19 @@ from pathlib import Path
 import subprocess
 import tempfile
 import sys
+import xml.etree.ElementTree as ET
 
 PAGES = [
     "index.html", "candidate.html", "company-jobs.html", "career-guide.html",
     "about.html", "contact.html", "privacy.html", "terms.html",
     "application-tracker.html", "cv-builder.html", "skill-test.html", "salary-guide.html",
+]
+NEW_TOOL_PAGES = [
+    "application-tracker.html", "cv-builder.html", "skill-test.html", "salary-guide.html",
+]
+REQUIRED_SHELL_FILES = [
+    "application-tracker.html", "cv-builder.html", "skill-test.html",
+    "salary-guide.html", "tools-language.js",
 ]
 
 class Scripts(HTMLParser):
@@ -41,6 +49,7 @@ class Scripts(HTMLParser):
 def main():
     failures = []
     checked = 0
+    tool_pages = {}
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         for page in PAGES:
@@ -48,8 +57,17 @@ def main():
             if not path.exists():
                 failures.append(f"{page}: file not found")
                 continue
+            content = path.read_text(encoding="utf-8")
+            if page in NEW_TOOL_PAGES:
+                tool_pages[page] = content
+                if "./tools-language.js" not in content:
+                    failures.append(f"{page}: shared language helper is not linked")
+                if "rel=\"canonical\"" not in content:
+                    failures.append(f"{page}: canonical URL is missing")
+                if "<meta name=\"description\"" not in content:
+                    failures.append(f"{page}: meta description is missing")
             parser = Scripts()
-            parser.feed(path.read_text(encoding="utf-8"))
+            parser.feed(content)
             for index, (kind, code) in enumerate(parser.items, 1):
                 ext = ".mjs" if kind == "module" else ".js"
                 temp = root / f"{path.stem}-{index}{ext}"
@@ -61,8 +79,11 @@ def main():
                 checked += 1
                 if result.returncode:
                     failures.append(f"{page} script {index}:\n{result.stderr.strip()}")
+
         external = Path("tools-language.js")
-        if external.exists():
+        if not external.exists():
+            failures.append("tools-language.js: file not found")
+        else:
             result = subprocess.run(
                 ["node", "--check", str(external)],
                 capture_output=True, text=True
@@ -70,10 +91,33 @@ def main():
             checked += 1
             if result.returncode:
                 failures.append(f"tools-language.js:\n{result.stderr.strip()}")
+
+    shell = Path("sw.js").read_text(encoding="utf-8") if Path("sw.js").exists() else ""
+    for item in REQUIRED_SHELL_FILES:
+        if item not in shell:
+            failures.append(f"sw.js: {item} is not included in the offline shell cache")
+
+    sitemap = Path("sitemap.xml")
+    if not sitemap.exists():
+        failures.append("sitemap.xml: file not found")
+    else:
+        try:
+            tree = ET.parse(sitemap)
+            locations = {node.text for node in tree.findall(".//{*}loc")}
+            for page in NEW_TOOL_PAGES:
+                url = f"https://chakrir-khobor.pages.dev/{page}"
+                if url not in locations:
+                    failures.append(f"sitemap.xml: missing {url}")
+        except ET.ParseError as error:
+            failures.append(f"sitemap.xml is invalid: {error}")
+
     if failures:
         print("\n\n".join(failures))
         sys.exit(1)
-    print(f"JavaScript syntax check passed for {checked} script blocks/files across {len(PAGES)} pages.")
+    print(
+        f"Validation passed: {checked} JavaScript script blocks/files, "
+        f"{len(PAGES)} HTML pages, PWA cache entries and sitemap URLs."
+    )
 
 if __name__ == "__main__":
     main()
