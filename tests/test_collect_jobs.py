@@ -48,6 +48,12 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertFalse(collect_jobs.same_bcc_source("https://bcc.gov.bd.attacker.example/"))
         self.assertFalse(collect_jobs.same_bcc_source("http://erecruitment.bcc.gov.bd/"))
 
+    def test_bpsc_exam_register_is_included_as_official_update_source(self):
+        self.assertEqual(
+            collect_jobs.BPSC_PAGES["psc-exams"],
+            "https://bpsc.gov.bd/pages/psc-exams",
+        )
+
     def test_bangla_date_and_invalid_date(self):
         self.assertEqual(collect_jobs.parse_date("প্রকাশ: ২০২৬-১২-০৭"), date(2026, 12, 7))
         self.assertIsNone(collect_jobs.parse_date("2026-19-45"))
