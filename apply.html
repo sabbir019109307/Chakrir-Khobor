@@ -9,4 +9,4 @@ $('signup').onclick=async()=>{const email=$('email').value.trim(),password=$('pa
 $('login').onclick=async()=>{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){$('authMsg').textContent=error.message;return}user=data.user;await account()}
 $('form').onsubmit=async e=>{e.preventDefault();if(!job||!user)return;const cv=$('cv').value.trim();if(cv){try{if(new URL(cv).protocol!=='https:')throw 0}catch{$('formMsg').textContent='CV লিংক অবশ্যই HTTPS হতে হবে।';return}}$('submit').disabled=true;const payload={job_submission_id:job.id,user_id:user.id,full_name:$('name').value.trim(),email:$('appEmail').value.trim(),phone:$('phone').value.trim()||null,cv_url:cv||null,message:$('message').value.trim()||null};const {error}=await db.from('employer_applications').insert(payload);$('submit').disabled=false;$('formMsg').textContent=error?(error.code==='23505'?'আপনি এই চাকরিতে আগে আবেদন করেছেন।':'আবেদন জমা হয়নি: '+error.message):'আপনার আবেদন সফলভাবে জমা হয়েছে।';if(!error)e.target.reset()};
 loadJob().then(account);
-</script></body></html>
+</script><script src="./tools-language.js"></script></body></html>
