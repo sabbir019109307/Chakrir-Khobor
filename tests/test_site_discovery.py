@@ -38,11 +38,24 @@ class SiteDiscoveryTests(unittest.TestCase):
     def test_every_sitemap_page_exists_in_repository(self):
         sitemap = ET.parse(ROOT / "sitemap.xml")
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        route_files = {
+            "/": "index.html",
+            "/career-guide": "career-guide.html",
+            "/company-jobs": "company-jobs.html",
+            "/about": "about.html",
+            "/contact": "contact.html",
+            "/privacy": "privacy.html",
+            "/terms": "terms.html",
+            "/cv-builder": "cv-builder.html",
+            "/skill-test": "skill-test.html",
+            "/salary-guide": "salary-guide.html",
+        }
         for node in sitemap.findall(".//sm:loc", namespace):
             url = node.text or ""
-            path = urlparse(url).path
-            local = ROOT / (path.lstrip("/") or "index.html")
-            self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url}")
+            path = urlparse(url).path or "/"
+            local_name = route_files.get(path, path.lstrip("/"))
+            local = ROOT / local_name
+            self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url} -> {local_name}")
 
     def test_service_worker_does_not_cache_dynamic_json_or_xml(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
