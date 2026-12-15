@@ -1344,6 +1344,9 @@ def collect_rsc_jobs(found: dict[str, dict], today: date) -> int:
     return len(vacancies)
 
 BPSC_PAGES = {
+    # The PSC Exam register is the authoritative feed for exam schedules,
+    # admit cards, seat plans and results; the other pages cover circulars/notices.
+    "psc-exams": "https://bpsc.gov.bd/pages/psc-exams",
     "notification-circulars": "https://bpsc.gov.bd/pages/notification-circulars",
     "notices": "https://bpsc.gov.bd/pages/notices",
 }
