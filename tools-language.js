@@ -50,7 +50,7 @@
     if(lang==='bn')return out;
     const trimmed=out.trim();
     if(dictionary[trimmed])return out.replace(trimmed,dictionary[trimmed]);
-    for(const key of sorted){if(key.length>3&&out.includes(key))out=out.split(key).join(dictionary[key]);}
+    for(const key of sorted){if(key==='বাংলা')continue;if(key.length>3&&out.includes(key))out=out.split(key).join(dictionary[key]);}
     return out.replace(/[০-৯]/g,ch=>digits[ch]||ch);
   }
   function scan(root){
