@@ -674,7 +674,7 @@ def collect_recruitment_notices(found: dict[str, dict], today: date) -> int:
 
 def collect_bcc_notices(found: dict[str, dict], today: date) -> int:
     """Collect explicit recruitment notices from Bangladesh Computer Council's official portal."""
-    response = requests.get(BCC_HOME, headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"}, timeout=40)
+    response = HTTP_SESSION.get(BCC_HOME, headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"}, timeout=60)
     response.raise_for_status()
     soup = BeautifulSoup(response.text, "html.parser")
     DEBUG_INFO["bcc_portal"] = {
@@ -1367,7 +1367,7 @@ def collect_bpsc_updates(today: date) -> list[dict]:
     updates: dict[str, dict] = {}
     diagnostics = {}
     for page_key, page_url in BPSC_PAGES.items():
-        response = requests.get(page_url, headers=HEADERS, timeout=40)
+        response = HTTP_SESSION.get(page_url, headers=HEADERS, timeout=60)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
         rows = soup.find_all("tr")
