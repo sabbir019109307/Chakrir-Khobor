@@ -1,0 +1,41 @@
+name: Validate Chakrir Khobor pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'tools-language.js'
+      - 'sw.js'
+      - 'manifest.json'
+      - 'sitemap.xml'
+      - 'scripts/validate_pages.py'
+      - '.github/workflows/validate-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-chakrir-khobor-site
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Validate inline JavaScript, shared language helper and sitemap
+        run: python scripts/validate_pages.py
