@@ -42,7 +42,7 @@
     'চাকরির জন্য অগ্রিম টাকা চাইলে সতর্ক থাকুন।':'Be cautious if anyone asks for advance payment to get a job.',
     'এখানে দেখানো অঙ্ক কোনো প্রতিষ্ঠানের যাচাইকৃত বেতন-তথ্য নয়।':'Figures shown here are not verified salary data from any employer.',
     'আবেদন ট্র্যাকার খুলুন':'Open application tracker','হোম':'Home','ভাষা পরিবর্তন করুন':'Change language',
-    'তথ্য এই ডিভাইসের ব্রাউজারেই থাকবে; অ্যাকাউন্টে সিঙ্ক হবে না।':'Data stays in this browser on this device and is not synced to an account.'
+    'তথ্য এই ডিভাইসের ব্রাউজারেই থাকবে; অ্যাকাউন্টে সিঙ্ক হবে না।':'Data stays in this browser on this device and is not synced to an account.',
     "ভালো CV তৈরির সহজ নির্দেশনা":"Simple tips for creating a good CV",
     "CV-তে পূর্ণ নাম, সচল ফোন নম্বর ও ইমেইল, শিক্ষাগত যোগ্যতা, কাজের অভিজ্ঞতা এবং প্রাসঙ্গিক দক্ষতা পরিষ্কারভাবে লিখুন। যে পদের জন্য আবেদন করবেন, সেই পদের সঙ্গে সম্পর্কিত অভিজ্ঞতা ও দক্ষতা আগে উল্লেখ করুন।":"Clearly include your full name, active phone number and email, education, work experience and relevant skills. Put experience and skills related to the job you are applying for first.",
     "CV তৈরির সময় যা খেয়াল রাখবেন":"What to keep in mind when creating a CV",
