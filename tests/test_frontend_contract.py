@@ -258,19 +258,19 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("if(!$('fullName').value.trim()||(!cvTextInput&&!skillsInput.length&&!keywordsInput.length))", html)
 
     def test_about_and_contact_pages_are_bilingual_and_listed_in_sitemap(self):
-        for filename, route in (("about.html", "about.html"), ("contact.html", "contact.html")):
+        for filename, route in (("about.html", "about"), ("contact.html", "contact")):
             page = (ROOT / filename).read_text(encoding="utf-8")
             self.assertIn('<meta name="description"', page)
-            self.assertIn(f'https://chakrir-khobor.pages.dev/{route}', page)
+            self.assertIn(f'<link rel="canonical" href="https://chakrir-khobor.pages.dev/{route}">', page)
             self.assertIn('data-bn=', page)
             self.assertIn('data-en=', page)
             self.assertIn("document.title=lang==='bn'?", page)
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="./about.html"', homepage)
-        self.assertIn('href="./contact.html"', homepage)
+        self.assertIn('href="./about"', homepage)
+        self.assertIn('href="./contact"', homepage)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn("https://chakrir-khobor.pages.dev/about.html", sitemap)
-        self.assertIn("https://chakrir-khobor.pages.dev/contact.html", sitemap)
+        self.assertIn("https://chakrir-khobor.pages.dev/about</loc>", sitemap)
+        self.assertIn("https://chakrir-khobor.pages.dev/contact</loc>", sitemap)
 
     def test_ads_txt_matches_the_single_homepage_adsense_loader(self):
         ads = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
