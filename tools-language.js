@@ -43,6 +43,25 @@
     'এখানে দেখানো অঙ্ক কোনো প্রতিষ্ঠানের যাচাইকৃত বেতন-তথ্য নয়।':'Figures shown here are not verified salary data from any employer.',
     'আবেদন ট্র্যাকার খুলুন':'Open application tracker','হোম':'Home','ভাষা পরিবর্তন করুন':'Change language',
     'তথ্য এই ডিভাইসের ব্রাউজারেই থাকবে; অ্যাকাউন্টে সিঙ্ক হবে না।':'Data stays in this browser on this device and is not synced to an account.'
+    "ভালো CV তৈরির সহজ নির্দেশনা":"Simple tips for creating a good CV",
+    "CV-তে পূর্ণ নাম, সচল ফোন নম্বর ও ইমেইল, শিক্ষাগত যোগ্যতা, কাজের অভিজ্ঞতা এবং প্রাসঙ্গিক দক্ষতা পরিষ্কারভাবে লিখুন। যে পদের জন্য আবেদন করবেন, সেই পদের সঙ্গে সম্পর্কিত অভিজ্ঞতা ও দক্ষতা আগে উল্লেখ করুন।":"Clearly include your full name, active phone number and email, education, work experience and relevant skills. Put experience and skills related to the job you are applying for first.",
+    "CV তৈরির সময় যা খেয়াল রাখবেন":"What to keep in mind when creating a CV",
+    "তথ্য সত্য ও হালনাগাদ রাখুন; অপ্রয়োজনীয় ব্যক্তিগত তথ্য দেবেন না।":"Keep information accurate and up to date; do not include unnecessary personal details.",
+    "কাজের অভিজ্ঞতায় দায়িত্ব ও অর্জন সংক্ষেপে লিখুন।":"Briefly describe your responsibilities and achievements in your work experience.",
+    "বানান ও যোগাযোগের তথ্য যাচাই করে নিন।":"Check spelling and contact details.",
+    "PDF সংরক্ষণের আগে প্রিভিউ দেখে নিন।":"Review the preview before saving the PDF.",
+    "CV কি সার্ভারে সংরক্ষিত হয়?":"Is the CV stored on a server?",
+    "এই CV Builder-এ দেওয়া তথ্য আপনার ব্রাউজারেই ব্যবহার করে প্রিভিউ তৈরি হয়; CV কোনো সার্ভারে পাঠানো হয় না। PDF সংরক্ষণ করতে প্রিন্ট অপশন ব্যবহার করুন।":"The information entered in this CV Builder is used in your browser to create a preview; the CV is not sent to a server. Use the print option to save a PDF.",
+    "স্কিল টেস্ট":"Skill test",
+    "চাকরির পরীক্ষার প্রস্তুতিতে স্কিল টেস্ট":"Skill tests for job exam preparation",
+    "বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞানের ছোট প্রশ্নের মাধ্যমে নিয়মিত অনুশীলন করুন। বিষয় নির্বাচন করে ৫ বা ১০টি প্রশ্নের পরীক্ষা দিতে পারবেন। শেষে সঠিক উত্তরের ভিত্তিতে আপনার স্কোর দেখানো হবে।":"Practise regularly with short questions in Bangla, English, maths and general knowledge. Choose a subject and take a test with 5 or 10 questions. Your score is shown based on correct answers.",
+    "কীভাবে অনুশীলন করবেন":"How to practise",
+    "প্রথমে একটি বিষয় বেছে নিন, অথবা সব বিষয় থেকে প্রশ্ন নিন।":"Choose one subject first, or take questions from all subjects.",
+    "সময় নিয়ে প্রতিটি প্রশ্নের উত্তর দিন এবং ফলাফল দেখুন।":"Answer each question carefully and review your result.",
+    "ভুল হওয়া বিষয়গুলো নোট করে আবার অনুশীলন করুন।":"Note the topics you got wrong and practise them again.",
+    "নিয়োগ পরীক্ষার প্রস্তুতির জন্য মূল পাঠ্যবই ও অফিসিয়াল সিলেবাসও অনুসরণ করুন।":"Also follow textbooks and the official syllabus when preparing for recruitment exams.",
+    "দ্রষ্টব্য:":"Note:",
+    "এটি সাধারণ অনুশীলনী; কোনো সরকারি নিয়োগ পরীক্ষা, স্বীকৃত সার্টিফিকেশন বা চাকরির নিশ্চয়তা নয়।":"This is general practice only; it is not an official recruitment exam, recognised certification or a guarantee of employment.",
   };
   const sorted=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
   const textOriginal=new WeakMap(),attrOriginal=new WeakMap();
