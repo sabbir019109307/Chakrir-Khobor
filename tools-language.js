@@ -1,6 +1,7 @@
 (()=> {
   const KEY='chakri-language';
   const dictionary={
+    'আমার আবেদন ট্র্যাকার':'My application tracker','সহজ CV Builder':'Simple CV Builder','চাকরির প্রস্তুতি Skill Test':'Job preparation skill test','বেতন তথ্য ও তুলনা':'Salary details and calculator','আবেদনটি এই ডিভাইসে সংরক্ষিত হয়েছে':'Application saved on this device','CV তৈরি করুন':'Build your CV','বেতন হিসাব':'Salary calculator',
     'চাকরির খবর':'Chakrir Khobor','← হোম':'← Home','← মূল ওয়েবসাইট':'← Main website',
     'আবেদন ট্র্যাকার':'Application tracker','আমার আবেদন ট্র্যাকার':'My application tracker',
     'যেসব চাকরিতে আবেদন করেছেন, সেগুলোর অবস্থা ও পরীক্ষার তারিখ গুছিয়ে রাখুন। তথ্য এই ডিভাইসের ব্রাউজারেই থাকবে; অ্যাকাউন্টে সিঙ্ক হবে না।':'Keep track of application statuses and exam dates. Data stays in this browser on this device and is not synced to an account.',
