@@ -62,6 +62,21 @@
     "নিয়োগ পরীক্ষার প্রস্তুতির জন্য মূল পাঠ্যবই ও অফিসিয়াল সিলেবাসও অনুসরণ করুন।":"Also follow textbooks and the official syllabus when preparing for recruitment exams.",
     "দ্রষ্টব্য:":"Note:",
     "এটি সাধারণ অনুশীলনী; কোনো সরকারি নিয়োগ পরীক্ষা, স্বীকৃত সার্টিফিকেশন বা চাকরির নিশ্চয়তা নয়।":"This is general practice only; it is not an official recruitment exam, recognised certification or a guarantee of employment.",
+    "বাংলাদেশের চাকরির পরীক্ষার প্রস্তুতির পরিকল্পনা":"Bangladesh job exam preparation plan",
+    "সরকারি ও বেসরকারি চাকরির লিখিত পরীক্ষায় ভালো করতে নিয়মিত অনুশীলন, মৌলিক ধারণা পরিষ্কার রাখা এবং সময় ব্যবস্থাপনা গুরুত্বপূর্ণ। নিজের শিক্ষাগত যোগ্যতা ও লক্ষ্য করা পদের পরীক্ষার ধরন অনুযায়ী প্রস্তুতির পরিকল্পনা করুন।":"Regular practice, clear fundamentals and time management are important for written exams for government and private jobs. Plan your preparation according to your education and the exam format for your target position.",
+    "ব্যাকরণ, শুদ্ধ বানান, সমার্থক ও বিপরীত শব্দ, বাগধারা, এক কথায় প্রকাশ এবং অনুচ্ছেদ বোঝার অনুশীলন করুন। প্রতিদিন নতুন শব্দ শিখে বাক্যে ব্যবহার করলে মনে রাখা সহজ হয়।":"Practise grammar, correct spelling, synonyms and antonyms, idioms, one-word substitutions and reading comprehension. Learning new words daily and using them in sentences makes them easier to remember.",
+    "Parts of speech, tense, subject-verb agreement, article, preposition, vocabulary, synonym-antonym এবং reading comprehension অনুশীলন করুন। শুধু উত্তর মুখস্থ না করে নিয়মটি কেন সঠিক তা বুঝুন।":"Practise parts of speech, tense, subject-verb agreement, articles, prepositions, vocabulary, synonyms, antonyms and reading comprehension. Understand why a rule is correct instead of memorising answers.",
+    "শতকরা, অনুপাত, লাভ-ক্ষতি, গড়, সুদ, সময় ও কাজ, সময়-দূরত্ব এবং সাধারণ পাটিগণিতের সমস্যা ধাপে ধাপে সমাধান করুন। দ্রুত উত্তর দেওয়ার আগে হিসাবের নির্ভুলতা নিশ্চিত করুন।":"Solve problems on percentages, ratios, profit and loss, averages, interest, time and work, speed and distance, and basic arithmetic step by step. Check accuracy before trying to answer quickly.",
+    "বাংলাদেশ বিষয়াবলি, মুক্তিযুদ্ধ, সংবিধানের মৌলিক বিষয়, ভূগোল, অর্থনীতি, বিজ্ঞান ও সাম্প্রতিক গুরুত্বপূর্ণ ঘটনা পড়ুন। সাম্প্রতিক তথ্যের জন্য নির্ভরযোগ্য ও হালনাগাদ উৎস ব্যবহার করুন।":"Study Bangladesh affairs, the Liberation War, basic constitutional topics, geography, economics, science and important current events. Use reliable, up-to-date sources for current information.",
+    "৭ দিনের সহজ অনুশীলন রুটিন":"A simple 7-day practice routine",
+    "১ম দিন: বাংলা ব্যাকরণ ও শব্দভাণ্ডার।":"Day 1: Bangla grammar and vocabulary.",
+    "২য় দিন: ইংরেজি grammar ও vocabulary।":"Day 2: English grammar and vocabulary.",
+    "৩য় দিন: শতকরা, অনুপাত ও গড়।":"Day 3: Percentages, ratios and averages.",
+    "৪র্থ দিন: বাংলাদেশ বিষয়াবলি ও সাধারণ জ্ঞান।":"Day 4: Bangladesh affairs and general knowledge.",
+    "৫ম দিন: দুর্বল বিষয়গুলোর পুনরাবৃত্তি।":"Day 5: Review weaker topics.",
+    "৬ষ্ঠ দিন: সময় ধরে মডেল টেস্ট।":"Day 6: Take a timed mock test.",
+    "৭ম দিন: ভুল বিশ্লেষণ ও পরবর্তী সপ্তাহের পরিকল্পনা।":"Day 7: Review mistakes and plan the next week.",
+    "এই ওয়েবসাইটের স্কিল টেস্টটি ছোট অনুশীলনের জন্য। প্রশ্নের সংখ্যা সীমিত; তাই পূর্ণাঙ্গ নিয়োগ পরীক্ষার সিলেবাস, বিগত বছরের প্রশ্ন এবং মূল বিজ্ঞপ্তিতে দেওয়া নির্দেশনাও অনুসরণ করুন।":"The skill test on this website is for short practice sessions and has a limited number of questions. Also follow the full recruitment exam syllabus, previous years’ questions and instructions in the original notice.",
   };
   const sorted=Object.keys(dictionary).sort((a,b)=>b.length-a.length);
   const textOriginal=new WeakMap(),attrOriginal=new WeakMap();
