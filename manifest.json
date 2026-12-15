@@ -21,5 +21,72 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "চাকরির অ্যালার্ট",
+      "short_name": "অ্যালার্ট",
+      "description": "আপনার CV-এর সঙ্গে মিলে যাওয়া চাকরি দেখুন",
+      "url": "./candidate.html",
+      "icons": [
+        {
+          "src": "./app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "আবেদন ট্র্যাকার",
+      "short_name": "আবেদন",
+      "description": "চাকরির আবেদনের অবস্থা ও পরীক্ষার তারিখ রাখুন",
+      "url": "./application-tracker.html",
+      "icons": [
+        {
+          "src": "./app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "CV তৈরি করুন",
+      "short_name": "CV Builder",
+      "description": "নিজের CV তৈরি ও PDF হিসেবে সংরক্ষণ করুন",
+      "url": "./cv-builder.html",
+      "icons": [
+        {
+          "src": "./app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "স্কিল টেস্ট",
+      "short_name": "স্কিল টেস্ট",
+      "description": "চাকরির প্রস্তুতির অনুশীলনী পরীক্ষা দিন",
+      "url": "./skill-test.html",
+      "icons": [
+        {
+          "src": "./app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "বেতন তুলনা",
+      "short_name": "বেতন",
+      "description": "একাধিক চাকরির অফার তুলনা করুন",
+      "url": "./salary-guide.html",
+      "icons": [
+        {
+          "src": "./app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }
