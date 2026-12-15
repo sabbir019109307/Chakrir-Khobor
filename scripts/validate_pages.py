@@ -104,10 +104,20 @@ def main():
         try:
             tree = ET.parse(sitemap)
             locations = {node.text for node in tree.findall(".//{*}loc")}
-            for page in NEW_TOOL_PAGES:
-                url = f"https://chakrir-khobor.pages.dev/{page}"
+            # Private/non-indexable tracker must stay out of the sitemap.
+            # Public tool pages use their clean canonical routes (without .html).
+            sitemap_routes = {
+                "cv-builder.html": "/cv-builder",
+                "skill-test.html": "/skill-test",
+                "salary-guide.html": "/salary-guide",
+            }
+            for page, route in sitemap_routes.items():
+                url = f"https://chakrir-khobor.pages.dev{route}"
                 if url not in locations:
-                    failures.append(f"sitemap.xml: missing {url}")
+                    failures.append(f"sitemap.xml: missing canonical URL {url}")
+            tracker_url = "https://chakrir-khobor.pages.dev/application-tracker"
+            if tracker_url in locations:
+                failures.append(f"sitemap.xml: non-indexable page must be excluded: {tracker_url}")
         except ET.ParseError as error:
             failures.append(f"sitemap.xml is invalid: {error}")
 
