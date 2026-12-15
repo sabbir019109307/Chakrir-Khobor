@@ -87,6 +87,19 @@
           "type": "image/png"
         }
       ]
+    },
+    {
+      "name": "নিয়োগদাতা ড্যাশবোর্ড",
+      "short_name": "নিয়োগদাতা",
+      "description": "কোম্পানির বিজ্ঞপ্তি ও আবেদনকারী পরিচালনা করুন",
+      "url": "./employer-dashboard.html",
+      "icons": [
+        {
+          "src": "./app-icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
