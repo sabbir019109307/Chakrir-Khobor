@@ -490,95 +490,95 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 continue
             try:
                 payload = response.json()
-        except ValueError:
-            if not keyword:
-                print("WARNING API default search did not return JSON")
-            continue
-        records = payload.get("govtJobs", []) if isinstance(payload, dict) else []
-        if not isinstance(records, list):
-            continue
+            except ValueError:
+                if not keyword:
+                    print("WARNING API default search did not return JSON")
+                continue
+            records = payload.get("govtJobs", []) if isinstance(payload, dict) else []
+            if not isinstance(records, list):
+                continue
 
-        for job in records:
-            if not isinstance(job, dict):
-                continue
-            job_id = str(job.get("job_primary_id") or "").strip()
-            title = clean(str(job.get("job_title_bn") or job.get("job_title") or ""))
-            title_english = clean(str(job.get("job_title_en") or job.get("job_title") or ""))
-            org = clean(str(job.get("org_name_bn") or job.get("org_name") or ""))
-            org = org.replace("Feni Distric", "Feni District")
-            if not job_id or not title:
-                continue
-            deadline_raw = str(job.get("deadline_date") or "").strip()
-            deadline = parse_date(deadline_raw) if deadline_raw else None
-            if deadline and deadline < today:
-                continue
-            source_url = str(job.get("application_site_url") or "").strip()
-            if not same_source(source_url):
-                source_url = BASE + "/"
-            else:
-                parsed_source = urlparse(source_url)
-                source_url = parsed_source._replace(
-                    scheme="https", netloc=parsed_source.hostname
-                ).geturl()
-            published_raw = str(
-                job.get("published_date") or job.get("publish_date") or job.get("created_at") or ""
-            )
-            published = parse_date(published_raw) if published_raw else None
-            if published and published > today:
-                published = None
-            location_parts = list(dict.fromkeys(
-                clean(str(job.get(k) or ""))
-                for k in (
-                    "district", "district_name", "location", "job_location",
-                    "address", "org_address", "workplace"
+            for job in records:
+                if not isinstance(job, dict):
+                    continue
+                job_id = str(job.get("job_primary_id") or "").strip()
+                title = clean(str(job.get("job_title_bn") or job.get("job_title") or ""))
+                title_english = clean(str(job.get("job_title_en") or job.get("job_title") or ""))
+                org = clean(str(job.get("org_name_bn") or job.get("org_name") or ""))
+                org = org.replace("Feni Distric", "Feni District")
+                if not job_id or not title:
+                    continue
+                deadline_raw = str(job.get("deadline_date") or "").strip()
+                deadline = parse_date(deadline_raw) if deadline_raw else None
+                if deadline and deadline < today:
+                    continue
+                source_url = str(job.get("application_site_url") or "").strip()
+                if not same_source(source_url):
+                    source_url = BASE + "/"
+                else:
+                    parsed_source = urlparse(source_url)
+                    source_url = parsed_source._replace(
+                        scheme="https", netloc=parsed_source.hostname
+                    ).geturl()
+                published_raw = str(
+                    job.get("published_date") or job.get("publish_date") or job.get("created_at") or ""
                 )
-                if clean(str(job.get(k) or ""))
-            ))
-            # The official DME 2026 circular explicitly states that these
-            # vacancies are for the Bangladesh Madrasah Teachers Training
-            # Institute (BMTTI), Gazipur. Do not infer this from the Teletalk
-            # host alone; require the exact circular path.
-            source_parts = urlparse(source_url)
-            if (
-                source_parts.hostname == "dme.teletalk.com.bd"
-                and source_parts.path.rstrip("/") == "/dme_2026"
-            ):
-                location_parts.append(
-                    "বাংলাদেশ মাদ্রাসা শিক্ষক প্রশিক্ষণ ইনস্টিটিউট (বিএমটিটিআই), গাজীপুর"
-                )
-            location_parts = list(dict.fromkeys(location_parts))
-            title_location = " ".join(value for value in (title_english, title, org) if value)
-            districts = infer_districts(" ".join(location_parts))
-            if not districts:
-                districts = infer_districts(title_location)
-            location_text = ", ".join(location_parts)
-            if not location_text and len(districts) == 1:
-                location_text = DISTRICT_LABELS.get(districts[0], districts[0].title())
-            if not location_text and re.search(
-                r"anti[- ]corruption commission|দুর্নীতি দমন কমিশন", org, re.I
-            ):
-                location_text = "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়"
+                published = parse_date(published_raw) if published_raw else None
+                if published and published > today:
+                    published = None
+                location_parts = list(dict.fromkeys(
+                    clean(str(job.get(k) or ""))
+                    for k in (
+                        "district", "district_name", "location", "job_location",
+                        "address", "org_address", "workplace"
+                    )
+                    if clean(str(job.get(k) or ""))
+                ))
+                # The official DME 2026 circular explicitly states that these
+                # vacancies are for the Bangladesh Madrasah Teachers Training
+                # Institute (BMTTI), Gazipur. Do not infer this from the Teletalk
+                # host alone; require the exact circular path.
+                source_parts = urlparse(source_url)
+                if (
+                    source_parts.hostname == "dme.teletalk.com.bd"
+                    and source_parts.path.rstrip("/") == "/dme_2026"
+                ):
+                    location_parts.append(
+                        "বাংলাদেশ মাদ্রাসা শিক্ষক প্রশিক্ষণ ইনস্টিটিউট (বিএমটিটিআই), গাজীপুর"
+                    )
+                location_parts = list(dict.fromkeys(location_parts))
+                title_location = " ".join(value for value in (title_english, title, org) if value)
+                districts = infer_districts(" ".join(location_parts))
+                if not districts:
+                    districts = infer_districts(title_location)
+                location_text = ", ".join(location_parts)
+                if not location_text and len(districts) == 1:
+                    location_text = DISTRICT_LABELS.get(districts[0], districts[0].title())
+                if not location_text and re.search(
+                    r"anti[- ]corruption commission|দুর্নীতি দমন কমিশন", org, re.I
+                ):
+                    location_text = "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়"
 
-            key = "teletalk-" + job_id
-            found[key] = {
-                "id": key,
-                "title": title[:240],
-                "organization": org[:140],
-                "category": "government",
-                "division": infer_division(
-                    " ".join(location_parts + [title_location, org, source_url])
-                ),
-                "district": districts[0] if len(districts) == 1 else None,
-                "districts": districts,
-                "location": location_text[:240] if location_text else None,
-                "published_at": published.isoformat() if published else None,
-                "deadline": deadline.isoformat() if deadline else None,
-                "source_name": "Teletalk Alljobs",
-                "source_url": source_url,
-                "job_code": job_id,
-                "vacancy": job.get("vacancy"),
-                "collected_at": datetime.now(timezone.utc).isoformat(),
-            }
+                key = "teletalk-" + job_id
+                found[key] = {
+                    "id": key,
+                    "title": title[:240],
+                    "organization": org[:140],
+                    "category": "government",
+                    "division": infer_division(
+                        " ".join(location_parts + [title_location, org, source_url])
+                    ),
+                    "district": districts[0] if len(districts) == 1 else None,
+                    "districts": districts,
+                    "location": location_text[:240] if location_text else None,
+                    "published_at": published.isoformat() if published else None,
+                    "deadline": deadline.isoformat() if deadline else None,
+                    "source_name": "Teletalk Alljobs",
+                    "source_url": source_url,
+                    "job_code": job_id,
+                    "vacancy": job.get("vacancy"),
+                    "collected_at": datetime.now(timezone.utc).isoformat(),
+                }
 
     total = len(found)
     DEBUG_INFO["teletalk_api"] = {
