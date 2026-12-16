@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlparse
 
@@ -456,7 +457,8 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
     endpoint = BASE + "/api/v1/published-jobs/search"
     query_errors = []
     search_terms = ("",) + LOCATION_SEARCH_TERMS
-    for keyword in search_terms:
+
+    def fetch_search(keyword: str):
         try:
             response = requests.get(
                 endpoint,
@@ -465,13 +467,29 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 timeout=12,
             )
             response.raise_for_status()
+            return keyword, response, None
         except requests.RequestException as exc:
-            if not keyword:
-                raise
-            query_errors.append(f"{keyword}: {type(exc).__name__}: {exc}")
-            continue
-        try:
-            payload = response.json()
+            return keyword, None, exc
+
+    # Teletalk search is repeated for district coverage. Fetch a small number
+    # concurrently so a slow district endpoint cannot hold the full run for
+    # many minutes. executor.map preserves keyword order for deterministic
+    # merging, while every individual request retains its own timeout.
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        search_results = pool.map(fetch_search, search_terms)
+        for keyword, response, request_error in search_results:
+            if request_error:
+                if not keyword:
+                    raise request_error
+                query_errors.append(
+                    f"{keyword}: {type(request_error).__name__}: {request_error}"
+                )
+                continue
+
+            if response is None:
+                continue
+            try:
+                payload = response.json()
         except ValueError:
             if not keyword:
                 print("WARNING API default search did not return JSON")
