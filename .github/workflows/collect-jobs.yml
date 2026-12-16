@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: collect-job-notices-v3
+  group: collect-job-notices-v4
   cancel-in-progress: false
 
 jobs:
