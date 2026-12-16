@@ -18,7 +18,11 @@ from urllib3.util.retry import Retry
 from bs4 import BeautifulSoup
 
 
-def render_official_page(url: str, allowed_hosts: set[str]) -> tuple[str, str]:
+def render_official_page(
+    url: str,
+    allowed_hosts: set[str],
+    load_more_text: str | None = None,
+) -> tuple[str, str]:
     """Render a first-party careers page when its vacancy list is JavaScript-driven.
 
     Chromium keeps normal certificate validation enabled. Redirects outside the
@@ -50,6 +54,22 @@ def render_official_page(url: str, allowed_hosts: set[str]) -> tuple[str, str]:
             page.goto(url, wait_until="domcontentloaded")
             # Give client-side lists time to hydrate and insert vacancy links.
             page.wait_for_timeout(3500)
+            # Some official career portals reveal only the first batch of vacancies.
+            # When explicitly requested, expand their own "Load more" control before
+            # parsing; never follow links outside the approved employer host.
+            if load_more_text:
+                for _ in range(12):
+                    try:
+                        more_button = page.get_by_role(
+                            "button",
+                            name=re.compile(re.escape(load_more_text), re.I),
+                        )
+                        if not more_button.count() or not more_button.first.is_visible():
+                            break
+                        more_button.first.click(timeout=2500)
+                        page.wait_for_timeout(900)
+                    except Exception:
+                        break
             final_url = page.url
             parsed = urlparse(final_url)
             host = (parsed.hostname or "").lower().rstrip(".")
@@ -855,7 +875,9 @@ def collect_brac_jobs(found: dict[str, dict], today: date) -> int:
     ))
     if not has_job_links:
         try:
-            rendered_html, rendered_url = render_official_page(BRAC_JOBS_URL, {BRAC_HOST})
+            rendered_html, rendered_url = render_official_page(
+                BRAC_JOBS_URL, {BRAC_HOST}, load_more_text="Load more"
+            )
             rendered_soup = BeautifulSoup(rendered_html, "html.parser")
             rendered_links = [
                 anchor for anchor in rendered_soup.find_all("a", href=True)
