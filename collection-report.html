@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b55"><meta name="robots" content="noindex,nofollow">
+<title>স্বয়ংক্রিয় সংগ্রহ রিপোর্ট | চাকরির খবর</title>
+<link rel="icon" href="./brand-icon.svg"><link rel="manifest" href="./manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#087b55;--ink:#19372b;--muted:#687a70;--line:#e2ece5;--bg:#f4f8f5;--red:#b84235;--amber:#96620c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px 'Hind Siliguri',sans-serif}.wrap{max-width:1050px;width:calc(100% - 28px);margin:auto}header{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:var(--g);font-weight:700;text-decoration:none}.brand{font-size:22px}.btn{border:1px solid #cce5d5;border-radius:9px;padding:9px 13px;background:#eff8f2;color:var(--g);font:inherit;font-weight:700;cursor:pointer}.hero{background:linear-gradient(120deg,#075b41,#0c9a6a);color:white;padding:30px 0}.hero h1{font-size:clamp(27px,5vw,38px);margin:0 0 5px}.hero p{margin:0;color:#ddf6e9}.wrap main{padding:22px 0 45px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 8px 25px #164b3009}.card small{display:block;color:var(--muted)}.card strong{display:block;font-size:27px;color:var(--g);line-height:1.35}.panel{margin:14px 0}.panel h2{margin:0 0 12px;font-size:21px}.muted{color:var(--muted)}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}.source{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.source:first-of-type{border-top:0}.pill{border-radius:30px;padding:4px 10px;background:#eaf6ef;color:var(--g);font-size:13px;font-weight:700}.pill.warn{background:#fff4df;color:var(--amber)}.pill.bad{background:#fff0ee;color:var(--red)}.issue{padding:11px 13px;margin:8px 0;border-radius:10px;background:#fff8e9;border:1px solid #f3dfb7;color:#70521a}.issue.bad{background:#fff2f0;border-color:#f0d0cb;color:#8f352c}.empty{padding:16px;background:#f7faf8;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:0 0 28px;font-size:13px}
+@media(max-width:700px){.summary{grid-template-columns:repeat(2,1fr)}.source{grid-template-columns:1fr auto}.source .status{grid-column:1/-1;justify-self:start}}@media(max-width:390px){.card{padding:13px}.card strong{font-size:23px}}
+</style></head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">চাকরির খবর</a><div><button class="btn" id="lang" type="button">English</button> <a href="./">মূল ওয়েবসাইটে ফিরুন ←</a></div></div></header>
+<section class="hero"><div class="wrap"><h1 id="heading">স্বয়ংক্রিয় চাকরি সংগ্রহ রিপোর্ট</h1><p id="sub">চাকরির তথ্য সংগ্রহের অবস্থা, উৎসভিত্তিক সংখ্যা ও সমস্যার বিবরণ এক জায়গায়।</p></div></section>
+<main class="wrap">
+<div class="meta"><span id="updated">রিপোর্ট লোড হচ্ছে…</span><button class="btn" id="refresh" type="button">↻ এখনই আপডেট করুন</button></div>
+<section class="summary">
+<div class="card"><small id="totalLabel">মোট সক্রিয় চাকরি</small><strong id="total">—</strong></div>
+<div class="card"><small id="sourceLabel">চাকরির উৎস</small><strong id="sourceCount">—</strong></div>
+<div class="card"><small id="missingLabel">ঠিকানা/বিভাগ নেই</small><strong id="missing">—</strong></div>
+<div class="card"><small id="errorLabel">সংগ্রহে ত্রুটি</small><strong id="errors">—</strong></div>
+</section>
+<section class="panel"><h2 id="sourcesTitle">উৎসভিত্তিক রিপোর্ট</h2><div id="sources" class="empty">রিপোর্ট লোড হচ্ছে…</div></section>
+<section class="panel"><h2 id="healthTitle">উৎস পরীক্ষা ও সিস্টেম অবস্থা</h2><div id="health" class="empty">রিপোর্ট লোড হচ্ছে…</div></section>
+<section class="panel"><h2 id="issuesTitle">যে বিষয়গুলো নজরে রাখা দরকার</h2><div id="issues" class="empty">রিপোর্ট লোড হচ্ছে…</div></section>
+<p class="muted" id="note">এই রিপোর্ট সর্বশেষ সফলভাবে প্রকাশিত jobs.json ফাইল থেকে তৈরি। সংগ্রহ চলমান থাকলে নতুন রিপোর্ট প্রকাশের পর এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।</p>
+</main><footer class="wrap">চাকরির খবর · স্বয়ংক্রিয় তথ্য সংগ্রহের পর্যবেক্ষণ পৃষ্ঠা</footer>
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);let lang='bn',lastData=null;
+ const words={
+ bn:{heading:'স্বয়ংক্রিয় চাকরি সংগ্রহ রিপোর্ট',sub:'চাকরির তথ্য সংগ্রহের অবস্থা, উৎসভিত্তিক সংখ্যা ও সমস্যার বিবরণ এক জায়গায়।',updated:'সর্বশেষ সফল সংগ্রহ:',loading:'রিপোর্ট লোড হচ্ছে…',failed:'রিপোর্ট লোড করা যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।',total:'মোট সক্রিয় চাকরি',source:'চাকরির উৎস',missing:'ঠিকানা/বিভাগ নেই',errors:'সংগ্রহে ত্রুটি',sources:'উৎসভিত্তিক রিপোর্ট',health:'উৎস পরীক্ষা ও সিস্টেম অবস্থা',issues:'যে বিষয়গুলো নজরে রাখা দরকার',refresh:'↻ এখনই আপডেট করুন',ok:'সচল',warn:'আংশিক তথ্য',bad:'সমস্যা',noissue:'এ মুহূর্তে রিপোর্টে আলাদা কোনো ত্রুটি নেই।',none:'কোনো তথ্য পাওয়া যায়নি।',jobs:'টি চাকরি',note:'এই রিপোর্ট সর্বশেষ সফলভাবে প্রকাশিত jobs.json ফাইল থেকে তৈরি। সংগ্রহ চলমান থাকলে নতুন রিপোর্ট প্রকাশের পর এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে.',english:'English'},
+ en:{heading:'Automatic Job Collection Report',sub:'Collection status, source-wise job counts and detected issues in one place.',updated:'Last successful collection:',loading:'Loading report…',failed:'Could not load the report. Please try again shortly.',total:'Active jobs',source:'Job sources',missing:'Missing location/division',errors:'Collection errors',sources:'Jobs by source',health:'Source checks and system status',issues:'Items that need attention',refresh:'↻ Refresh now',ok:'Healthy',warn:'Partial data',bad:'Issue',noissue:'No separate collection errors are currently reported.',none:'No information available.',jobs:' jobs',note:'This report is generated from the latest successfully published jobs.json file. A new report will appear here after the next collection is published.',english:'বাংলা'}
+ };
+ function setLanguage(next){lang=next;const w=words[lang];['heading','sub','totalLabel','sourceLabel','missingLabel','errorLabel','sourcesTitle','healthTitle','issuesTitle','note'].forEach(id=>{const key={totalLabel:'total',sourceLabel:'source',missingLabel:'missing',errorLabel:'errors',sourcesTitle:'sources',healthTitle:'health',issuesTitle:'issues'}[id]||id;if($(id))$(id).textContent=w[key]});$('refresh').textContent=w.refresh;$('lang').textContent=w.english;document.documentElement.lang=lang;if(lastData)render(lastData)}
+ function dateText(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?v:d.toLocaleString(lang==='bn'?'bn-BD':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dhaka'})+' (Dhaka)'}
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function render(d){lastData=d;const w=words[lang],jobs=Array.isArray(d.jobs)?d.jobs:[],diag=d.diagnostics||{},counts={};jobs.forEach(j=>{const s=j.source_name||j.source||'অন্যান্য';counts[s]=(counts[s]||0)+1});
+ const missing=jobs.filter(j=>!j.location&&!j.district&&!j.division).length,errors=Array.isArray(d.errors)?d.errors:[];
+ $('total').textContent=Number(d.count??jobs.length).toLocaleString(lang==='bn'?'bn-BD':'en-US');$('sourceCount').textContent=Object.keys(counts).length.toLocaleString(lang==='bn'?'bn-BD':'en-US');$('missing').textContent=missing.toLocaleString(lang==='bn'?'bn-BD':'en-US');$('errors').textContent=errors.length.toLocaleString(lang==='bn'?'bn-BD':'en-US');
+ $('updated').textContent=w.updated+' '+dateText(d.updated_at);
+ $('sources').className='';$('sources').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>'<div class="source"><strong>'+esc(name)+'</strong><b>'+count.toLocaleString(lang==='bn'?'bn-BD':'en-US')+w.jobs+'</b><span class="pill">'+(lang==='bn'?'সংগৃহীত':'Collected')+'</span></div>').join('')||'<div class="empty">'+w.none+'</div>';
+ const checks=Object.entries(diag).map(([name,v])=>{const count=Number(v.matched_active_jobs??v.unique_jobs??v.rows??0);let state='ok',label=w.ok,detail='';
+ if(name==='bcc_portal'&&v.status===200){state='warn';label=w.warn;detail=lang==='bn'?'পোর্টাল চালু, কিন্তু সক্রিয় চাকরির তালিকা পাওয়া যায়নি।':'Portal is reachable, but no active vacancy list was detected.'}
+ else if(Array.isArray(v.query_errors)&&v.query_errors.length){state='warn';label=w.warn;detail=v.query_errors.length+(lang==='bn'?'টি অনুসন্ধানে ত্রুটি':' search errors')}
+ else if(v.status&&v.status>=400){state='bad';label=w.bad;detail='HTTP '+v.status}
+ else if(v.detail_errors&&v.detail_errors.length){state='warn';label=w.warn;detail=v.detail_errors.length+(lang==='bn'?'টি বিস্তারিত পৃষ্ঠা ত্রুটি':' detail-page errors')}
+ else if(v.status===200||v.matched_active_jobs!==undefined||v.unique_jobs!==undefined){detail=count+(lang==='bn'?'টি সক্রিয় চাকরি':' active jobs')}
+ else {state='warn';label=w.warn;detail=lang==='bn'?'পরীক্ষার তথ্য সীমিত':'Limited diagnostic data'}
+ return '<div class="source"><strong>'+esc(name.replaceAll('_',' '))+'</strong><span class="pill '+(state==='warn'?'warn':state==='bad'?'bad':'')+'">'+label+'</span><span class="status">'+esc(detail)+'</span></div>'});
+ $('health').className='';$('health').innerHTML=checks.join('')||'<div class="empty">'+w.none+'</div>';
+ const notes=[];if(missing)notes.push((lang==='bn'?missing+'টি চাকরিতে কর্মস্থল/বিভাগ উল্লেখ নেই.':missing+' jobs have no location/division.'));
+ if(errors.length)errors.forEach(e=>notes.push(typeof e==='string'?e:JSON.stringify(e)));
+ if(diag.bcc_portal&&diag.bcc_portal.status===200)notes.push(lang==='bn'?'BCC পোর্টাল থেকে সক্রিয় চাকরির তালিকা শনাক্ত করা যায়নি।':'No active job listing was detected on the BCC portal.');
+ if(diag.fakir_group_careers&&diag.fakir_group_careers.matched_active_jobs===0)notes.push(lang==='bn'?'Fakir Group পোর্টালে সক্রিয় চাকরি শনাক্ত হয়নি।':'No active vacancies were identified on Fakir Group.');
+ if(diag.anf_careers&&diag.anf_careers.matched_active_jobs===0)notes.push(lang==='bn'?'ANF পোর্টালে সক্রিয় চাকরি শনাক্ত হয়নি।':'No active vacancies were identified on ANF.');
+ $('issues').className='';$('issues').innerHTML=notes.length?notes.map(n=>'<div class="issue">'+esc(n)+'</div>').join():'<div class="empty">'+w.noissue+'</div>';
+ }
+ async function load(){ $('updated').textContent=words[lang].loading;try{const r=await fetch('./jobs.json?report='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);render(await r.json())}catch(e){$('updated').textContent=words[lang].failed;$('sources').textContent=words[lang].failed;$('health').textContent=words[lang].failed;$('issues').textContent=words[lang].failed}}
+ $('lang').addEventListener('click',()=>setLanguage(lang==='bn'?'en':'bn'));$('refresh').addEventListener('click',load);setLanguage('bn');load();setInterval(load,5*60*1000);
+})();
+</script></body></html>
