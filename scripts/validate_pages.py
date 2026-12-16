@@ -15,7 +15,7 @@ NEW_TOOL_PAGES = [
 ]
 REQUIRED_SHELL_FILES = [
     "application-tracker.html", "cv-builder.html", "skill-test.html",
-    "salary-guide.html", "employer-dashboard.html", "apply.html", "tools-language.js", "collection-report.html",
+    "salary-guide.html", "employer-dashboard.html", "apply.html", "tools-language.js", "collection-report",
 ]
 
 class Scripts(HTMLParser):
