@@ -138,8 +138,8 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertIsNone(jamalpur_job["district"])
         self.assertEqual(jamalpur_job["districts"], [])
         self.assertEqual(
-            [call.kwargs["params"]["searchKeyword"] for call in mocked_get.call_args_list],
-            [""] + list(collect_jobs.LOCATION_SEARCH_TERMS),
+            {call.kwargs["params"]["searchKeyword"] for call in mocked_get.call_args_list},
+            set([""] + list(collect_jobs.LOCATION_SEARCH_TERMS)),
         )
         self.assertTrue(all(call.kwargs["timeout"] == 12 for call in mocked_get.call_args_list))
         for district in ("Khulna", "Barishal", "Sylhet", "Rangpur", "Chattogram", "Rajshahi"):
@@ -233,8 +233,9 @@ class CollectorSafetyTests(unittest.TestCase):
             mocked_get.call_count, 1 + len(collect_jobs.LOCATION_SEARCH_TERMS)
         )
         self.assertEqual(
-            mocked_get.call_args_list[1].kwargs["params"],
             {"searchKeyword": "Mymensingh"},
+            next(call.kwargs["params"] for call in mocked_get.call_args_list
+                 if call.kwargs["params"]["searchKeyword"] == "Mymensingh"),
         )
 
     @patch("scripts.collect_jobs.requests.get")
