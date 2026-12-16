@@ -38,7 +38,7 @@
  function dateText(v){if(!v)return '—';const d=new Date(v);return isNaN(d)?v:d.toLocaleString(lang==='bn'?'bn-BD':'en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Dhaka'})+' (Dhaka)'}
  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function render(d){lastData=d;const w=words[lang],jobs=Array.isArray(d.jobs)?d.jobs:[],diag=d.diagnostics||{},counts={};jobs.forEach(j=>{const s=j.source_name||j.source||'অন্যান্য';counts[s]=(counts[s]||0)+1});
- const missing=jobs.filter(j=>!j.location&&!j.district&&!j.division).length,errors=Array.isArray(d.errors)?d.errors:[];
+ const missing=jobs.filter(j=>!j.location&&!j.workplace&&!j.district&&!j.division&&!(Array.isArray(j.districts)&&j.districts.length)).length,errors=Array.isArray(d.errors)?d.errors:[];
  $('total').textContent=Number(d.count??jobs.length).toLocaleString(lang==='bn'?'bn-BD':'en-US');$('sourceCount').textContent=Object.keys(counts).length.toLocaleString(lang==='bn'?'bn-BD':'en-US');$('missing').textContent=missing.toLocaleString(lang==='bn'?'bn-BD':'en-US');$('errors').textContent=errors.length.toLocaleString(lang==='bn'?'bn-BD':'en-US');
  $('updated').textContent=w.updated+' '+dateText(d.updated_at);
  $('sources').className='';$('sources').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>'<div class="source"><strong>'+esc(name)+'</strong><b>'+count.toLocaleString(lang==='bn'?'bn-BD':'en-US')+w.jobs+'</b><span class="pill">'+(lang==='bn'?'সংগৃহীত':'Collected')+'</span></div>').join('')||'<div class="empty">'+w.none+'</div>';
