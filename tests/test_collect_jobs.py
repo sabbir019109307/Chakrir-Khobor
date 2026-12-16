@@ -606,7 +606,11 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(job["category"], "private")
         self.assertEqual(job["division"], "mymensingh")
         self.assertEqual(job["deadline"], "2026-12-18")
-        mocked_render.assert_called_once()
+        mocked_render.assert_called_once_with(
+            collect_jobs.BRAC_JOBS_URL,
+            {collect_jobs.BRAC_HOST},
+            load_more_text="Load more",
+        )
 
     @patch("scripts.collect_jobs.render_official_page")
     @patch("scripts.collect_jobs.requests.get")
