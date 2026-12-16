@@ -141,6 +141,7 @@ class CollectorSafetyTests(unittest.TestCase):
             [call.kwargs["params"]["searchKeyword"] for call in mocked_get.call_args_list],
             [""] + list(collect_jobs.LOCATION_SEARCH_TERMS),
         )
+        self.assertTrue(all(call.kwargs["timeout"] == 12 for call in mocked_get.call_args_list))
         for district in ("Khulna", "Barishal", "Sylhet", "Rangpur", "Chattogram", "Rajshahi"):
             self.assertIn(district, collect_jobs.LOCATION_SEARCH_TERMS)
 
