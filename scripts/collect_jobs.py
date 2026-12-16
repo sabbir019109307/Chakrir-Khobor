@@ -462,7 +462,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 endpoint,
                 params={"searchKeyword": keyword},
                 headers={**HEADERS, "Accept": "application/json"},
-                timeout=40,
+                timeout=12,
             )
             response.raise_for_status()
         except requests.RequestException as exc:
