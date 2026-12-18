@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlparse
@@ -87,6 +88,15 @@ NOTICE_URL = BASE + "/general-notices"
 BCC_HOME = "https://erecruitment.bcc.gov.bd/exam/home?lang=bn"
 OUTPUT = Path("jobs.json")
 DEBUG_INFO: dict[str, dict] = {}
+BANGLADESH_TIMEZONE = ZoneInfo("Asia/Dhaka")
+
+
+def bangladesh_today(current_time: datetime | None = None) -> date:
+    """Return the Bangladesh calendar date, independent of the runner's UTC date."""
+    instant = current_time or datetime.now(timezone.utc)
+    return instant.astimezone(BANGLADESH_TIMEZONE).date()
+
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbir019109307/Chakrir-Khobor)",
     "Accept": "text/html,application/xhtml+xml",
@@ -2033,7 +2043,8 @@ def collect_esdo_jobs(found: dict[str, dict], today: date) -> int:
 
 
 def main() -> None:
-    today = datetime.now(timezone.utc).date()
+    # Job deadlines are published in Bangladesh local dates, not GitHub runner UTC dates.
+    today = bangladesh_today()
     now = datetime.now(timezone.utc)
     try:
         previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("jobs", [])
