@@ -376,6 +376,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("SHA-256", policy)
         self.assertIn("সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬", policy)
         self.assertIn("User reports", policy)
+        self.assertIn("সাইট-মালিকের অনুমোদিত অ্যাডমিন প্যানেলে", policy)
+        self.assertIn("Only the site owner can view reports through the restricted admin dashboard.", policy)
         self.assertIn("Last updated: 19 December 2026", policy)
 
 if __name__ == "__main__":
