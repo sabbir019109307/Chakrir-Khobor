@@ -396,6 +396,8 @@ class FrontendContractTests(unittest.TestCase):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         report = (ROOT / "report.html").read_text(encoding="utf-8")
         self.assertIn("const reportUrl='./report.html?type=incorrect_job&page='", homepage)
+        self.assertIn('href="./report.html" data-bn="সমস্যা জানান"', homepage)
+        self.assertIn('href="./report.html" data-bn="⚑ সমস্যা জানান"', homepage)
         self.assertIn("encodeURIComponent(reportReference)", homepage)
         self.assertNotIn("github.com/sabbir019109307/Chakrir-Khobor/issues/new", homepage)
         self.assertIn("const reportParams=new URLSearchParams(location.search)", report)
