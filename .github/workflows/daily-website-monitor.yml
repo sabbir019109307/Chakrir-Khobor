@@ -82,9 +82,9 @@ jobs:
             }
             const markdown = fs.existsSync('monitor-report/report.md')
               ? fs.readFileSync('monitor-report/report.md', 'utf8')
-              : '# চাকরির খবর — দৈনিক পরীক্ষা\\n\\nরিপোর্ট তৈরি করা যায়নি।';
+              : '# চাকরির খবর — দৈনিক পরীক্ষা\n\nরিপোর্ট তৈরি করা যায়নি।';
             const marker = '<!-- CHAKRIR_MONITOR_REPORT:' + Buffer.from(JSON.stringify(report)).toString('base64') + ' -->';
-            const body = markdown + '\\n\\nপরীক্ষার রান: ' + report.run_url + '\\n\\n' + marker;
+            const body = markdown + '\n\nপরীক্ষার রান: ' + report.run_url + '\n\n' + marker;
             const title = '[Website Monitor] Daily report';
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner, repo: context.repo.repo, state: 'all', per_page: 100
@@ -120,12 +120,12 @@ jobs:
               await github.rest.issues.createComment({
                 owner: context.repo.owner, repo: context.repo.repo,
                 issue_number: existing.number,
-                body: body + '\\n\\nপরীক্ষার রান: ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId
+                body: body + '\n\nপরীক্ষার রান: ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId
               });
             } else {
               await github.rest.issues.create({
                 owner: context.repo.owner, repo: context.repo.repo,
-                title, body: body + '\\n\\nপরীক্ষার রান: ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId,
+                title, body: body + '\n\nপরীক্ষার রান: ' + context.serverUrl + '/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId,
                 labels: ['bug']
               });
             }
