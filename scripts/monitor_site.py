@@ -29,7 +29,7 @@ ISSUE_GUIDANCE = {
     'mobile_functional_test_failed': ('মোবাইল কার্যকরী পরীক্ষা সম্পন্ন হয়নি', 'মোবাইলের কিছু সুবিধা যাচাই করা যায়নি।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে পরীক্ষার পরিবেশ বা পেজের ত্রুটি পরীক্ষা করুন।'),
     'mobile_horizontal_overflow': ('মোবাইল স্ক্রিনে আড়াআড়ি স্ক্রল তৈরি হয়েছে', 'কিছু লেখা বা বাটন স্ক্রিনের বাইরে চলে যেতে পারে।', 'মোবাইল CSS, grid/flex width এবং দীর্ঘ লিংকের wrapping ঠিক করুন।'),
     'pwa_manifest_invalid': ('অ্যাপের Manifest ফাইল সঠিক নয়', 'অ্যাপ ইনস্টল বা আইকন দেখাতে সমস্যা হতে পারে।', 'manifest.json-এর JSON, name, start_url, display এবং icons যাচাই করুন।'),
-    'service_worker_unavailable': ('অ্যাপের Service Worker পাওয়া যায়নি', 'অফলাইন ক্যাশ ও পুশ নোটিফিকেশন কাজ নাও করতে পারে।', 'sw.js প্রকাশিত আছে কি না এবং JavaScript syntax পরীক্ষা করুন।')
+    'service_worker_unavailable': ('অ্যাপের Service Worker পাওয়া যায়নি', 'অফলাইন ক্যাশ ও পুশ নোটিফিকেশন কাজ নাও করতে পারে।', 'sw.js প্রকাশিত আছে কি না এবং JavaScript syntax পরীক্ষা করুন।'),
     'monitor_execution_failed': ('স্বয়ংক্রিয় পরীক্ষা চালানো যায়নি', 'আজকের ওয়েবসাইটের অবস্থা নিশ্চিত করা যায়নি।', 'GitHub Actions-এর লগে Python/Playwright ইনস্টল বা চালানোর ধাপ পরীক্ষা করুন।'),
     'monitor_step_failed': ('পরীক্ষার ধাপ ব্যর্থ হয়েছে', 'আজকের পরীক্ষার ফল সম্পূর্ণ নাও হতে পারে।', 'GitHub Actions রান লগ খুলে ব্যর্থ ধাপটি পরীক্ষা করুন。'.replace('。','।')),
 }
