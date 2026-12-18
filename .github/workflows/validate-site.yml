@@ -10,8 +10,11 @@ on:
       - 'manifest.json'
       - 'sitemap.xml'
       - 'scripts/validate_pages.py'
+      - 'tests/**'
       - '.github/workflows/validate-site.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *' # 08:00 Kuwait time
 
 permissions:
   contents: read
@@ -23,6 +26,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -37,5 +41,37 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+
       - name: Validate inline JavaScript, shared language helper and sitemap
         run: python scripts/validate_pages.py
+
+      - name: Run daily website browser monitor
+        run: |
+          set -o pipefail
+          python tests/test_daily_site_monitor.py 2>&1 | tee daily-monitor-report.txt
+
+      - name: Add Bengali monitoring summary
+        if: always()
+        run: |
+          {
+            echo "## চাকরির খবর — দৈনিক ওয়েবসাইট পরীক্ষা"
+            echo ""
+            echo "- পরীক্ষার সময়: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo "- ফলাফল: ${{ job.status }}"
+            echo ""
+            echo '### বিস্তারিত'
+            cat daily-monitor-report.txt 2>/dev/null || echo "ব্রাউজার পরীক্ষা শুরু হওয়ার আগেই কোনো ধাপ ব্যর্থ হয়েছে।"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save daily monitor report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-site-monitor-report
+          path: daily-monitor-report.txt
+          if-no-files-found: ignore
+          retention-days: 30
