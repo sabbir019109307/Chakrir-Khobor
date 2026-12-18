@@ -77,7 +77,7 @@ class DailySiteMonitorTests(unittest.TestCase):
         self.assertEqual(failures, [], "Daily website monitor found problems:\\n" + "\\n".join(failures))
 
     def test_homepage_menu_and_job_filters_are_interactive(self) -> None:
-        context = self.browser.new_context(service_workers="block")
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
         page = context.new_page()
         page.route("**/rest/v1/**", lambda route: route.abort())
         errors: list[str] = []
