@@ -7,10 +7,6 @@ on:
       - '.github/workflows/collect-jobs.yml'
       - 'scripts/collect_jobs.py'
       - 'tests/**'
-      - '*.html'
-      - 'sw.js'
-      - 'manifest.json'
-      - 'scripts/validate_pages.py'
   workflow_dispatch:
   schedule:
     - cron: "17 */3 * * *"
