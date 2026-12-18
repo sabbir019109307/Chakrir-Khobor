@@ -369,5 +369,14 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("alter table public.website_reports enable row level security", migration)
         self.assertIn("revoke all on table public.website_reports from public, anon, authenticated", migration)
 
+
+    def test_privacy_policy_discloses_private_website_report_data(self):
+        policy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+        self.assertIn("ব্যবহারকারীর রিপোর্ট", policy)
+        self.assertIn("SHA-256", policy)
+        self.assertIn("সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬", policy)
+        self.assertIn("User reports", policy)
+        self.assertIn("Last updated: 19 December 2026", policy)
+
 if __name__ == "__main__":
     unittest.main()
