@@ -6,7 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 PAGES = [
-    "index.html", "collection-report.html", "candidate.html", "company-jobs.html", "career-guide.html", "employer-dashboard.html", "apply.html", "admin-reports.html",
+    "index.html", "site-admin.html", "collection-report.html", "candidate.html", "company-jobs.html", "career-guide.html", "employer-dashboard.html", "apply.html", "admin-reports.html",
     "about.html", "contact.html", "report.html", "privacy.html", "terms.html",
     "application-tracker.html", "cv-builder.html", "skill-test.html", "salary-guide.html",
 ]
@@ -15,7 +15,7 @@ NEW_TOOL_PAGES = [
 ]
 REQUIRED_SHELL_FILES = [
     "application-tracker.html", "cv-builder.html", "skill-test.html",
-    "salary-guide.html", "employer-dashboard.html", "apply.html", "report.html", "tools-language.js", "collection-report",
+    "salary-guide.html", "employer-dashboard.html", "apply.html", "report.html", "site-admin.html", "tools-language.js", "collection-report",
 ]
 
 class Scripts(HTMLParser):
