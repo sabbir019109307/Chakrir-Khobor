@@ -2,8 +2,6 @@ name: Daily website health monitor
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
   schedule:
     # Every day at 01:30 UTC (07:30 Bangladesh / 04:30 Kuwait)
     - cron: "30 1 * * *"
@@ -23,9 +21,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
-      - name: Allow Cloudflare Pages to publish the update
-        if: github.event_name == 'push'
-        run: sleep 60
       - name: Set up Python
         uses: actions/setup-python@v6
         with:
