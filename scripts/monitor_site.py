@@ -24,7 +24,7 @@ async def main():
             response = await context.request.get(BASE + "/sitemap.xml", timeout=15000)
             if response.ok:
                 xml = await response.text()
-                for loc in re.findall(r"<loc>\\s*(.*?)\\s*</loc>", xml, re.I):
+                for loc in re.findall(r"<loc>\s*(.*?)\s*</loc>", xml, re.I):
                     u = loc.strip()
                     if urlparse(u).netloc == urlparse(BASE).netloc and u not in queue:
                         queue.append(u)
@@ -102,7 +102,7 @@ async def main():
     for issue in report["issues"]:
         summary.append(f"- **{issue['type']}** — {issue['url']} — {issue['detail']}")
     with open("monitor-report/report.md", "w", encoding="utf-8") as f:
-        f.write("\\n".join(summary) + "\\n")
+        f.write("\n".join(summary) + "\n")
     print(json.dumps({"status": report["status"], "pages": len(report["pages"]), "issues": report["issues"]}, ensure_ascii=False))
     if report["issues"]: sys.exit(1)
 
