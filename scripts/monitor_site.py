@@ -12,6 +12,50 @@ report = {"site": BASE, "checked_at": datetime.now(timezone.utc).isoformat(), "s
 def add_issue(kind, url, detail):
     report["issues"].append({"type": kind, "url": url, "detail": str(detail)[:500]})
 
+ISSUE_GUIDANCE = {
+    'page_http_error': ('পেজ খোলা যাচ্ছে না', 'ব্যবহারকারী এই পেজে ঢুকতে বা তথ্য দেখতে বাধা পেতে পারেন।', 'পেজের ঠিকানা, সার্ভার এবং Cloudflare Pages ডিপ্লয়মেন্ট পরীক্ষা করুন।'),
+    'missing_title': ('পেজের শিরোনাম অনুপস্থিত', 'ব্রাউজার ট্যাব ও সার্চ ইঞ্জিনে পেজটি সঠিকভাবে চেনা কঠিন হতে পারে।', 'পেজের HTML-এ উপযুক্ত title যোগ করুন।'),
+    'empty_page': ('পেজে কোনো মূল কনটেন্ট নেই', 'ব্যবহারকারী খালি পেজ দেখতে পারেন।', 'পেজের HTML, ডেটা লোড এবং JavaScript ত্রুটি পরীক্ষা করুন।'),
+    'javascript_runtime_error': ('পেজের JavaScript-এ ত্রুটি', 'কিছু বাটন, ফর্ম বা পেজের অংশ কাজ নাও করতে পারে।', 'ব্রাউজার কনসোলের ত্রুটির লাইন দেখে সংশ্লিষ্ট JavaScript ঠিক করুন।'),
+    'same_origin_resource_error': ('ওয়েবসাইটের একটি ফাইল লোড হয়নি', 'ছবি, CSS, JavaScript বা API ফাইল না এলে পেজের কিছু অংশ ঠিকমতো নাও চলতে পারে।', 'রিপোর্টে দেওয়া ফাইলের URL ও HTTP status পরীক্ষা করুন।'),
+    'navigation_failed': ('পেজে সংযোগ করা যায়নি', 'ব্যবহারকারী পেজটি খুলতে নাও পারেন।', 'নেটওয়ার্ক, DNS, SSL এবং পেজের ঠিকানা পরীক্ষা করুন।'),
+    'sitemap_unavailable': ('সাইটম্যাপ পাওয়া যায়নি', 'সার্চ ইঞ্জিনে নতুন পেজ খুঁজে পেতে দেরি হতে পারে।', 'sitemap.xml এবং Cloudflare Pages-এর প্রকাশনা পরীক্ষা করুন।'),
+    'mobile_homepage_load_failed': ('মোবাইলে হোমপেজ খোলে না', 'মোবাইল ব্যবহারকারীরা ওয়েবসাইটে প্রবেশ করতে নাও পারেন।', 'মোবাইল ব্রাউজারে হোমপেজ, নেটওয়ার্ক এবং প্রকাশিত ফাইল পরীক্ষা করুন।'),
+    'mobile_menu_missing': ('মোবাইল মেনু বাটন পাওয়া যায়নি', 'মোবাইল ব্যবহারকারীরা নেভিগেশন খুলতে পারবেন না।', 'হোমপেজের #menuBtn এবং মোবাইল CSS পরীক্ষা করুন।'),
+    'quick_menu_missing': ('দ্রুত মেনু বাটন পাওয়া যায়নি', 'দ্রুত নেভিগেশনের সুবিধা ব্যবহার করা যাবে না।', 'হোমপেজের #quickMenuToggle ও #quickPanel পরীক্ষা করুন।'),
+    'button_function_failed': ('একটি বাটন প্রত্যাশামতো কাজ করেনি', 'সংশ্লিষ্ট মেনু বা নিয়ন্ত্রণ ব্যবহার করা কঠিন হতে পারে।', 'বাটনের click handler, aria-expanded এবং সংশ্লিষ্ট panel পরীক্ষা করুন।'),
+    'division_filter_missing': ('বিভাগের বাটন পাওয়া যায়নি', 'ব্যবহারকারীরা বিভাগ অনুযায়ী চাকরি খুঁজতে পারবেন না।', 'বিভাগ তালিকার HTML এবং data-division মান পরীক্ষা করুন।'),
+    'division_filter_failed': ('বিভাগভিত্তিক ফিল্টার কাজ করছে না', 'ব্যবহারকারী ভুল বা অন্য বিভাগের চাকরি দেখতে পারেন।', 'বিভাগ নির্বাচন, চাকরির ডেটা এবং ফিল্টার ফাংশন পরীক্ষা করুন।'),
+    'mobile_functional_test_failed': ('মোবাইল কার্যকরী পরীক্ষা সম্পন্ন হয়নি', 'মোবাইলের কিছু সুবিধা যাচাই করা যায়নি।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে পরীক্ষার পরিবেশ বা পেজের ত্রুটি পরীক্ষা করুন।'),
+    'monitor_execution_failed': ('স্বয়ংক্রিয় পরীক্ষা চালানো যায়নি', 'আজকের ওয়েবসাইটের অবস্থা নিশ্চিত করা যায়নি।', 'GitHub Actions-এর লগে Python/Playwright ইনস্টল বা চালানোর ধাপ পরীক্ষা করুন।'),
+    'monitor_step_failed': ('পরীক্ষার ধাপ ব্যর্থ হয়েছে', 'আজকের পরীক্ষার ফল সম্পূর্ণ নাও হতে পারে।', 'GitHub Actions রান লগ খুলে ব্যর্থ ধাপটি পরীক্ষা করুন。'.replace('。','।')),
+}
+
+def add_bengali_analysis():
+    priority = {'critical': 4, 'high': 3, 'medium': 2, 'low': 1}
+    labels = {'critical': 'জরুরি', 'high': 'উচ্চ', 'medium': 'মাঝারি', 'low': 'কম'}
+    for issue in report['issues']:
+        kind = issue.get('type', '')
+        title, impact, recommendation = ISSUE_GUIDANCE.get(kind, ('অজানা ধরনের সমস্যা', 'ওয়েবসাইটের কিছু অংশ ঠিকমতো কাজ নাও করতে পারে।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে সংশ্লিষ্ট পেজ পরীক্ষা করুন।'))
+        detail = str(issue.get('detail', ''))
+        severity = 'medium'
+        if kind in ('navigation_failed', 'empty_page', 'mobile_homepage_load_failed', 'monitor_execution_failed'):
+            severity = 'critical'
+        elif kind == 'page_http_error':
+            match = re.search(r'\b([45]\d\d)\b', detail)
+            code = int(match.group(1)) if match else 0
+            severity = 'critical' if code >= 500 else 'high'
+        elif kind in ('javascript_runtime_error', 'button_function_failed', 'division_filter_failed', 'mobile_menu_missing', 'quick_menu_missing', 'division_filter_missing', 'mobile_functional_test_failed', 'monitor_step_failed'):
+            severity = 'high'
+        elif kind in ('missing_title', 'sitemap_unavailable'):
+            severity = 'low'
+        issue.update({'title_bn': title, 'severity': severity, 'severity_bn': labels[severity], 'impact_bn': impact, 'recommendation_bn': recommendation})
+    if not report['issues']:
+        report['analysis_bn'] = {'engine': 'rules-v1', 'severity': 'normal', 'severity_bn': 'স্বাভাবিক', 'headline': 'এই পরীক্ষায় কোনো সমস্যা পাওয়া যায়নি।', 'impact': 'পরীক্ষা করা পেজগুলো স্বাভাবিকভাবে খুলেছে এবং নির্বাচিত মোবাইল নিয়ন্ত্রণগুলো কাজ করেছে।', 'next_step': 'নিয়মিত দৈনিক পরীক্ষা চালু রাখুন।'}
+        return
+    highest = max(report['issues'], key=lambda issue: priority[issue['severity']])
+    urgent = sum(1 for issue in report['issues'] if issue['severity'] in ('critical', 'high'))
+    report['analysis_bn'] = {'engine': 'rules-v1', 'severity': highest['severity'], 'severity_bn': highest['severity_bn'], 'headline': f"{len(report['issues'])}টি সমস্যা পাওয়া গেছে; সর্বোচ্চ গুরুত্ব: {highest['severity_bn']}।", 'impact': highest['impact_bn'], 'next_step': highest['recommendation_bn'], 'urgent_count': urgent}
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
@@ -142,14 +186,20 @@ async def main():
 
         await browser.close()
     if report["issues"]: report["status"] = "needs_attention"
+    add_bengali_analysis()
     os.makedirs("monitor-report", exist_ok=True)
     with open("monitor-report/report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
+    analysis = report.get('analysis_bn', {})
     summary = [f"# চাকরির খবর — দৈনিক ওয়েবসাইট পরীক্ষা",
                f"- সময় (UTC): {report['checked_at']}", f"- অবস্থা: {report['status']}",
-               f"- পরীক্ষা করা পেজ: {len(report['pages'])}", f"- পাওয়া সমস্যা: {len(report['issues'])}", ""]
-    for issue in report["issues"]:
-        summary.append(f"- **{issue['type']}** — {issue['url']} — {issue['detail']}")
+               f"- পরীক্ষা করা পেজ: {len(report['pages'])}", f"- পাওয়া সমস্যা: {len(report['issues'])}",
+               f"- বাংলা বিশ্লেষণ: {analysis.get('headline', '')}",
+               f"- পরবর্তী করণীয়: {analysis.get('next_step', '')}", ""]
+    for issue in report['issues']:
+        summary.append(f"- **{issue.get('title_bn', issue['type'])} ({issue.get('severity_bn', 'মাঝারি')})** — {issue['url']} — {issue['detail']}")
+        summary.append(f"  - প্রভাব: {issue.get('impact_bn', '')}")
+        summary.append(f"  - করণীয়: {issue.get('recommendation_bn', '')}")
     with open("monitor-report/report.md", "w", encoding="utf-8") as f:
         f.write("\n".join(summary) + "\n")
     print(json.dumps({"status": report["status"], "pages": len(report["pages"]), "issues": report["issues"]}, ensure_ascii=False))
