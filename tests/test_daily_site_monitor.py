@@ -140,6 +140,20 @@ class DailySiteMonitorTests(unittest.TestCase):
         self.assertEqual(issues[2]["severity"], "low")
         self.assertTrue(all(issue.get("title_bn") and issue.get("impact_bn") and issue.get("recommendation_bn") for issue in issues))
 
+    def test_monitor_classifies_admin_dashboard_mobile_issues_in_bengali(self) -> None:
+        monitor_site.report = {
+            "issues": [
+                {"type": "admin_dashboard_login_missing", "url": "https://chakrir-khobor.pages.dev/site-admin.html", "detail": "login form missing"},
+                {"type": "admin_dashboard_mobile_overflow", "url": "https://chakrir-khobor.pages.dev/site-admin.html", "detail": "scroll width 430"},
+            ]
+        }
+        monitor_site.add_bengali_analysis()
+        issues = monitor_site.report["issues"]
+        self.assertEqual(issues[0]["severity"], "high")
+        self.assertEqual(issues[1]["severity"], "high")
+        self.assertIn("অ্যাডমিন", issues[0]["title_bn"])
+        self.assertTrue(all(issue.get("impact_bn") and issue.get("recommendation_bn") for issue in issues))
+
     def test_monitor_classifies_link_discovery_failure_as_medium_in_bengali(self) -> None:
         monitor_site.report = {
             "issues": [{
