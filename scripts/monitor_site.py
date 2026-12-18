@@ -28,6 +28,9 @@ ISSUE_GUIDANCE = {
     'division_filter_failed': ('বিভাগভিত্তিক ফিল্টার কাজ করছে না', 'ব্যবহারকারী ভুল বা অন্য বিভাগের চাকরি দেখতে পারেন।', 'বিভাগ নির্বাচন, চাকরির ডেটা এবং ফিল্টার ফাংশন পরীক্ষা করুন।'),
     'mobile_functional_test_failed': ('মোবাইল কার্যকরী পরীক্ষা সম্পন্ন হয়নি', 'মোবাইলের কিছু সুবিধা যাচাই করা যায়নি।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে পরীক্ষার পরিবেশ বা পেজের ত্রুটি পরীক্ষা করুন।'),
     'mobile_horizontal_overflow': ('মোবাইল স্ক্রিনে আড়াআড়ি স্ক্রল তৈরি হয়েছে', 'কিছু লেখা বা বাটন স্ক্রিনের বাইরে চলে যেতে পারে।', 'মোবাইল CSS, grid/flex width এবং দীর্ঘ লিংকের wrapping ঠিক করুন।'),
+    'admin_dashboard_unavailable': ('অ্যাডমিন রিপোর্ট পেজ খোলা যায়নি', 'আপনি দৈনিক পরীক্ষা বা ব্যবহারকারীর রিপোর্ট দেখতে পারবেন না।', 'site-admin.html-এর প্রকাশনা, লগইন ফর্ম এবং Supabase module লোড পরীক্ষা করুন।'),
+    'admin_dashboard_login_missing': ('অ্যাডমিন লগইন ফর্ম পাওয়া যায়নি', 'সাইট-মালিক হিসেবে ড্যাশবোর্ডে প্রবেশ করা যাবে না।', 'site-admin.html-এর loginPanel, email/password input এবং loginForm পরীক্ষা করুন।'),
+    'admin_dashboard_mobile_overflow': ('মোবাইল স্ক্রিনে অ্যাডমিন ড্যাশবোর্ড বাইরে বেরিয়েছে', 'রিপোর্ট, নোটিফিকেশন বাটন বা লেখা স্ক্রিনের বাইরে চলে যেতে পারে।', 'site-admin.html-এর row/flex/grid width, min-width এবং text wrapping পরীক্ষা করুন।'),
     'link_discovery_failed': ('পেজের ভেতরের লিংক তালিকা পড়া যায়নি', 'মূল পেজ খুললেও কিছু অভ্যন্তরীণ পেজ স্বয়ংক্রিয়ভাবে তালিকায় নাও আসতে পারে।', 'পেজ স্থির হওয়ার পর লিংক তালিকা আবার পড়ুন; প্রয়োজন হলে পেজের পুনরায় নেভিগেশন পরীক্ষা করুন।'),
     'pwa_manifest_invalid': ('অ্যাপের Manifest ফাইল সঠিক নয়', 'অ্যাপ ইনস্টল বা আইকন দেখাতে সমস্যা হতে পারে।', 'manifest.json-এর JSON, name, start_url, display এবং icons যাচাই করুন।'),
     'pwa_icon_missing': ('অ্যাপের একটি আইকন পাওয়া যায়নি', 'অ্যাপ ইনস্টল বা হোম স্ক্রিনে সঠিক আইকন দেখা নাও যেতে পারে।', 'manifest.json-এ দেওয়া আইকনের ঠিকানা, ফাইল এবং image content-type পরীক্ষা করুন।'),
@@ -50,7 +53,7 @@ def add_bengali_analysis():
             match = re.search(r'\b([45]\d\d)\b', detail)
             code = int(match.group(1)) if match else 0
             severity = 'critical' if code >= 500 else 'high'
-        elif kind in ('javascript_runtime_error', 'button_function_failed', 'division_filter_failed', 'mobile_menu_missing', 'quick_menu_missing', 'division_filter_missing', 'mobile_functional_test_failed', 'mobile_horizontal_overflow', 'service_worker_unavailable', 'monitor_step_failed'):
+        elif kind in ('javascript_runtime_error', 'button_function_failed', 'division_filter_failed', 'mobile_menu_missing', 'quick_menu_missing', 'division_filter_missing', 'mobile_functional_test_failed', 'mobile_horizontal_overflow', 'admin_dashboard_login_missing', 'admin_dashboard_mobile_overflow', 'service_worker_unavailable', 'monitor_step_failed'):
             severity = 'high'
         elif kind in ('missing_title', 'sitemap_unavailable', 'pwa_manifest_invalid'):
             severity = 'low'
@@ -211,6 +214,28 @@ async def main():
             add_issue("mobile_functional_test_failed", BASE + "/", e)
         finally:
             await mobile_page.close()
+
+        # Verify the private owner dashboard's public login shell at common phone width.
+        admin_page = await context.new_page()
+        try:
+            await admin_page.set_viewport_size({"width": 390, "height": 844})
+            admin_response = await admin_page.goto(BASE + "/site-admin.html", wait_until="domcontentloaded", timeout=20000)
+            await admin_page.wait_for_timeout(500)
+            if admin_response is None or admin_response.status >= 400:
+                add_issue("admin_dashboard_unavailable", BASE + "/site-admin.html", admin_response.status if admin_response else "no response")
+            else:
+                form_state = await admin_page.evaluate(
+                    "() => ({title: document.title, form: !!document.querySelector('#loginForm'), email: !!document.querySelector('#email'), password: !!document.querySelector('#password'), panel: !!document.querySelector('#loginPanel')})"
+                )
+                if not form_state["form"] or not form_state["email"] or not form_state["password"] or not form_state["panel"]:
+                    add_issue("admin_dashboard_login_missing", BASE + "/site-admin.html", "অ্যাডমিন লগইন ফর্মের প্রয়োজনীয় অংশ পাওয়া যায়নি")
+                overflow = await admin_page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+                if overflow:
+                    add_issue("admin_dashboard_mobile_overflow", BASE + "/site-admin.html", "390px viewport-এর চেয়ে অ্যাডমিন পেজের document width বেশি")
+        except Exception as error:
+            add_issue("admin_dashboard_unavailable", BASE + "/site-admin.html", error)
+        finally:
+            await admin_page.close()
 
         # Check installability and push/offline entry points without subscribing.
         try:
