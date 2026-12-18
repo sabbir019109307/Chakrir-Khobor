@@ -29,6 +29,7 @@ ISSUE_GUIDANCE = {
     'mobile_functional_test_failed': ('মোবাইল কার্যকরী পরীক্ষা সম্পন্ন হয়নি', 'মোবাইলের কিছু সুবিধা যাচাই করা যায়নি।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে পরীক্ষার পরিবেশ বা পেজের ত্রুটি পরীক্ষা করুন।'),
     'mobile_horizontal_overflow': ('মোবাইল স্ক্রিনে আড়াআড়ি স্ক্রল তৈরি হয়েছে', 'কিছু লেখা বা বাটন স্ক্রিনের বাইরে চলে যেতে পারে।', 'মোবাইল CSS, grid/flex width এবং দীর্ঘ লিংকের wrapping ঠিক করুন।'),
     'pwa_manifest_invalid': ('অ্যাপের Manifest ফাইল সঠিক নয়', 'অ্যাপ ইনস্টল বা আইকন দেখাতে সমস্যা হতে পারে।', 'manifest.json-এর JSON, name, start_url, display এবং icons যাচাই করুন।'),
+    'pwa_icon_missing': ('অ্যাপের একটি আইকন পাওয়া যায়নি', 'অ্যাপ ইনস্টল বা হোম স্ক্রিনে সঠিক আইকন দেখা নাও যেতে পারে।', 'manifest.json-এ দেওয়া আইকনের ঠিকানা, ফাইল এবং image content-type পরীক্ষা করুন।'),
     'service_worker_unavailable': ('অ্যাপের Service Worker পাওয়া যায়নি', 'অফলাইন ক্যাশ ও পুশ নোটিফিকেশন কাজ নাও করতে পারে।', 'sw.js প্রকাশিত আছে কি না এবং JavaScript syntax পরীক্ষা করুন।'),
     'monitor_execution_failed': ('স্বয়ংক্রিয় পরীক্ষা চালানো যায়নি', 'আজকের ওয়েবসাইটের অবস্থা নিশ্চিত করা যায়নি।', 'GitHub Actions-এর লগে Python/Playwright ইনস্টল বা চালানোর ধাপ পরীক্ষা করুন।'),
     'monitor_step_failed': ('পরীক্ষার ধাপ ব্যর্থ হয়েছে', 'আজকের পরীক্ষার ফল সম্পূর্ণ নাও হতে পারে।', 'GitHub Actions রান লগ খুলে ব্যর্থ ধাপটি পরীক্ষা করুন。'.replace('。','।')),
@@ -206,6 +207,22 @@ async def main():
                 manifest = await manifest_response.json()
                 if not manifest.get("name") or not manifest.get("start_url") or not manifest.get("icons"):
                     add_issue("pwa_manifest_invalid", BASE + "/manifest.json", "name, start_url বা icons অনুপস্থিত")
+                for icon in manifest.get("icons", []):
+                    icon_src = icon.get("src") if isinstance(icon, dict) else None
+                    if not icon_src:
+                        add_issue("pwa_icon_missing", BASE + "/manifest.json", "একটি icon entry-তে src অনুপস্থিত")
+                        continue
+                    icon_url = urljoin(BASE + "/", icon_src)
+                    if urlparse(icon_url).netloc != urlparse(BASE).netloc:
+                        add_issue("pwa_icon_missing", icon_url, "Manifest icon অবশ্যই সাইটের নিজস্ব উৎস থেকে আসতে হবে")
+                        continue
+                    try:
+                        icon_response = await context.request.get(icon_url, timeout=10000)
+                        content_type = icon_response.headers.get("content-type", "").lower()
+                        if not icon_response.ok or not content_type.startswith("image/"):
+                            add_issue("pwa_icon_missing", icon_url, f"HTTP {icon_response.status}; content-type={content_type or 'missing'}")
+                    except Exception as icon_error:
+                        add_issue("pwa_icon_missing", icon_url, icon_error)
         except Exception as error:
             add_issue("pwa_manifest_invalid", BASE + "/manifest.json", error)
         try:
