@@ -19,6 +19,12 @@ class SiteDiscoveryTests(unittest.TestCase):
         self.assertIn(f"Sitemap: {SITE}/sitemap.xml", robots)
         self.assertNotRegex(robots, r"(?mi)^Disallow:\s*/\s*$")
 
+    def test_pwa_manifest_includes_raster_any_and_maskable_icons(self):
+        manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))
+        icons = manifest.get("icons", [])
+        self.assertTrue(any(icon.get("src") == "./app-icon-192.png" and icon.get("sizes") == "192x192" and icon.get("purpose") == "any" for icon in icons))
+        self.assertTrue(any(icon.get("src") == "./app-icon-512.png" and icon.get("sizes") == "512x512" and icon.get("purpose") == "any" for icon in icons))
+        self.assertTrue(any(icon.get("src") == "./app-icon-512-maskable.png" and icon.get("sizes") == "512x512" and icon.get("purpose") == "maskable" for icon in icons))
     def test_sitemap_is_valid_xml_and_uses_only_this_site(self):
         sitemap = ET.parse(ROOT / "sitemap.xml")
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
