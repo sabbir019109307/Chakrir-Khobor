@@ -324,7 +324,7 @@ class FrontendContractTests(unittest.TestCase):
         if not node:
             self.skipTest("Node.js is not installed in this test environment")
 
-        files = ["index.html", "candidate.html", "company-jobs.html", "career-guide.html", "about.html", "contact.html", "privacy.html", "terms.html"]
+        files = ["index.html", "candidate.html", "company-jobs.html", "career-guide.html", "about.html", "contact.html", "privacy.html", "terms.html", "admin-reports.html"]
         with tempfile.TemporaryDirectory() as temp_dir:
             for filename in files:
                 html = (ROOT / filename).read_text(encoding="utf-8")
@@ -370,7 +370,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("revoke all on table public.website_reports from public, anon, authenticated", migration)
 
 
-    def test_privacy_policy_discloses_private_website_report_data(self):
+    def test_website_report_admin_requires_owner_metadata_and_private_page(self):\n        page = (ROOT / "admin-reports.html").read_text(encoding="utf-8")\n        function = (ROOT / "supabase/functions/manage-website-reports/index.ts").read_text(encoding="utf-8")\n        self.assertIn('name="robots" content="noindex,nofollow,noarchive"', page)\n        self.assertIn('signInWithPassword', page)\n        self.assertIn('manage-website-reports', page)\n        self.assertIn('user.app_metadata?.site_admin !== true', function)\n        self.assertIn('select("id,report_type,page_url,job_reference,reporter_email,details,status,created_at"', function)\n        self.assertNotIn('ip_hash', function)\n    def test_privacy_policy_discloses_private_website_report_data(self):
         policy = (ROOT / "privacy.html").read_text(encoding="utf-8")
         self.assertIn("ব্যবহারকারীর রিপোর্ট", policy)
         self.assertIn("SHA-256", policy)
