@@ -35,11 +35,11 @@ button.secondary{background:#e9f5ee;color:var(--g);border:1px solid #cce6d6}butt
 <form id="loginForm"><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><label for="email">ইমেইল</label><input id="email" type="email" autocomplete="username" required></div><div><label for="password">পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" required></div></div><div class="row" style="margin-top:12px"><button id="loginBtn" type="submit">লগইন</button></div></form><div id="authStatus" class="status" role="status"></div></section>
 <div id="adminArea" class="hidden">
 <section class="panel"><div class="row" style="justify-content:space-between"><div><h2>নোটিফিকেশন সেটিংস</h2><p class="muted">এই ডিভাইসে একবার অনুমতি দিলে দৈনিক রিপোর্ট বা সমস্যা হলে অ্যাপ নোটিফিকেশন আসবে।</p></div><button id="enablePushBtn" class="secondary" type="button">এই ফোনে নোটিফিকেশন চালু করুন</button></div><div id="pushStatus" class="status" role="status"></div></section>
-<section class="panel"><div class="row" style="justify-content:space-between"><div><h2>সর্বশেষ দৈনিক পরীক্ষা</h2><p class="muted" id="lastRun">রিপোর্ট লোড হচ্ছে…</p></div><button id="refreshBtn" class="secondary" type="button">রিফ্রেশ</button></div>
+<section class="panel" id="monitorPanel"><div class="row" style="justify-content:space-between"><div><h2>সর্বশেষ দৈনিক পরীক্ষা</h2><p class="muted" id="lastRun">রিপোর্ট লোড হচ্ছে…</p></div><button id="refreshBtn" class="secondary" type="button">রিফ্রেশ</button></div>
 <div class="grid" style="margin-top:12px"><div class="metric"><strong id="totalRuns">—</strong><span>সংরক্ষিত পরীক্ষা</span></div><div class="metric"><strong id="lastPages">—</strong><span>শেষবার পরীক্ষা করা পেজ</span></div><div class="metric"><strong id="lastIssues">—</strong><span>শেষবার পাওয়া সমস্যা</span></div><div class="metric"><strong id="lastStatus">—</strong><span>শেষ পরীক্ষার অবস্থা</span></div></div>
 <div id="monitorStatus" class="status" role="status"></div><div id="monitorList"></div></section>
 <div class="tabs"><button type="button" class="active" data-tab="monitor">ওয়েবসাইট পরীক্ষা</button><button type="button" data-tab="reports">ব্যবহারকারীর রিপোর্ট</button></div>
-<section class="panel" id="userReportsPanel"><div class="row" style="justify-content:space-between"><div><h2>ব্যবহারকারীর জমা দেওয়া রিপোর্ট</h2><p class="muted">ভুল চাকরির তথ্য, ভাঙা লিংক বা অন্য সমস্যা।</p></div><button id="refreshUserReports" class="secondary" type="button">রিফ্রেশ</button></div>
+<section class="panel hidden" id="userReportsPanel"><div class="row" style="justify-content:space-between"><div><h2>ব্যবহারকারীর জমা দেওয়া রিপোর্ট</h2><p class="muted">ভুল চাকরির তথ্য, ভাঙা লিংক বা অন্য সমস্যা।</p></div><button id="refreshUserReports" class="secondary" type="button">রিফ্রেশ</button></div>
 <div class="row"><select id="reportFilter" aria-label="রিপোর্টের অবস্থা"><option value="all">সব রিপোর্ট</option><option value="pending">নতুন</option><option value="reviewing">যাচাই চলছে</option><option value="resolved">সমাধান হয়েছে</option><option value="dismissed">বাতিল</option></select></div>
 <div id="userReportsStatus" class="status"></div><div id="userReports"></div></section>
 </div></div>
@@ -122,8 +122,8 @@ $('refreshBtn').addEventListener('click',loadMonitor);$('refreshUserReports').ad
 $('reportFilter').addEventListener('change',loadUserReports);$('enablePushBtn').addEventListener('click',enablePush);
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b===btn));
- $('userReportsPanel').classList.toggle('hidden',btn.dataset.tab!=='reports');
+ $('userReportsPanel').classList.toggle('hidden',btn.dataset.tab!=='reports');$('monitorPanel').classList.toggle('hidden',btn.dataset.tab!=='monitor');
 }));
 const {data:{session}}=await db.auth.getSession();if(session?.user)await showAdmin(session.user);
-db.auth.onAuthStateChange((_event,session)=>{if(session?.user&&$('adminArea').classList.contains('hidden'))showAdmin(session.user)});
+
 </script></body></html>
