@@ -358,6 +358,15 @@ class CollectorSafetyTests(unittest.TestCase):
             "https://careers.brac.net/"
         ))
 
+    def test_all_source_outage_fallback_does_not_restore_expired_jobs(self):
+        previous = [
+            {"id": "still-open", "deadline": "2026-12-31"},
+            {"id": "expired", "deadline": "2026-12-18"},
+            {"id": "missing-id", "deadline": "2026-12-31"},
+        ]
+        restored = collect_jobs.current_previous_jobs(previous, date(2026, 12, 19))
+        self.assertEqual(set(restored), {"still-open"})
+
     def test_preserves_previous_private_jobs_until_deadline(self):
         active = {
             "id": "pulsetech-active",
