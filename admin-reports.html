@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b55"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="চাকরির খবর ওয়েবসাইটের ব্যক্তিগত রিপোর্ট ব্যবস্থাপনা।">
+<title>মালিকের রিপোর্ট ড্যাশবোর্ড | চাকরির খবর</title>
+<link rel="icon" href="./brand-icon.svg">
+<style>
+:root{--green:#087b55;--green2:#0c9a6a;--ink:#18352a;--muted:#6d7e74;--line:#e2ece5;--bg:#f3f8f5;--red:#b42318;--amber:#92600c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(1080px,calc(100% - 28px));margin:24px auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+a{color:var(--green);text-decoration:none;font-weight:700}.brand{font-size:19px;color:var(--green)}
+main{margin-top:16px}.hero{background:linear-gradient(120deg,#075b41,#0c9365);color:#fff;border-radius:17px;padding:24px}.hero h1{margin:0 0 4px;font-size:clamp(25px,5vw,34px)}.hero p{margin:0;color:#e0f7e9}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:15px;box-shadow:0 8px 24px #164b3008}
+.panel h2{margin:0 0 13px;font-size:21px}.hint,.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:700;margin:12px 0 5px}input,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cddbd2;border-radius:9px;font:inherit;color:var(--ink);background:#fff}
+button{border:0;border-radius:9px;background:var(--green);color:white;font:inherit;font-weight:700;padding:10px 16px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{background:#eff7f2;color:var(--green);border:1px solid #cfe5d7}.danger{background:#fff0ee;color:#a52c21;border:1px solid #f1d0ca}
+.login-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.login-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+#loginPanel{max-width:520px;margin:16px auto}.status{margin-top:12px;min-height:25px;font-weight:700}.status.error{color:var(--red)}.status.success{color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{border:1px solid var(--line);border-radius:12px;padding:14px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:25px;color:var(--green)}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap}.filter{min-width:190px}
+.report{border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:12px}.report-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.report h3{font-size:17px;margin:4px 0}.pill{display:inline-block;padding:3px 9px;border-radius:30px;background:#edf5ef;color:#216345;font-size:12px;font-weight:800}.pill.pending{background:#fff5df;color:#80540a}.pill.reviewing{background:#eaf2ff;color:#315c9a}.pill.resolved{background:#e8f7ef;color:#087b55}.pill.dismissed{background:#f1f1f1;color:#59645e}
+.details{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7faf8;border-radius:9px;padding:12px;margin:12px 0}.meta{display:grid;gap:4px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}.actions{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:12px}.actions select{width:auto;min-width:155px;min-height:40px}.actions button{padding:8px 13px}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:11px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+[hidden]{display:none!important}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.login-grid{grid-template-columns:1fr}.panel{padding:15px}.wrap{margin:14px auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a class="brand" href="./">চাকরির খবর</a><a href="./">মূল ওয়েবসাইটে ফিরুন ←</a></div>
+<main>
+<section class="hero"><h1>ব্যক্তিগত রিপোর্ট ড্যাশবোর্ড</h1><p>ব্যবহারকারীদের পাঠানো সমস্যা দেখুন, পর্যালোচনা করুন এবং সমাধানের অবস্থা আপডেট করুন।</p></section>
+<section id="loginPanel" class="panel">
+<h2>মালিকের অ্যাকাউন্ট দিয়ে প্রবেশ করুন</h2>
+<p class="hint">এই প্যানেল শুধু অনুমোদিত সাইট-মালিকের অ্যাকাউন্টের জন্য। সাধারণ ব্যবহারকারী এখানে রিপোর্ট দেখতে পারবেন না।</p>
+<form id="loginForm">
+<div class="login-grid">
+<div><label for="email">ইমেইল</label><input id="email" type="email" autocomplete="username" required></div>
+<div><label for="password">পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" required></div>
+</div>
+<div class="login-actions"><button id="loginBtn" type="submit">নিরাপদে প্রবেশ করুন</button><a href="./candidate.html">CV অ্যাকাউন্ট পেজ</a></div>
+</form>
+<div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+</section>
+<section id="dashboard" hidden>
+<div class="panel">
+<div class="toolbar"><div><h2 style="margin:0">রিপোর্টের সারাংশ</h2><div class="muted" id="lastUpdated">—</div></div><div class="actions"><button id="refreshBtn" class="secondary" type="button">↻ রিফ্রেশ</button><button id="logoutBtn" class="danger" type="button">লগআউট</button></div></div>
+<div class="stats" style="margin-top:16px">
+<div class="stat"><small>মোট রিপোর্ট</small><strong id="totalCount">০</strong></div>
+<div class="stat"><small>অপেক্ষমাণ</small><strong id="pendingCount">০</strong></div>
+<div class="stat"><small>পর্যালোচনায়</small><strong id="reviewingCount">০</strong></div>
+<div class="stat"><small>সমাধান হয়েছে</small><strong id="resolvedCount">০</strong></div>
+</div>
+</div>
+<div class="panel">
+<div class="toolbar">
+<div><h2 style="margin:0">ব্যবহারকারীর রিপোর্ট</h2><div class="muted">সর্বশেষ জমা দেওয়া রিপোর্ট আগে দেখানো হয়।</div></div>
+<div class="filter"><label for="statusFilter" style="margin-top:0">অবস্থা অনুযায়ী দেখুন</label><select id="statusFilter"><option value="all">সব রিপোর্ট</option><option value="pending">অপেক্ষমাণ</option><option value="reviewing">পর্যালোচনায়</option><option value="resolved">সমাধান হয়েছে</option><option value="dismissed">বাতিল</option></select></div>
+</div>
+<div id="reports" aria-live="polite"><div class="empty">রিপোর্ট লোড হচ্ছে…</div></div>
+<div class="actions"><button id="moreBtn" class="secondary" type="button" hidden>আরও রিপোর্ট দেখুন</button><span id="pageInfo" class="muted"></span></div>
+</div>
+<div id="dashboardStatus" class="status" role="status" aria-live="polite"></div>
+</section>
+</main>
+<footer>চাকরির খবর · ব্যক্তিগত অ্যাডমিন এলাকা · সার্চ ইঞ্জিনে তালিকাভুক্ত নয়</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
+<script>
+(() => {
+  const SUPABASE_URL = "https://bvheinxardnqafrjkvsf.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_EinzyTp1ud-_CPxRz0KVzg_uCAExLyn";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = id => document.getElementById(id);
+  const state = { offset: 0, count: 0, reports: [], busy: false };
+  const labels = {
+    incorrect_job: "চাকরির বিজ্ঞপ্তিতে ভুল তথ্য",
+    broken_link: "ভাঙা বা ভুল লিংক",
+    filter_issue: "বিভাগ বা জেলা ফিল্টারের সমস্যা",
+    account_cv: "CV, লগইন বা অ্যাকাউন্টের সমস্যা",
+    other: "অন্যান্য"
+  };
+  const statusLabels = { pending: "অপেক্ষমাণ", reviewing: "পর্যালোচনায়", resolved: "সমাধান হয়েছে", dismissed: "বাতিল" };
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch]));
+  }
+  function setStatus(target, message, kind = "") {
+    $(target).textContent = message;
+    $(target).className = "status " + kind;
+  }
+  function dateText(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "তারিখ পাওয়া যায়নি" : date.toLocaleString("bn-BD", { dateStyle:"medium", timeStyle:"short" });
+  }
+  async function invoke(payload) {
+    const { data, error } = await db.functions.invoke("manage-website-reports", { body: payload });
+    if (error) {
+      let message = error.message || "অনুরোধ সম্পন্ন হয়নি।";
+      try { const ctx = error.context; if (ctx && typeof ctx.json === "function") { const body = await ctx.json(); if (body.error) message = body.error; } } catch {}
+      throw new Error(message);
+    }
+    if (data?.error) throw new Error(data.error);
+    return data;
+  }
+  function renderReports(append = false) {
+    const host = $("reports");
+    if (!append) host.innerHTML = "";
+    if (!state.reports.length && !append) {
+      host.innerHTML = '<div class="empty">এই ফিল্টারে কোনো রিপোর্ট পাওয়া যায়নি।</div>';
+      return;
+    }
+    const html = state.reports.slice(append ? state.offset : 0).map(report => {
+      const status = statusLabels[report.status] || report.status;
+      const email = report.reporter_email ? '<a href="mailto:' + encodeURIComponent(report.reporter_email) + '">' + escapeHtml(report.reporter_email) + '</a>' : "যোগাযোগের ইমেইল দেওয়া হয়নি";
+      return '<article class="report" data-id="' + escapeHtml(report.id) + '">' +
+        '<div class="report-head"><div><span class="pill ' + escapeHtml(report.status) + '">' + escapeHtml(status) + '</span><h3>' + escapeHtml(labels[report.report_type] || "অন্যান্য") + '</h3></div><span class="muted">' + escapeHtml(dateText(report.created_at)) + '</span></div>' +
+        '<div class="meta"><span>পেজ: <a href="' + escapeHtml(report.page_url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(report.page_url) + '</a></span>' +
+        (report.job_reference ? '<span>চাকরি: ' + escapeHtml(report.job_reference) + '</span>' : '') +
+        '<span>যোগাযোগ: ' + email + '</span></div>' +
+        '<div class="details">' + escapeHtml(report.details) + '</div>' +
+        '<div class="actions"><label style="margin:0">অবস্থা <select data-status-select>' +
+        Object.entries(statusLabels).map(([value,label]) => '<option value="' + value + '"' + (value === report.status ? ' selected' : '') + '>' + label + '</option>').join('') +
+        '</select></label><button type="button" data-save>অবস্থা সংরক্ষণ</button></div></article>';
+    }).join("");
+    host.insertAdjacentHTML("beforeend", html);
+  }
+  function updateStats(reports, total) {
+    $("totalCount").textContent = Number(total || 0).toLocaleString("bn-BD");
+    $("pendingCount").textContent = reports.filter(x => x.status === "pending").length.toLocaleString("bn-BD");
+    $("reviewingCount").textContent = reports.filter(x => x.status === "reviewing").length.toLocaleString("bn-BD");
+    $("resolvedCount").textContent = reports.filter(x => x.status === "resolved").length.toLocaleString("bn-BD");
+  }
+  async function loadReports(append = false) {
+    if (state.busy) return;
+    state.busy = true;
+    $("refreshBtn").disabled = true;
+    $("moreBtn").disabled = true;
+    if (!append) { state.offset = 0; state.reports = []; $("reports").innerHTML = '<div class="empty">রিপোর্ট লোড হচ্ছে…</div>'; }
+    try {
+      const result = await invoke({ action:"list", status:$("statusFilter").value, offset:state.offset });
+      const incoming = result.reports || [];
+      if (append) state.reports = state.reports.concat(incoming); else state.reports = incoming;
+      state.count = result.count || 0;
+      renderReports(append);
+      updateStats(state.reports, state.count);
+      $("lastUpdated").textContent = "সর্বশেষ আপডেট: " + dateText(new Date().toISOString());
+      state.offset = state.reports.length;
+      $("moreBtn").hidden = state.offset >= state.count;
+      $("pageInfo").textContent = state.count ? state.offset.toLocaleString("bn-BD") + " / " + state.count.toLocaleString("bn-BD") + "টি রিপোর্ট" : "";
+      setStatus("dashboardStatus", "", "");
+    } catch (error) {
+      if (!append) $("reports").innerHTML = '<div class="empty">রিপোর্ট লোড করা যায়নি।</div>';
+      setStatus("dashboardStatus", error.message, "error");
+      if (/not authorised|invalid|sign in/i.test(error.message)) {
+        $("dashboard").hidden = true; $("loginPanel").hidden = false;
+      }
+    } finally {
+      state.busy = false;
+      $("refreshBtn").disabled = false;
+      $("moreBtn").disabled = false;
+    }
+  }
+  async function openDashboard() {
+    const { data } = await db.auth.getSession();
+    if (!data.session) { $("loginPanel").hidden = false; $("dashboard").hidden = true; return; }
+    $("loginPanel").hidden = true; $("dashboard").hidden = false;
+    await loadReports(false);
+  }
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    $("loginBtn").disabled = true;
+    setStatus("loginStatus", "প্রবেশ যাচাই হচ্ছে…");
+    try {
+      const { error } = await db.auth.signInWithPassword({ email:$("email").value.trim(), password:$("password").value });
+      if (error) throw error;
+      $("password").value = "";
+      await openDashboard();
+    } catch (error) {
+      setStatus("loginStatus", error.message || "প্রবেশ করা যায়নি।", "error");
+    } finally { $("loginBtn").disabled = false; }
+  });
+  $("logoutBtn").addEventListener("click", async () => {
+    await db.auth.signOut();
+    $("dashboard").hidden = true; $("loginPanel").hidden = false;
+    setStatus("loginStatus", "আপনি নিরাপদে লগআউট করেছেন।", "success");
+  });
+  $("refreshBtn").addEventListener("click", () => loadReports(false));
+  $("statusFilter").addEventListener("change", () => loadReports(false));
+  $("moreBtn").addEventListener("click", () => loadReports(true));
+  $("reports").addEventListener("click", async event => {
+    const button = event.target.closest("[data-save]");
+    if (!button) return;
+    const card = button.closest("[data-id]");
+    const id = card?.dataset.id;
+    const status = card?.querySelector("[data-status-select]")?.value;
+    if (!id || !status) return;
+    button.disabled = true;
+    try {
+      await invoke({ action:"update", id, status });
+      setStatus("dashboardStatus", "রিপোর্টের অবস্থা সংরক্ষণ হয়েছে।", "success");
+      await loadReports(false);
+    } catch (error) {
+      setStatus("dashboardStatus", error.message, "error");
+    } finally { button.disabled = false; }
+  });
+  openDashboard();
+})();
+</script>
+</body>
+</html>
