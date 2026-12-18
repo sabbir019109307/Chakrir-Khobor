@@ -1483,6 +1483,15 @@ def previous_job_is_current(item: dict, today: date, max_age_days: int = 14) -> 
         return False
 
 
+def current_previous_jobs(previous: list[dict], today: date) -> dict[str, dict]:
+    """Return only still-current previous records during a complete source outage."""
+    return {
+        item["id"]: dict(item)
+        for item in previous
+        if item.get("id") and previous_job_is_current(item, today)
+    }
+
+
 def preserve_unseen_active_private_jobs(
     found: dict[str, dict], previous: list[dict], today: date
 ) -> int:
@@ -2095,7 +2104,7 @@ def main() -> None:
     job_source_errors = [error for error in errors if not error.startswith("BPSC exam/result updates:")]
     if not found and previous and job_source_errors:
         print("WARNING All job sources failed; preserving the previous jobs feed.")
-        found = {item.get("id"): item for item in previous if item.get("id")}
+        found = current_previous_jobs(previous, today)
 
     jobs = []
     for item in found.values():
