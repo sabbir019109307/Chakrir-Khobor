@@ -207,6 +207,10 @@ async def main():
                 manifest = await manifest_response.json()
                 if not manifest.get("name") or not manifest.get("start_url") or not manifest.get("icons"):
                     add_issue("pwa_manifest_invalid", BASE + "/manifest.json", "name, start_url বা icons অনুপস্থিত")
+                start_url = manifest.get("start_url", "")
+                resolved_start_url = urljoin(BASE + "/", start_url) if start_url else ""
+                if not resolved_start_url or urlparse(resolved_start_url).netloc != urlparse(BASE).netloc:
+                    add_issue("pwa_manifest_invalid", BASE + "/manifest.json", "start_url সাইটের নিজস্ব ঠিকানার মধ্যে থাকতে হবে")
                 for icon in manifest.get("icons", []):
                     icon_src = icon.get("src") if isinstance(icon, dict) else None
                     if not icon_src:

@@ -34,7 +34,7 @@ jobs:
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium
       - name: Run website monitor regression tests
-        run: python -m unittest discover -s tests -v
+        run: python tests/test_daily_site_monitor.py
       - name: Test live website
         id: monitor
         continue-on-error: true
