@@ -93,6 +93,15 @@ def main():
                 failures.append(f"tools-language.js:\n{result.stderr.strip()}")
 
     shell = Path("sw.js").read_text(encoding="utf-8") if Path("sw.js").exists() else ""
+    candidate_page = Path("candidate.html").read_text(encoding="utf-8") if Path("candidate.html").exists() else ""
+    expected_bn_schedule = "নতুন চাকরির বিজ্ঞপ্তি প্রতি ৩ ঘণ্টায় সংগ্রহ করা হয় এবং CV-এর সঙ্গে মিল প্রতি ৩০ মিনিটে পরীক্ষা করা হয়"
+    expected_en_schedule = "new job notices are collected every 3 hours, and CV matches are checked every 30 minutes."
+    if expected_bn_schedule not in candidate_page:
+        failures.append("candidate.html: Bengali job collection/CV matching schedule copy is incorrect")
+    if expected_en_schedule not in candidate_page:
+        failures.append("candidate.html: English job collection/CV matching schedule copy is incorrect")
+    if "chakrir-khobor-shell-v76" not in shell:
+        failures.append("sw.js: cache version was not refreshed after the candidate page update")
     for item in REQUIRED_SHELL_FILES:
         if item not in shell:
             failures.append(f"sw.js: {item} is not included in the offline shell cache")
