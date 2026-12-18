@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import threading
 import unittest
 from functools import partial
@@ -10,6 +11,12 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+MONITOR_SPEC = importlib.util.spec_from_file_location("monitor_site", ROOT / "scripts" / "monitor_site.py")
+if MONITOR_SPEC is None or MONITOR_SPEC.loader is None:
+    raise RuntimeError("Could not load scripts/monitor_site.py for tests")
+monitor_site = importlib.util.module_from_spec(MONITOR_SPEC)
+MONITOR_SPEC.loader.exec_module(monitor_site)
 PUBLIC_PAGES = [
     "index.html",
     "career-guide.html",
@@ -100,6 +107,29 @@ class DailySiteMonitorTests(unittest.TestCase):
             self.assertEqual(errors, [], "Homepage JavaScript errors: " + " | ".join(errors))
         finally:
             context.close()
+
+
+    def test_monitor_adds_bengali_severity_impact_and_recommendation(self) -> None:
+        monitor_site.report = {
+            "issues": [{
+                "type": "javascript_runtime_error",
+                "url": "https://chakrir-khobor.pages.dev/",
+                "detail": "ReferenceError: example is not defined",
+            }]
+        }
+        monitor_site.add_bengali_analysis()
+        issue = monitor_site.report["issues"][0]
+        self.assertEqual(issue["severity"], "high")
+        self.assertIn("JavaScript", issue["title_bn"])
+        self.assertTrue(issue["impact_bn"])
+        self.assertTrue(issue["recommendation_bn"])
+        self.assertIn("1টি সমস্যা", monitor_site.report["analysis_bn"]["headline"])
+
+    def test_monitor_reports_normal_when_no_issues_exist(self) -> None:
+        monitor_site.report = {"issues": []}
+        monitor_site.add_bengali_analysis()
+        self.assertEqual(monitor_site.report["analysis_bn"]["severity"], "normal")
+        self.assertIn("কোনো সমস্যা", monitor_site.report["analysis_bn"]["headline"])
 
     def test_report_form_has_required_fields_and_submit_control(self) -> None:
         context = self.browser.new_context(service_workers="block")
