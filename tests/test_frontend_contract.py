@@ -271,6 +271,7 @@ class FrontendContractTests(unittest.TestCase):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("https://chakrir-khobor.pages.dev/about</loc>", sitemap)
         self.assertIn("https://chakrir-khobor.pages.dev/contact</loc>", sitemap)
+        self.assertIn("<loc>https://chakrir-khobor.pages.dev/contact</loc><lastmod>2026-12-19</lastmod>", sitemap)
 
     def test_ads_txt_matches_the_single_homepage_adsense_loader(self):
         ads = (ROOT / "ads.txt").read_text(encoding="utf-8").strip()
