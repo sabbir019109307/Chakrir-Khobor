@@ -420,6 +420,8 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("You do not need to open GitHub", contact)
         self.assertNotIn("GitHub Issue", contact)
         self.assertNotIn("GitHub issue", contact)
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("chakrir-khobor-shell-v75", worker)
 
 
 if __name__ == "__main__":
