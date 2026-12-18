@@ -9,7 +9,8 @@ on:
       - 'sw.js'
       - 'manifest.json'
       - 'sitemap.xml'
-      - 'scripts/validate_pages.py'
+      - 'scripts/**'
+      - '.github/workflows/daily-website-monitor.yml'
       - 'tests/**'
       - '.github/workflows/validate-site.yml'
   workflow_dispatch:
