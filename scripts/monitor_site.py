@@ -27,6 +27,9 @@ ISSUE_GUIDANCE = {
     'division_filter_missing': ('বিভাগের বাটন পাওয়া যায়নি', 'ব্যবহারকারীরা বিভাগ অনুযায়ী চাকরি খুঁজতে পারবেন না।', 'বিভাগ তালিকার HTML এবং data-division মান পরীক্ষা করুন।'),
     'division_filter_failed': ('বিভাগভিত্তিক ফিল্টার কাজ করছে না', 'ব্যবহারকারী ভুল বা অন্য বিভাগের চাকরি দেখতে পারেন।', 'বিভাগ নির্বাচন, চাকরির ডেটা এবং ফিল্টার ফাংশন পরীক্ষা করুন।'),
     'mobile_functional_test_failed': ('মোবাইল কার্যকরী পরীক্ষা সম্পন্ন হয়নি', 'মোবাইলের কিছু সুবিধা যাচাই করা যায়নি।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে পরীক্ষার পরিবেশ বা পেজের ত্রুটি পরীক্ষা করুন।'),
+    'mobile_horizontal_overflow': ('মোবাইল স্ক্রিনে আড়াআড়ি স্ক্রল তৈরি হয়েছে', 'কিছু লেখা বা বাটন স্ক্রিনের বাইরে চলে যেতে পারে।', 'মোবাইল CSS, grid/flex width এবং দীর্ঘ লিংকের wrapping ঠিক করুন।'),
+    'pwa_manifest_invalid': ('অ্যাপের Manifest ফাইল সঠিক নয়', 'অ্যাপ ইনস্টল বা আইকন দেখাতে সমস্যা হতে পারে।', 'manifest.json-এর JSON, name, start_url, display এবং icons যাচাই করুন।'),
+    'service_worker_unavailable': ('অ্যাপের Service Worker পাওয়া যায়নি', 'অফলাইন ক্যাশ ও পুশ নোটিফিকেশন কাজ নাও করতে পারে।', 'sw.js প্রকাশিত আছে কি না এবং JavaScript syntax পরীক্ষা করুন।')
     'monitor_execution_failed': ('স্বয়ংক্রিয় পরীক্ষা চালানো যায়নি', 'আজকের ওয়েবসাইটের অবস্থা নিশ্চিত করা যায়নি।', 'GitHub Actions-এর লগে Python/Playwright ইনস্টল বা চালানোর ধাপ পরীক্ষা করুন।'),
     'monitor_step_failed': ('পরীক্ষার ধাপ ব্যর্থ হয়েছে', 'আজকের পরীক্ষার ফল সম্পূর্ণ নাও হতে পারে।', 'GitHub Actions রান লগ খুলে ব্যর্থ ধাপটি পরীক্ষা করুন。'.replace('。','।')),
 }
@@ -45,9 +48,9 @@ def add_bengali_analysis():
             match = re.search(r'\b([45]\d\d)\b', detail)
             code = int(match.group(1)) if match else 0
             severity = 'critical' if code >= 500 else 'high'
-        elif kind in ('javascript_runtime_error', 'button_function_failed', 'division_filter_failed', 'mobile_menu_missing', 'quick_menu_missing', 'division_filter_missing', 'mobile_functional_test_failed', 'monitor_step_failed'):
+        elif kind in ('javascript_runtime_error', 'button_function_failed', 'division_filter_failed', 'mobile_menu_missing', 'quick_menu_missing', 'division_filter_missing', 'mobile_functional_test_failed', 'mobile_horizontal_overflow', 'service_worker_unavailable', 'monitor_step_failed'):
             severity = 'high'
-        elif kind in ('missing_title', 'sitemap_unavailable'):
+        elif kind in ('missing_title', 'sitemap_unavailable', 'pwa_manifest_invalid'):
             severity = 'low'
         issue.update({'title_bn': title, 'severity': severity, 'severity_bn': labels[severity], 'impact_bn': impact, 'recommendation_bn': recommendation})
     if not report['issues']:
@@ -171,18 +174,47 @@ async def main():
                 else:
                     add_issue("quick_menu_missing", BASE + "/", "দ্রুত মেনু বাটন পাওয়া যায়নি")
 
-                division = mobile_page.locator('[data-division="mymensingh"]')
-                if await division.count() == 1:
-                    await division.click(timeout=7000)
-                    selected = await mobile_page.evaluate("() => ({active: document.querySelector('[data-division=mymensingh]').classList.contains('active'), hidden: document.querySelector('#divisionStatus').hidden, title: document.querySelector('#jobsTitle').innerText})")
-                    if not selected["active"] or selected["hidden"] or "ময়মনসিংহ" not in selected["title"]:
-                        add_issue("division_filter_failed", BASE + "/", "ময়মনসিংহ বিভাগের বাটন সঠিকভাবে ফিল্টার চালু করেনি")
-                else:
-                    add_issue("division_filter_missing", BASE + "/", "ময়মনসিংহ বিভাগের বাটন পাওয়া যায়নি")
+                division_codes = ("dhaka", "chattogram", "rajshahi", "khulna", "barishal", "sylhet", "rangpur", "mymensingh")
+                for code in division_codes:
+                    division = mobile_page.locator(f'[data-division="{code}"]')
+                    if await division.count() != 1:
+                        add_issue("division_filter_missing", BASE + "/", f"{code} বিভাগের বাটন পাওয়া যায়নি")
+                        continue
+                    try:
+                        await division.click(timeout=7000)
+                        selected = await mobile_page.evaluate(
+                            "(code) => { const button = document.querySelector('[data-division=' + code + ']'); const status = document.querySelector('#divisionStatus'); return {active: button?.classList.contains('active'), statusVisible: status ? !status.hidden : false}; }",
+                            code)
+                        if not selected["active"] or not selected["statusVisible"]:
+                            add_issue("division_filter_failed", BASE + "/", f"{code} বিভাগের বাটন ফিল্টার চালু করেনি")
+                    except Exception as error:
+                        add_issue("division_filter_failed", BASE + "/", f"{code}: {error}")
+                overflow = await mobile_page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 2")
+                if overflow:
+                    add_issue("mobile_horizontal_overflow", BASE + "/", "মোবাইল viewport-এর চেয়ে document-এর প্রস্থ বেশি")
         except Exception as e:
             add_issue("mobile_functional_test_failed", BASE + "/", e)
         finally:
             await mobile_page.close()
+
+        # Check installability and push/offline entry points without subscribing.
+        try:
+            manifest_response = await context.request.get(BASE + "/manifest.json", timeout=15000)
+            if not manifest_response.ok:
+                add_issue("pwa_manifest_invalid", BASE + "/manifest.json", f"HTTP {manifest_response.status}")
+            else:
+                manifest = await manifest_response.json()
+                if not manifest.get("name") or not manifest.get("start_url") or not manifest.get("icons"):
+                    add_issue("pwa_manifest_invalid", BASE + "/manifest.json", "name, start_url বা icons অনুপস্থিত")
+        except Exception as error:
+            add_issue("pwa_manifest_invalid", BASE + "/manifest.json", error)
+        try:
+            worker_response = await context.request.get(BASE + "/sw.js", timeout=15000)
+            worker_source = await worker_response.text() if worker_response.ok else ""
+            if not worker_response.ok or "addEventListener('push'" not in worker_source or "addEventListener('notificationclick'" not in worker_source:
+                add_issue("service_worker_unavailable", BASE + "/sw.js", "HTTP error অথবা push/click handler অনুপস্থিত")
+        except Exception as error:
+            add_issue("service_worker_unavailable", BASE + "/sw.js", error)
 
         await browser.close()
     if report["issues"]: report["status"] = "needs_attention"

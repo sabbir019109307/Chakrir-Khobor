@@ -125,6 +125,21 @@ class DailySiteMonitorTests(unittest.TestCase):
         self.assertTrue(issue["recommendation_bn"])
         self.assertIn("1টি সমস্যা", monitor_site.report["analysis_bn"]["headline"])
 
+    def test_monitor_classifies_mobile_and_pwa_issues_in_bengali(self) -> None:
+        monitor_site.report = {
+            "issues": [
+                {"type": "mobile_horizontal_overflow", "url": "https://chakrir-khobor.pages.dev/", "detail": "overflow"},
+                {"type": "service_worker_unavailable", "url": "https://chakrir-khobor.pages.dev/sw.js", "detail": "missing"},
+                {"type": "pwa_manifest_invalid", "url": "https://chakrir-khobor.pages.dev/manifest.json", "detail": "invalid"},
+            ]
+        }
+        monitor_site.add_bengali_analysis()
+        issues = monitor_site.report["issues"]
+        self.assertEqual(issues[0]["severity"], "high")
+        self.assertEqual(issues[1]["severity"], "high")
+        self.assertEqual(issues[2]["severity"], "low")
+        self.assertTrue(all(issue.get("title_bn") and issue.get("impact_bn") and issue.get("recommendation_bn") for issue in issues))
+
     def test_monitor_reports_normal_when_no_issues_exist(self) -> None:
         monitor_site.report = {"issues": []}
         monitor_site.add_bengali_analysis()
