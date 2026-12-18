@@ -28,6 +28,7 @@ ISSUE_GUIDANCE = {
     'division_filter_failed': ('বিভাগভিত্তিক ফিল্টার কাজ করছে না', 'ব্যবহারকারী ভুল বা অন্য বিভাগের চাকরি দেখতে পারেন।', 'বিভাগ নির্বাচন, চাকরির ডেটা এবং ফিল্টার ফাংশন পরীক্ষা করুন।'),
     'mobile_functional_test_failed': ('মোবাইল কার্যকরী পরীক্ষা সম্পন্ন হয়নি', 'মোবাইলের কিছু সুবিধা যাচাই করা যায়নি।', 'রিপোর্টের টেকনিক্যাল বিবরণ দেখে পরীক্ষার পরিবেশ বা পেজের ত্রুটি পরীক্ষা করুন।'),
     'mobile_horizontal_overflow': ('মোবাইল স্ক্রিনে আড়াআড়ি স্ক্রল তৈরি হয়েছে', 'কিছু লেখা বা বাটন স্ক্রিনের বাইরে চলে যেতে পারে।', 'মোবাইল CSS, grid/flex width এবং দীর্ঘ লিংকের wrapping ঠিক করুন।'),
+    'link_discovery_failed': ('পেজের ভেতরের লিংক তালিকা পড়া যায়নি', 'মূল পেজ খুললেও কিছু অভ্যন্তরীণ পেজ স্বয়ংক্রিয়ভাবে তালিকায় নাও আসতে পারে।', 'পেজ স্থির হওয়ার পর লিংক তালিকা আবার পড়ুন; প্রয়োজন হলে পেজের পুনরায় নেভিগেশন পরীক্ষা করুন।'),
     'pwa_manifest_invalid': ('অ্যাপের Manifest ফাইল সঠিক নয়', 'অ্যাপ ইনস্টল বা আইকন দেখাতে সমস্যা হতে পারে।', 'manifest.json-এর JSON, name, start_url, display এবং icons যাচাই করুন।'),
     'pwa_icon_missing': ('অ্যাপের একটি আইকন পাওয়া যায়নি', 'অ্যাপ ইনস্টল বা হোম স্ক্রিনে সঠিক আইকন দেখা নাও যেতে পারে।', 'manifest.json-এ দেওয়া আইকনের ঠিকানা, ফাইল এবং image content-type পরীক্ষা করুন।'),
     'service_worker_unavailable': ('অ্যাপের Service Worker পাওয়া যায়নি', 'অফলাইন ক্যাশ ও পুশ নোটিফিকেশন কাজ নাও করতে পারে।', 'sw.js প্রকাশিত আছে কি না এবং JavaScript syntax পরীক্ষা করুন।'),
@@ -108,12 +109,25 @@ async def main():
                     add_issue("same_origin_resource_error", url, item)
                 # Discover same-site links from homepage and key pages.
                 if len(seen) <= 3:
-                    hrefs = await page.locator("a[href]").evaluate_all("(els) => els.map(a => a.href)")
-                    for href in hrefs:
-                        parsed = urlparse(href)
-                        clean = href.split("#")[0]
-                        if parsed.scheme in ("http", "https") and parsed.netloc == urlparse(BASE).netloc and clean not in seen and clean not in queue:
-                            discovered.append(clean)
+                    hrefs = None
+                    link_error = None
+                    for attempt in range(2):
+                        try:
+                            await page.wait_for_load_state("domcontentloaded", timeout=5000)
+                            hrefs = await page.locator("a[href]").evaluate_all("(els) => els.map(a => a.href)")
+                            break
+                        except Exception as error:
+                            link_error = error
+                            if attempt == 0:
+                                await page.wait_for_timeout(400)
+                    if hrefs is None:
+                        add_issue("link_discovery_failed", url, link_error or "লিংক তালিকা পাওয়া যায়নি")
+                    else:
+                        for href in hrefs:
+                            parsed = urlparse(href)
+                            clean = href.split("#")[0]
+                            if parsed.scheme in ("http", "https") and parsed.netloc == urlparse(BASE).netloc and clean not in seen and clean not in queue:
+                                discovered.append(clean)
                 report["pages"].append({"url": url, "http_status": status, "title": title,
                                         "runtime_errors": len(page_errors), "failed_resources": len(bad_responses)})
             except Exception as e:
