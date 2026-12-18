@@ -425,5 +425,16 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("chakrir-khobor-shell-v75", worker)
 
 
+
+    def test_collector_workflow_does_not_scrape_on_regular_ui_edits(self):
+        workflow = (ROOT / ".github/workflows/collect-jobs.yml").read_text(encoding="utf-8")
+        trigger_paths = workflow.split("    paths:", 1)[1].split("\n  workflow_dispatch:", 1)[0]
+        self.assertIn("'scripts/collect_jobs.py'", trigger_paths)
+        self.assertIn("'tests/**'", trigger_paths)
+        for path in ("'*.html'", "'sw.js'", "'manifest.json'", "'scripts/validate_pages.py'"):
+            self.assertNotIn(path, trigger_paths)
+        self.assertIn('cron: "17 */3 * * *"', workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
