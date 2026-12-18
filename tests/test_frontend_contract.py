@@ -391,5 +391,19 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("Only the site owner can view reports through the restricted admin dashboard.", policy)
         self.assertIn("Last updated: 19 December 2026", policy)
 
+
+    def test_job_reports_stay_inside_the_website_and_prefill_the_report_form(self):
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        report = (ROOT / "report.html").read_text(encoding="utf-8")
+        self.assertIn("const reportUrl='./report.html?type=incorrect_job&page='", homepage)
+        self.assertIn("encodeURIComponent(reportReference)", homepage)
+        self.assertNotIn("github.com/sabbir019109307/Chakrir-Khobor/issues/new", homepage)
+        self.assertIn("const reportParams=new URLSearchParams(location.search)", report)
+        self.assertIn("allowedReportTypes.has(incomingType)", report)
+        self.assertIn("reportParams.get('job')", report)
+        self.assertIn("reportParams.get('page')", report)
+        self.assertIn("submit-website-report", report)
+
+
 if __name__ == "__main__":
     unittest.main()
