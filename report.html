@@ -72,8 +72,13 @@ function setLanguage(lang){
 }
 let language='bn';try{language=localStorage.getItem('chakri-language')==='en'?'en':'bn'}catch{}
 setLanguage(language);$('langBtn').addEventListener('click',()=>setLanguage(document.documentElement.lang==='bn'?'en':'bn'));
+const reportParams=new URLSearchParams(location.search);
+const allowedReportTypes=new Set(['incorrect_job','broken_link','filter_issue','account_cv','other']);
+const incomingType=reportParams.get('type');
+if(allowedReportTypes.has(incomingType))$('reportType').value=incomingType;
+$('jobReference').value=(reportParams.get('job')||'').slice(0,220);
 let defaultPageUrl=APP_ORIGIN+'/';
-try{const candidate=new URL(new URLSearchParams(location.search).get('page')||document.referrer||APP_ORIGIN+'/');if(candidate.origin===APP_ORIGIN)defaultPageUrl=candidate.href}catch{}
+try{const candidate=new URL(reportParams.get('page')||document.referrer||APP_ORIGIN+'/');if(candidate.origin===APP_ORIGIN&&candidate.protocol==='https:')defaultPageUrl=candidate.href}catch{}
 $('pageUrl').value=defaultPageUrl;
 $('reportForm').addEventListener('submit',async event=>{
  event.preventDefault();const status=$('formStatus'),button=$('submitBtn');status.textContent='';
