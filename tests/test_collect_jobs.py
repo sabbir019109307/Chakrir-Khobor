@@ -1,6 +1,6 @@
 import unittest
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime, timezone
 from unittest.mock import patch
 
 from scripts import collect_jobs
@@ -57,6 +57,15 @@ class CollectorSafetyTests(unittest.TestCase):
     def test_bangla_date_and_invalid_date(self):
         self.assertEqual(collect_jobs.parse_date("প্রকাশ: ২০২৬-১২-০৭"), date(2026, 12, 7))
         self.assertIsNone(collect_jobs.parse_date("2026-19-45"))
+
+    def test_collection_date_uses_bangladesh_calendar_not_utc_date(self):
+        before_bangladesh_midnight = datetime(2026, 12, 18, 17, 59, tzinfo=timezone.utc)
+        at_bangladesh_midnight = datetime(2026, 12, 18, 18, 0, tzinfo=timezone.utc)
+        later_that_evening = datetime(2026, 12, 18, 21, 54, tzinfo=timezone.utc)
+
+        self.assertEqual(collect_jobs.bangladesh_today(before_bangladesh_midnight), date(2026, 12, 18))
+        self.assertEqual(collect_jobs.bangladesh_today(at_bangladesh_midnight), date(2026, 12, 19))
+        self.assertEqual(collect_jobs.bangladesh_today(later_that_evening), date(2026, 12, 19))
 
     def test_district_inference_supports_bangla_and_english_without_guessing_division_only(self):
         self.assertEqual(
