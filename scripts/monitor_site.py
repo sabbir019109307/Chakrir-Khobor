@@ -91,6 +91,55 @@ async def main():
             except Exception as e:
                 add_issue("navigation_failed", url, e)
             finally: await page.close()
+        # Functional smoke tests on a narrow mobile viewport. Only reversible UI
+        # controls and a filter are exercised; forms, account and delete actions are never submitted.
+        mobile_page = await context.new_page()
+        try:
+            await mobile_page.set_viewport_size({"width": 390, "height": 844})
+            mobile_response = await mobile_page.goto(BASE + "/", wait_until="domcontentloaded", timeout=30000)
+            await mobile_page.wait_for_timeout(1200)
+            if mobile_response is None or mobile_response.status >= 400:
+                add_issue("mobile_homepage_load_failed", BASE + "/", mobile_response.status if mobile_response else "no response")
+            else:
+                menu = mobile_page.locator("#menuBtn")
+                if await menu.count() != 1:
+                    add_issue("mobile_menu_missing", BASE + "/", "মোবাইল মেনু বাটন পাওয়া যায়নি")
+                else:
+                    await menu.click(timeout=5000)
+                    opened = await mobile_page.evaluate("() => ({expanded: document.querySelector('#menuBtn').getAttribute('aria-expanded'), open: document.querySelector('#navlinks').classList.contains('open')})")
+                    if opened["expanded"] != "true" or not opened["open"]:
+                        add_issue("button_function_failed", BASE + "/", "মোবাইল নেভিগেশন মেনু খুলছে না")
+                    await menu.click(timeout=5000)
+                    closed = await mobile_page.evaluate("() => ({expanded: document.querySelector('#menuBtn').getAttribute('aria-expanded'), open: document.querySelector('#navlinks').classList.contains('open')})")
+                    if closed["expanded"] != "false" or closed["open"]:
+                        add_issue("button_function_failed", BASE + "/", "মোবাইল নেভিগেশন মেনু বন্ধ হচ্ছে না")
+
+                quick = mobile_page.locator("#quickMenuToggle")
+                if await quick.count() == 1:
+                    await quick.click(timeout=5000)
+                    quick_open = await mobile_page.evaluate("() => ({expanded: document.querySelector('#quickMenuToggle').getAttribute('aria-expanded'), hidden: document.querySelector('#quickPanel').hidden})")
+                    if quick_open["expanded"] != "true" or quick_open["hidden"]:
+                        add_issue("button_function_failed", BASE + "/", "দ্রুত মেনু বাটনে তালিকা খুলছে না")
+                    await quick.click(timeout=5000)
+                    quick_closed = await mobile_page.evaluate("() => ({expanded: document.querySelector('#quickMenuToggle').getAttribute('aria-expanded'), hidden: document.querySelector('#quickPanel').hidden})")
+                    if quick_closed["expanded"] != "false" or not quick_closed["hidden"]:
+                        add_issue("button_function_failed", BASE + "/", "দ্রুত মেনু বাটনে তালিকা বন্ধ হচ্ছে না")
+                else:
+                    add_issue("quick_menu_missing", BASE + "/", "দ্রুত মেনু বাটন পাওয়া যায়নি")
+
+                division = mobile_page.locator('[data-division="mymensingh"]')
+                if await division.count() == 1:
+                    await division.click(timeout=7000)
+                    selected = await mobile_page.evaluate("() => ({active: document.querySelector('[data-division=mymensingh]').classList.contains('active'), hidden: document.querySelector('#divisionStatus').hidden, title: document.querySelector('#jobsTitle').innerText})")
+                    if not selected["active"] or selected["hidden"] or "ময়মনসিংহ" not in selected["title"]:
+                        add_issue("division_filter_failed", BASE + "/", "ময়মনসিংহ বিভাগের বাটন সঠিকভাবে ফিল্টার চালু করেনি")
+                else:
+                    add_issue("division_filter_missing", BASE + "/", "ময়মনসিংহ বিভাগের বাটন পাওয়া যায়নি")
+        except Exception as e:
+            add_issue("mobile_functional_test_failed", BASE + "/", e)
+        finally:
+            await mobile_page.close()
+
         await browser.close()
     if report["issues"]: report["status"] = "needs_attention"
     os.makedirs("monitor-report", exist_ok=True)
