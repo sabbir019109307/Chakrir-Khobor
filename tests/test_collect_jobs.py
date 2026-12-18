@@ -362,7 +362,7 @@ class CollectorSafetyTests(unittest.TestCase):
         previous = [
             {"id": "still-open", "deadline": "2026-12-31"},
             {"id": "expired", "deadline": "2026-12-18"},
-            {"id": "missing-id", "deadline": "2026-12-31"},
+            {"deadline": "2026-12-31"},
         ]
         restored = collect_jobs.current_previous_jobs(previous, date(2026, 12, 19))
         self.assertEqual(set(restored), {"still-open"})
