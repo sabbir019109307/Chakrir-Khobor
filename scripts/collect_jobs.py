@@ -536,6 +536,10 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 published = parse_date(published_raw) if published_raw else None
                 if published and published > today:
                     published = None
+                # Teletalk occasionally exposes placeholder dates decades before a live vacancy.
+                # Do not publish an implausible old date as a verified posting date.
+                if published and published < today - timedelta(days=365 * 5):
+                    published = None
                 location_parts = list(dict.fromkeys(
                     clean(str(job.get(k) or ""))
                     for k in (

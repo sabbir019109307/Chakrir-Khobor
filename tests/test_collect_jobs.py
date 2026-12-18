@@ -248,6 +248,35 @@ class CollectorSafetyTests(unittest.TestCase):
         )
 
     @patch("scripts.collect_jobs.requests.get")
+    def test_api_omits_implausibly_old_published_dates_but_keeps_valid_dates(self, mocked_get):
+        mocked_get.return_value = FakeResponse({
+            "govtJobs": [
+                {
+                    "job_primary_id": 15453,
+                    "job_title_bn": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক",
+                    "org_name_bn": "বাংলাদেশ ডাক বিভাগ",
+                    "published_date": "2001-01-30",
+                    "deadline_date": "2026-12-30",
+                    "application_site_url": "https://pmgcc.teletalk.com.bd/",
+                },
+                {
+                    "job_primary_id": 15780,
+                    "job_title_bn": "অফিস সহায়ক",
+                    "org_name_bn": "পুলিশ সুপারের কার্যালয়",
+                    "published_date": "2026-12-17",
+                    "deadline_date": "2027-01-16",
+                    "application_site_url": "https://alljobs.teletalk.com.bd/",
+                },
+            ]
+        })
+        found = {}
+        collect_jobs.collect_api_jobs(found, date(2026, 12, 19))
+
+        self.assertIsNone(found["teletalk-15453"]["published_at"])
+        self.assertEqual(found["teletalk-15453"]["deadline"], "2026-12-30")
+        self.assertEqual(found["teletalk-15780"]["published_at"], "2026-12-17")
+
+    @patch("scripts.collect_jobs.requests.get")
     def test_api_preserves_location_and_prefers_it_over_employer_name(self, mocked_get):
         mocked_get.return_value = FakeResponse({
             "govtJobs": [
