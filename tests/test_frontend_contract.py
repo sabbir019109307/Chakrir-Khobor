@@ -410,5 +410,17 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("submit-website-report", report)
 
 
+
+    def test_public_report_copy_does_not_mention_github(self):
+        report = (ROOT / "report.html").read_text(encoding="utf-8")
+        contact = (ROOT / "contact.html").read_text(encoding="utf-8")
+        self.assertNotIn("রিপোর্ট পাঠাতে GitHub খুলতে হবে না", report)
+        self.assertNotIn("You do not need to open GitHub", report)
+        self.assertNotIn("GitHub-এ যাওয়ার প্রয়োজন নেই", contact)
+        self.assertNotIn("You do not need to open GitHub", contact)
+        self.assertNotIn("GitHub Issue", contact)
+        self.assertNotIn("GitHub issue", contact)
+
+
 if __name__ == "__main__":
     unittest.main()
