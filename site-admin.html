@@ -17,7 +17,7 @@ h1{font-size:clamp(26px,5vw,34px);margin:22px 0 4px;color:var(--g)}h2{font-size:
 button,input,select{font:inherit}input,select{width:100%;padding:11px 12px;border:1px solid #cbdcd1;border-radius:9px;background:white}
 button{border:0;border-radius:9px;padding:10px 14px;font-weight:700;background:var(--g);color:white;cursor:pointer}
 button.secondary{background:#e9f5ee;color:var(--g);border:1px solid #cce6d6}button:disabled{opacity:.55;cursor:wait}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.row input,.row select{flex:1 1 190px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}.row>*{flex:0 1 auto;min-width:0}.row>div{flex:1 1 220px;min-width:0}.row input,.row select{flex:1 1 190px;min-width:0;max-width:100%}
 .status{padding:10px 12px;border-radius:9px;background:#f3f8f5;color:var(--muted);margin:12px 0;white-space:pre-wrap}.status.bad{background:#fff2f0;color:var(--red)}.status.good{background:#edf8f1;color:var(--g)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#e8f1eb;color:var(--ink)}.tabs button.active{background:var(--g);color:white}
 .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.item h3{margin:0 0 5px;font-size:17px}.item p{margin:6px 0;overflow-wrap:anywhere}.item a{color:var(--g);font-weight:700;text-decoration:none}
@@ -72,11 +72,13 @@ function renderMonitor(){
   return '<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(formatDate(r.checked_at))+'</h3>'+badge(r.status)+'</div><p>'+esc(r.summary)+'</p><p class="small">পরীক্ষা #'+esc(r.run_number??r.run_id)+' · '+esc(r.pages_checked)+' পেজ · '+esc(r.issues_count)+' সমস্যা · নোটিফিকেশন: '+esc(r.notification_status)+'</p>'+(r.workflow_url?'<a href="'+esc(r.workflow_url)+'" target="_blank" rel="noopener">পরীক্ষার বিস্তারিত লগ খুলুন ↗</a>':'')+(details?'<details><summary>সমস্যার বিস্তারিত</summary><div class="detail">'+esc(details)+'</div></details>':'<details><summary>পরীক্ষা করা পেজ দেখুন</summary><div class="detail">'+esc(pages||'পেজের তালিকা নেই')+'</div></details>')+'</article>';
  }).join('');
 }
+let monitorLoading=false;
 async function loadMonitor(){
+ if(monitorLoading)return;monitorLoading=true;
  $('refreshBtn').disabled=true;setStatus('monitorStatus','দৈনিক রিপোর্ট লোড হচ্ছে…');
  try{const data=await invoke({action:'monitor_list'});monitorRows=data.monitor_reports||[];renderMonitor();setStatus('monitorStatus',monitorRows.length?'রিপোর্ট সফলভাবে লোড হয়েছে।':'এখনো কোনো পরীক্ষা রিপোর্ট পাওয়া যায়নি।','good')}
  catch(error){setStatus('monitorStatus','রিপোর্ট লোড হয়নি: '+(error.message||String(error)),'bad')}
- finally{$('refreshBtn').disabled=false}
+ finally{$('refreshBtn').disabled=false;monitorLoading=false}
 }
 const reportTypeNames={incorrect_job:'চাকরির তথ্য ভুল',broken_link:'ভাঙা লিংক',filter_issue:'বিভাগ/জেলা ফিল্টার',account_cv:'CV/অ্যাকাউন্ট',other:'অন্যান্য'};
 async function loadUserReports(){
@@ -109,6 +111,8 @@ async function showAdmin(user){
  if(user?.app_metadata?.site_admin!==true){setStatus('authStatus','এই অ্যাকাউন্টে অ্যাডমিন অনুমতি নেই।','bad');await db.auth.signOut();return}
  $('loginPanel').classList.add('hidden');$('adminArea').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');
  await Promise.all([loadMonitor(),loadUserReports()]);
+ if(!window.__siteMonitorRefreshTimer){window.__siteMonitorRefreshTimer=window.setInterval(()=>{if(!document.hidden&&!$('adminArea').classList.contains('hidden'))loadMonitor()},60000)}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('adminArea').classList.contains('hidden'))loadMonitor()});
  try{const reg=await navigator.serviceWorker.getRegistration('./');const sub=await reg?.pushManager.getSubscription();if(sub){$('enablePushBtn').textContent='নোটিফিকেশন চালু আছে';setStatus('pushStatus','এই ডিভাইসটি নোটিফিকেশনের জন্য নিবন্ধিত।','good')}}catch{}
 }
 $('loginForm').addEventListener('submit',async e=>{
