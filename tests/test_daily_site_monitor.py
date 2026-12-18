@@ -140,6 +140,21 @@ class DailySiteMonitorTests(unittest.TestCase):
         self.assertEqual(issues[2]["severity"], "low")
         self.assertTrue(all(issue.get("title_bn") and issue.get("impact_bn") and issue.get("recommendation_bn") for issue in issues))
 
+    def test_monitor_classifies_missing_pwa_icon_in_bengali(self) -> None:
+        monitor_site.report = {
+            "issues": [{
+                "type": "pwa_icon_missing",
+                "url": "https://chakrir-khobor.pages.dev/app-icon-192.png",
+                "detail": "HTTP 404",
+            }]
+        }
+        monitor_site.add_bengali_analysis()
+        issue = monitor_site.report["issues"][0]
+        self.assertEqual(issue["severity"], "medium")
+        self.assertIn("আইকন", issue["title_bn"])
+        self.assertTrue(issue["impact_bn"])
+        self.assertTrue(issue["recommendation_bn"])
+
     def test_monitor_reports_normal_when_no_issues_exist(self) -> None:
         monitor_site.report = {"issues": []}
         monitor_site.add_bengali_analysis()

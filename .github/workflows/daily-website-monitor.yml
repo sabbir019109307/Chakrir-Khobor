@@ -2,6 +2,10 @@ name: Daily website health monitor
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/monitor_site.py'
   schedule:
     # Every day at 01:30 UTC (07:30 Bangladesh / 04:30 Kuwait)
     - cron: "30 1 * * *"
