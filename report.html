@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087b55">
+<meta name="description" content="চাকরির খবর ওয়েবসাইটের ভুল তথ্য, ভাঙা লিংক, ফিল্টার, CV বা অ্যাকাউন্টের সমস্যা সরাসরি রিপোর্ট করুন।">
+<link rel="canonical" href="https://chakrir-khobor.pages.dev/report">
+<link rel="icon" type="image/svg+xml" href="./brand-icon.svg">
+<title>সমস্যা জানান | চাকরির খবর</title>
+<style>
+:root{--green:#087b55;--green2:#0c9a6a;--ink:#17352a;--muted:#63776c;--line:#e0ebe4;--bg:#f3f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(760px,calc(100% - 28px));margin:24px auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+a{color:var(--green);font-weight:700;text-decoration:none}.lang{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--green);padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+main{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,38px)}
+h1{margin:8px 0;color:var(--green);font-size:clamp(28px,5vw,38px);line-height:1.3}.intro{color:#52695d;margin:8px 0 22px}
+.field{margin:16px 0}.field label{display:block;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #cbdcd1;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);font:inherit;min-height:48px}
+textarea{min-height:150px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #087b5525;border-color:var(--green)}
+.hint{font-size:14px;color:var(--muted);margin:5px 0}.privacy{background:#f1f8f3;border:1px solid #dbece0;border-radius:11px;padding:12px 14px;font-size:14px;color:#486354;margin:18px 0}
+.submit{width:100%;border:0;border-radius:11px;background:linear-gradient(120deg,var(--green),var(--green2));color:#fff;font:inherit;font-weight:800;padding:13px 18px;cursor:pointer}
+.submit:disabled{opacity:.65;cursor:wait}.status{min-height:28px;margin:13px 0 0;font-weight:700}.status[data-kind="error"]{color:#b42318}.status[data-kind="success"]{color:var(--green)}
+footer{padding:20px 6px;text-align:center;color:var(--muted);font-size:14px}.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+:focus-visible{outline:3px solid #d89d37;outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><a href="./" data-bn="← মূল ওয়েবসাইটে ফিরুন" data-en="← Back to the main website">← মূল ওয়েবসাইটে ফিরুন</a><button class="lang" id="langBtn" type="button" aria-label="Change language">English</button></div>
+<main>
+<p class="hint" data-bn="চাকরির খবর · ব্যবহারকারীর রিপোর্ট" data-en="Chakrir Khobor · User report">চাকরির খবর · ব্যবহারকারীর রিপোর্ট</p>
+<h1 data-bn="ওয়েবসাইটের সমস্যা জানান" data-en="Report a website problem">ওয়েবসাইটের সমস্যা জানান</h1>
+<p class="intro" data-bn="ভুল চাকরির তথ্য, ভাঙা লিংক, বিভাগভিত্তিক ফিল্টার, CV বা অ্যাকাউন্টের সমস্যা এখানে জমা দিন। রিপোর্ট পাঠাতে GitHub খুলতে হবে না।" data-en="Send us an incorrect vacancy, broken link, division filter, CV or account issue here. You do not need to open GitHub to submit a report.">ভুল চাকরির তথ্য, ভাঙা লিংক, বিভাগভিত্তিক ফিল্টার, CV বা অ্যাকাউন্টের সমস্যা এখানে জমা দিন। রিপোর্ট পাঠাতে GitHub খুলতে হবে না।</p>
+<form id="reportForm">
+<div class="field"><label for="reportType" data-bn="সমস্যার ধরন" data-en="Report category">সমস্যার ধরন</label>
+<select id="reportType" required>
+<option value="incorrect_job" data-bn="চাকরির বিজ্ঞপ্তিতে ভুল তথ্য" data-en="Incorrect job information">চাকরির বিজ্ঞপ্তিতে ভুল তথ্য</option>
+<option value="broken_link" data-bn="ভাঙা বা ভুল লিংক" data-en="Broken or incorrect link">ভাঙা বা ভুল লিংক</option>
+<option value="filter_issue" data-bn="বিভাগ বা জেলা ফিল্টারের সমস্যা" data-en="Division or district filter issue">বিভাগ বা জেলা ফিল্টারের সমস্যা</option>
+<option value="account_cv" data-bn="CV, লগইন বা অ্যাকাউন্টের সমস্যা" data-en="CV, login or account issue">CV, লগইন বা অ্যাকাউন্টের সমস্যা</option>
+<option value="other" data-bn="অন্যান্য" data-en="Other">অন্যান্য</option>
+</select></div>
+<div class="field"><label for="pageUrl" data-bn="সমস্যার পেজের লিংক" data-en="Page URL related to the issue">সমস্যার পেজের লিংক</label>
+<input id="pageUrl" type="url" maxlength="500" required><p class="hint" data-bn="শুধু চাকরির খবর ওয়েবসাইটের লিংক দিন।" data-en="Enter a link from the Chakrir Khobor website only.">শুধু চাকরির খবর ওয়েবসাইটের লিংক দিন।</p></div>
+<div class="field"><label for="jobReference" data-bn="চাকরির শিরোনাম বা Job ID (ঐচ্ছিক)" data-en="Job title or Job ID (optional)">চাকরির শিরোনাম বা Job ID (ঐচ্ছিক)</label>
+<input id="jobReference" type="text" maxlength="220" placeholder="যেমন: অফিস সহায়ক / teletalk-15831"></div>
+<div class="field"><label for="details" data-bn="সমস্যার বিস্তারিত" data-en="Describe the issue">সমস্যার বিস্তারিত</label>
+<textarea id="details" minlength="20" maxlength="3000" required placeholder="কী সমস্যা হচ্ছে এবং কীভাবে দেখা যাচ্ছে তা লিখুন।"></textarea>
+<p class="hint" data-bn="কমপক্ষে ২০ অক্ষর লিখুন। পাসওয়ার্ড বা গোপন তথ্য দেবেন না।" data-en="Write at least 20 characters. Do not include passwords or sensitive information.">কমপক্ষে ২০ অক্ষর লিখুন। পাসওয়ার্ড বা গোপন তথ্য দেবেন না।</p></div>
+<div class="field"><label for="reporterEmail" data-bn="যোগাযোগের ইমেইল (ঐচ্ছিক)" data-en="Contact email (optional)">যোগাযোগের ইমেইল (ঐচ্ছিক)</label>
+<input id="reporterEmail" type="email" maxlength="254" autocomplete="email"></div>
+<div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+<div class="privacy" data-bn="রিপোর্ট যাচাইয়ের জন্য আপনার দেওয়া বিবরণ ও পেজের লিংক সংরক্ষণ করা হবে। ইমেইল দিলে প্রয়োজনে যোগাযোগ করা হবে। আপনার IP ঠিকানা সরাসরি রাখা হয় না; অপব্যবহার ঠেকাতে তার একমুখী হ্যাশ ব্যবহার করা হয়।" data-en="We store the description and page link to review your report. If you provide an email, we may contact you. Your IP address is not stored directly; a one-way hash is used to help prevent abuse.">রিপোর্ট যাচাইয়ের জন্য আপনার দেওয়া বিবরণ ও পেজের লিংক সংরক্ষণ করা হবে। ইমেইল দিলে প্রয়োজনে যোগাযোগ করা হবে। আপনার IP ঠিকানা সরাসরি রাখা হয় না; অপব্যবহার ঠেকাতে তার একমুখী হ্যাশ ব্যবহার করা হয়।</div>
+<button class="submit" id="submitBtn" type="submit" data-bn="রিপোর্ট জমা দিন" data-en="Submit report">রিপোর্ট জমা দিন</button>
+<p class="status" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+</main>
+<footer>চাকরির খবর · <a href="./privacy.html" data-bn="গোপনীয়তা নীতি" data-en="Privacy policy">গোপনীয়তা নীতি</a></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0"></script>
+<script>
+const APP_ORIGIN='https://chakrir-khobor.pages.dev';
+const db=window.supabase.createClient('https://bvheinxardnqafrjkvsf.supabase.co','sb_publishable_EinzyTp1ud-_CPxRz0KVzg_uCAExLyn');
+const $=id=>document.getElementById(id);
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=lang==='en'?el.dataset.en:el.dataset.bn});
+ document.title=lang==='en'?'Report a problem | Chakrir Khobor':'সমস্যা জানান | চাকরির খবর';
+ document.querySelector('meta[name="description"]').content=lang==='en'?'Report incorrect job information, broken links, filter, CV or account issues on Chakrir Khobor.':'চাকরির খবর ওয়েবসাইটের ভুল তথ্য, ভাঙা লিংক, ফিল্টার, CV বা অ্যাকাউন্টের সমস্যা সরাসরি রিপোর্ট করুন।';
+ $('langBtn').textContent=lang==='en'?'বাংলা':'English';
+ try{localStorage.setItem('chakri-language',lang)}catch{}
+}
+let language='bn';try{language=localStorage.getItem('chakri-language')==='en'?'en':'bn'}catch{}
+setLanguage(language);$('langBtn').addEventListener('click',()=>setLanguage(document.documentElement.lang==='bn'?'en':'bn'));
+let defaultPageUrl=APP_ORIGIN+'/';
+try{const candidate=new URL(new URLSearchParams(location.search).get('page')||document.referrer||APP_ORIGIN+'/');if(candidate.origin===APP_ORIGIN)defaultPageUrl=candidate.href}catch{}
+$('pageUrl').value=defaultPageUrl;
+$('reportForm').addEventListener('submit',async event=>{
+ event.preventDefault();const status=$('formStatus'),button=$('submitBtn');status.textContent='';
+ let pageUrl;try{pageUrl=new URL($('pageUrl').value.trim());if(pageUrl.origin!==APP_ORIGIN||pageUrl.protocol!=='https:')throw new Error('invalid origin')}catch{status.dataset.kind='error';status.textContent=document.documentElement.lang==='en'?'Enter a valid Chakrir Khobor page URL.':'চাকরির খবর ওয়েবসাইটের সঠিক লিংক দিন।';return}
+ if(!$('reportForm').reportValidity())return;
+ button.disabled=true;button.textContent=document.documentElement.lang==='en'?'Sending…':'জমা হচ্ছে…';
+ try{
+  const {error}=await db.functions.invoke('submit-website-report',{body:{report_type:$('reportType').value,page_url:pageUrl.href,job_reference:$('jobReference').value.trim(),details:$('details').value.trim(),reporter_email:$('reporterEmail').value.trim(),website:$('website').value}});
+  if(error)throw error;
+  $('reportForm').reset();$('pageUrl').value=defaultPageUrl;status.dataset.kind='success';status.textContent=document.documentElement.lang==='en'?'Your report was submitted successfully. Thank you.':'আপনার রিপোর্ট সফলভাবে জমা হয়েছে। ধন্যবাদ।';
+ }catch(error){console.error('Website report submission failed:',error);status.dataset.kind='error';status.textContent=document.documentElement.lang==='en'?'The report could not be submitted. Please try again later.':'রিপোর্ট জমা দেওয়া যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।'}
+ finally{button.disabled=false;button.textContent=document.documentElement.lang==='en'?'Submit report':'রিপোর্ট জমা দিন'}
+});
+</script>
+</body>
+</html>

@@ -356,5 +356,18 @@ class FrontendContractTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
 
 
+
+    def test_user_reports_are_submitted_inside_the_website(self):
+        contact = (ROOT / "contact.html").read_text(encoding="utf-8")
+        report = (ROOT / "report.html").read_text(encoding="utf-8")
+        function = (ROOT / "supabase/functions/submit-website-report/index.ts").read_text(encoding="utf-8")
+        migration = (ROOT / "supabase/migrations/20261218214818_create_website_reports.sql").read_text(encoding="utf-8").lower()
+        self.assertIn('href="./report.html"', contact)
+        self.assertNotIn("github.com/sabbir019109307/Chakrir-Khobor/issues/new", contact)
+        self.assertIn("submit-website-report", report)
+        self.assertIn("website_reports", function)
+        self.assertIn("alter table public.website_reports enable row level security", migration)
+        self.assertIn("revoke all on table public.website_reports from public, anon, authenticated", migration)
+
 if __name__ == "__main__":
     unittest.main()

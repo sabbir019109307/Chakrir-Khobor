@@ -44,6 +44,7 @@ class SiteDiscoveryTests(unittest.TestCase):
             "/company-jobs": "company-jobs.html",
             "/about": "about.html",
             "/contact": "contact.html",
+            "/report": "report.html",
             "/privacy": "privacy.html",
             "/terms": "terms.html",
             "/cv-builder": "cv-builder.html",
