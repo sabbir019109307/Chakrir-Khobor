@@ -1,0 +1,122 @@
+from __future__ import annotations
+
+import threading
+import unittest
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_PAGES = [
+    "index.html",
+    "career-guide.html",
+    "company-jobs.html",
+    "about.html",
+    "contact.html",
+    "cv-builder.html",
+    "privacy.html",
+    "report.html",
+    "salary-guide.html",
+    "skill-test.html",
+    "terms.html",
+    "candidate.html",
+]
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args) -> None:
+        pass
+
+
+class DailySiteMonitorTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        handler = partial(QuietHandler, directory=str(ROOT))
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.server_thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.server_thread.start()
+        cls.base_url = f"http://127.0.0.1:{cls.server.server_port}"
+        cls.playwright = sync_playwright().start()
+        cls.browser = cls.playwright.chromium.launch(headless=True)
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.browser.close()
+        cls.playwright.stop()
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.server_thread.join(timeout=3)
+
+    def test_all_public_pages_load_without_uncaught_javascript_errors(self) -> None:
+        failures: list[str] = []
+        context = self.browser.new_context(service_workers="block")
+        try:
+            for path in PUBLIC_PAGES:
+                page = context.new_page()
+                page_errors: list[str] = []
+                page.on("pageerror", lambda error, target=page_errors: target.append(str(error)))
+                try:
+                    response = page.goto(f"{self.base_url}/{path}", wait_until="domcontentloaded", timeout=20000)
+                    if response is None or response.status != 200:
+                        failures.append(f"{path}: HTTP {response.status if response else 'no response'}")
+                    title = page.title().strip()
+                    if not title:
+                        failures.append(f"{path}: page title is empty")
+                    page.wait_for_timeout(350)
+                    if page_errors:
+                        failures.append(f"{path}: JavaScript error: {' | '.join(page_errors)}")
+                except Exception as error:
+                    failures.append(f"{path}: could not load: {error}")
+                finally:
+                    page.close()
+        finally:
+            context.close()
+        self.assertEqual(failures, [], "Daily website monitor found problems:\\n" + "\\n".join(failures))
+
+    def test_homepage_menu_and_job_filters_are_interactive(self) -> None:
+        context = self.browser.new_context(service_workers="block")
+        page = context.new_page()
+        page.route("**/rest/v1/**", lambda route: route.abort())
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            response = page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
+            self.assertIsNotNone(response)
+            self.assertEqual(response.status, 200)
+            page.locator("#menuBtn").click()
+            self.assertEqual(page.locator("#menuBtn").get_attribute("aria-expanded"), "true")
+            page.locator("#menuBtn").click()
+            self.assertEqual(page.locator("#menuBtn").get_attribute("aria-expanded"), "false")
+            page.locator("#filterGov").click()
+            self.assertGreater(page.locator("#resultCount").inner_text().strip(), "")
+            page.locator("#filterPrivate").click()
+            self.assertGreater(page.locator("#resultCount").inner_text().strip(), "")
+            page.locator("#filterAll").click()
+            page.locator('[data-division="mymensingh"]').click()
+            self.assertGreater(page.locator("#resultCount").inner_text().strip(), "")
+            self.assertEqual(errors, [], "Homepage JavaScript errors: " + " | ".join(errors))
+        finally:
+            context.close()
+
+    def test_report_form_has_required_fields_and_submit_control(self) -> None:
+        context = self.browser.new_context(service_workers="block")
+        page = context.new_page()
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        try:
+            response = page.goto(f"{self.base_url}/report.html", wait_until="domcontentloaded")
+            self.assertIsNotNone(response)
+            self.assertEqual(response.status, 200)
+            self.assertTrue(page.locator("#reportForm").is_visible())
+            self.assertTrue(page.locator("#reportType").is_visible())
+            self.assertTrue(page.locator("#submitBtn").is_visible())
+            self.assertEqual(errors, [], "Report page JavaScript errors: " + " | ".join(errors))
+        finally:
+            context.close()
+
+
+if __name__ == "__main__":
+    unittest.main()
