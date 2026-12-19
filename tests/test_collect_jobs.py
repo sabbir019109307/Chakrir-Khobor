@@ -247,7 +247,7 @@ class CollectorSafetyTests(unittest.TestCase):
                  if call.kwargs["params"]["searchKeyword"] == "Mymensingh"),
         )
 
-        @patch("scripts/collect_jobs.requests.get")
+    @patch("scripts/collect_jobs.requests.get")
     def test_api_keeps_district_results_when_default_search_fails(self, mocked_get):
         def fake_get(url, params, **kwargs):
             keyword = params["searchKeyword"]
@@ -276,7 +276,7 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertGreater(diagnostics["successful_searches"], 0)
         self.assertTrue(any("default search" in error for error in diagnostics["query_errors"]))
 
-@patch("scripts.collect_jobs.requests.get")
+    @patch("scripts.collect_jobs.requests.get")
     def test_api_omits_implausibly_old_published_dates_but_keeps_valid_dates(self, mocked_get):
         mocked_get.return_value = FakeResponse({
             "govtJobs": [
