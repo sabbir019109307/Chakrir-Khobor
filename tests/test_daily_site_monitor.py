@@ -206,6 +206,25 @@ class DailySiteMonitorTests(unittest.TestCase):
         self.assertIn("উৎসে সমস্যা", monitor_site.report["issues"][0]["title_bn"])
         self.assertEqual(monitor_site.report["issues"][0]["severity"], "medium")
 
+    def test_job_feed_monitor_detects_partial_district_search_errors(self) -> None:
+        findings = monitor_site.inspect_job_feed(
+            {
+                "updated_at": "2026-12-20T00:00:00+00:00",
+                "count": 1,
+                "jobs": [{"id": "job-1", "deadline": "2026-12-31"}],
+                "errors": [],
+                "diagnostics": {
+                    "teletalk_api": {
+                        "successful_searches": 9,
+                        "query_errors": ["(default search): HTTPError: 502"],
+                    }
+                },
+            },
+            now=monitor_site.datetime(2026, 12, 20, 1, 0, tzinfo=monitor_site.timezone.utc),
+        )
+        self.assertEqual([item["type"] for item in findings], ["job_feed_source_error"])
+        self.assertIn("teletalk_api", findings[0]["detail"])
+
     def test_job_feed_monitor_detects_count_duplicates_and_expired_jobs(self) -> None:
         findings = monitor_site.inspect_job_feed(
             {
