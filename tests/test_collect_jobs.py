@@ -416,6 +416,53 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(count, 1)
         self.assertEqual(set(found), {"pulsetech-active"})
 
+    def test_preserves_active_teletalk_government_jobs_during_feed_outage(self):
+        active = {
+            "id": "teletalk-active",
+            "category": "government",
+            "deadline": "2026-12-31",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://acc.teletalk.com.bd/acc_2026/",
+        }
+        expired = {
+            "id": "teletalk-expired",
+            "category": "government",
+            "deadline": "2026-12-19",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://acc.teletalk.com.bd/acc_2026/",
+        }
+        old_undated = {
+            "id": "teletalk-old-undated",
+            "category": "government",
+            "collected_at": "2026-12-01T00:00:00+00:00",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://acc.teletalk.com.bd/acc_2026/",
+        }
+        untrusted = {
+            "id": "teletalk-untrusted",
+            "category": "government",
+            "deadline": "2026-12-31",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://teletalk.com.bd.attacker.example/apply",
+        }
+        private = {
+            "id": "private-job",
+            "category": "private",
+            "deadline": "2026-12-31",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://acc.teletalk.com.bd/acc_2026/",
+        }
+        found = {"already-current": {"id": "already-current"}}
+
+        count = collect_jobs.preserve_unseen_active_teletalk_jobs(
+            found,
+            [active, expired, old_undated, untrusted, private],
+            date(2026, 12, 20),
+        )
+
+        self.assertEqual(count, 1)
+        self.assertEqual(set(found), {"already-current", "teletalk-active"})
+
     def test_preserves_undated_private_jobs_only_for_limited_time(self):
         recent = {
             "id": "recent-undated",
