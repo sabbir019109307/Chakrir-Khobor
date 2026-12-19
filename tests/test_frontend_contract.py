@@ -374,6 +374,15 @@ class FrontendContractTests(unittest.TestCase):
         self.assertIn("revoke all on table public.website_reports from public, anon, authenticated", migration)
 
 
+    def test_admin_dashboard_marks_fixed_reports_as_resolved_in_bengali(self):
+        page = (ROOT / "site-admin.html").read_text(encoding="utf-8")
+        self.assertIn("function monitorIssueResolution", page)
+        self.assertIn("label:'সমাধান হয়েছে'", page)
+        self.assertIn("label:'এখনও সমস্যা আছে'", page)
+        self.assertIn("resolved:'সমাধান হয়েছে'", page)
+        self.assertIn("statusClasses={pending:'warn',reviewing:'info',resolved:'resolved'", page)
+        self.assertIn("সমাধান হলে অবস্থা “সমাধান হয়েছে” করুন", page)
+
     def test_website_report_admin_requires_owner_metadata_and_private_page(self):
         page = (ROOT / "admin-reports.html").read_text(encoding="utf-8")
         function = (ROOT / "supabase/functions/manage-website-reports/index.ts").read_text(encoding="utf-8")
