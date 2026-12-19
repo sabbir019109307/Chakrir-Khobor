@@ -98,6 +98,24 @@ class CollectorSafetyTests(unittest.TestCase):
             [],
         )
 
+    def test_explicit_district_location_infers_division_without_guessing(self):
+        self.assertEqual(
+            collect_jobs.infer_districts("Ashashuni, Sathkhira"),
+            ["satkhira"],
+        )
+        self.assertEqual(
+            collect_jobs.infer_division_from_districts(["satkhira"]),
+            "khulna",
+        )
+        self.assertEqual(
+            collect_jobs.infer_division_from_districts(["satkhira", "khulna"]),
+            "khulna",
+        )
+        self.assertIsNone(
+            collect_jobs.infer_division_from_districts(["satkhira", "dhaka"])
+        )
+        self.assertIsNone(collect_jobs.infer_division_from_districts([]))
+
     @patch("scripts.collect_jobs.requests.get")
     def test_api_searches_beyond_default_page_for_mymensingh_and_neighbouring_districts(self, mocked_get):
         default_payload = {"govtJobs": []}
