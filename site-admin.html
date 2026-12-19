@@ -68,7 +68,7 @@ function renderMonitor(){
  $('lastStatus').textContent=latest.status==='ok'?'ঠিক আছে':latest.status==='needs_attention'?'সমস্যা':'ব্যর্থ';
  $('monitorList').innerHTML=rows.map(r=>{
   const analysis=r.report?.analysis_bn;
-  const aiLabel=analysis?.ai_status==='active'?'AI বিশ্লেষণ চালু':analysis?.ai_status==='needs_api_key'?'AI API Key যোগ করা বাকি':'AI সাময়িকভাবে পাওয়া যায়নি';
+  const aiLabel=analysis?.ai_status==='free_rules'?'বিনামূল্যের বিশ্লেষণ চালু':analysis?.ai_status==='active'?'AI বিশ্লেষণ চালু':analysis?.ai_status==='needs_api_key'?'AI API Key যোগ করা বাকি':'AI সাময়িকভাবে পাওয়া যায়নি';
   const analysisText=analysis?[aiLabel,analysis.headline,analysis.impact,'করণীয়: '+(analysis.next_step||''),analysis.ai_setup_bn||''].filter(Boolean).join('\n'):'';
   const details=(r.report?.issues||[]).map(x=>'• '+(x.title_bn||x.type||'সমস্যা')+' ('+(x.severity_bn||'')+') — '+(x.url||'')+'\n  '+(x.impact_bn?'প্রভাব: '+x.impact_bn+'\n  ':'')+(x.recommendation_bn?'করণীয়: '+x.recommendation_bn+'\n  ':'')+(x.detail||'')).join('\n');
   const pages=(r.report?.pages||[]).map(p=>'• '+(p.http_status??'—')+' — '+p.url+(p.title?' — '+p.title:'')).join('\n');
