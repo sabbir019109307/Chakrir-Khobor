@@ -416,6 +416,15 @@ class CollectorSafetyTests(unittest.TestCase):
             "https://careers.brac.net/"
         ))
 
+    def test_teletalk_query_errors_trigger_previous_job_preservation(self):
+        self.assertTrue(collect_jobs.teletalk_has_query_errors({
+            "teletalk_api": {"query_errors": ["(default search): HTTPError: 502"]}
+        }))
+        self.assertFalse(collect_jobs.teletalk_has_query_errors({
+            "teletalk_api": {"query_errors": []}
+        }))
+        self.assertFalse(collect_jobs.teletalk_has_query_errors({}))
+
     def test_all_source_outage_fallback_does_not_restore_expired_jobs(self):
         previous = [
             {"id": "still-open", "deadline": "2026-12-31"},
