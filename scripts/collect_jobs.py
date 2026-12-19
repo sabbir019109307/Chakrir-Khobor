@@ -505,13 +505,34 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
         except requests.RequestException as exc:
             return keyword, None, exc
 
-    # Teletalk search is repeated for district coverage. Fetch a small number
-    # concurrently so a slow district endpoint cannot hold the full run for
-    # many minutes. executor.map preserves keyword order for deterministic
-    # merging, while every individual request retains its own timeout.
+    # Probe the default endpoint first. If it and the first district query
+    # both return a server/network failure, the shared API is likely down:
+    # skip the remaining identical endpoint calls and preserve prior jobs.
+    # If a district query succeeds, continue the full district coverage.
     successful_searches = 0
+    prefetched_results = [fetch_search("")]
+    remaining_terms = list(LOCATION_SEARCH_TERMS)
+    skipped_search_terms = 0
+
+    def is_transient_outage(result):
+        error = result[2]
+        if error is None:
+            return False
+        status = getattr(getattr(error, "response", None), "status_code", None)
+        return status in {500, 502, 503, 504} or isinstance(
+            error, (requests.ConnectionError, requests.Timeout)
+        )
+
+    if prefetched_results[0][2] is not None and remaining_terms:
+        first_district = remaining_terms.pop(0)
+        district_probe = fetch_search(first_district)
+        prefetched_results.append(district_probe)
+        if is_transient_outage(prefetched_results[0]) and is_transient_outage(district_probe):
+            skipped_search_terms = len(remaining_terms)
+            remaining_terms = []
+
     with ThreadPoolExecutor(max_workers=6) as pool:
-        search_results = pool.map(fetch_search, search_terms)
+        search_results = prefetched_results + list(pool.map(fetch_search, remaining_terms))
         for keyword, response, request_error in search_results:
             label = keyword or "(default search)"
             if request_error:
@@ -626,12 +647,14 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
         "unique_jobs": total,
         "successful_searches": successful_searches,
         "district_search_terms": list(LOCATION_SEARCH_TERMS),
+        "skipped_search_terms": skipped_search_terms,
         "query_errors": query_errors,
     }
     print(
         f"DEBUG API district searches={len(LOCATION_SEARCH_TERMS)} "
         f"successful_searches={successful_searches} "
-        f"unique_jobs={total} query_errors={len(query_errors)}"
+        f"unique_jobs={total} query_errors={len(query_errors)} "
+        f"skipped_search_terms={skipped_search_terms}"
     )
     if successful_searches == 0:
         details = "; ".join(query_errors[:5]) or "no valid Teletalk API response"
