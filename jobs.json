@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T22:02:04.373019+00:00",
+  "updated_at": "2026-12-19T22:05:33.986611+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
   "count": 191,
@@ -15,13 +15,30 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/senior-officer-content-development-brac-education-programme-3238?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:36.198230+00:00",
+      "collected_at": "2026-12-19T22:06:12.156160+00:00",
       "districts": [
         "dhaka"
       ],
       "district": "dhaka",
       "first_seen": "2026-12-17T18:04:03.474743+00:00",
       "new_until": "2026-12-24T18:04:03.474743+00:00"
+    },
+    {
+      "id": "brac-divisional-manager-brac-education-programme-3237-bulk-false",
+      "title": "Divisional Manager, BRAC Education Programme",
+      "organization": "BRAC",
+      "category": "private",
+      "division": null,
+      "published_at": null,
+      "deadline": "2026-12-27",
+      "source_name": "BRAC Careers (official)",
+      "source_url": "https://careers.brac.net/jobs/divisional-manager-brac-education-programme-3237?bulk=false",
+      "location": "Field Office",
+      "collected_at": "2026-12-19T22:06:12.156293+00:00",
+      "districts": [],
+      "district": null,
+      "first_seen": "2026-12-17T09:57:14.436259+00:00",
+      "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
     {
       "id": "teletalk-15831",
@@ -96,23 +113,6 @@
       "job_code": "15828",
       "vacancy": "04",
       "collected_at": "2026-12-18T22:18:43.720255+00:00",
-      "first_seen": "2026-12-17T09:57:14.436259+00:00",
-      "new_until": "2026-12-24T09:57:14.436259+00:00"
-    },
-    {
-      "id": "brac-divisional-manager-brac-education-programme-3237-bulk-false",
-      "title": "Divisional Manager, BRAC Education Programme",
-      "organization": "BRAC",
-      "category": "private",
-      "division": null,
-      "published_at": null,
-      "deadline": "2026-12-27",
-      "source_name": "BRAC Careers (official)",
-      "source_url": "https://careers.brac.net/jobs/divisional-manager-brac-education-programme-3237?bulk=false",
-      "location": "Field Office",
-      "collected_at": "2026-12-19T22:02:36.198394+00:00",
-      "districts": [],
-      "district": null,
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -533,13 +533,49 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/15-dec-26/head-of-operations-one-pharmacy/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.172423+00:00",
+      "collected_at": "2026-12-19T22:06:13.334362+00:00",
       "districts": [
         "dhaka"
       ],
       "district": "dhaka",
       "first_seen": "2026-12-15T21:55:09.198196+00:00",
       "new_until": "2026-12-22T21:55:09.198196+00:00"
+    },
+    {
+      "id": "brac-etp-operator-brac-dairy-and-food-project-3232-bulk-false",
+      "title": "ETP Operator, BRAC Dairy and Food Project",
+      "organization": "BRAC",
+      "category": "private",
+      "division": "dhaka",
+      "published_at": null,
+      "deadline": "2026-12-31",
+      "source_name": "BRAC Careers (official)",
+      "source_url": "https://careers.brac.net/jobs/etp-operator-brac-dairy-and-food-project-3232?bulk=false",
+      "location": "BDFP Factory, Gazipur Sadar, Gazipur",
+      "collected_at": "2026-12-19T22:06:12.156384+00:00",
+      "districts": [
+        "gazipur"
+      ],
+      "district": "gazipur",
+      "first_seen": "2026-12-15T10:03:14.379949+00:00",
+      "new_until": "2026-12-22T10:03:14.379949+00:00"
+    },
+    {
+      "id": "brac-officer-sales-brac-fisheries-3231-bulk-false",
+      "title": "Officer, Sales (BRAC Fisheries)",
+      "organization": "BRAC",
+      "category": "private",
+      "division": null,
+      "published_at": null,
+      "deadline": "2026-12-31",
+      "source_name": "BRAC Careers (official)",
+      "source_url": "https://careers.brac.net/jobs/officer-sales-brac-fisheries-3231?bulk=false",
+      "location": "Anywhere in Bangladesh",
+      "collected_at": "2026-12-19T22:06:12.156463+00:00",
+      "districts": [],
+      "district": null,
+      "first_seen": "2026-12-15T10:03:14.379949+00:00",
+      "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
     {
       "id": "teletalk-15737",
@@ -559,42 +595,6 @@
       "job_code": "15737",
       "vacancy": "02",
       "collected_at": "2026-12-18T22:18:48.465802+00:00",
-      "first_seen": "2026-12-15T10:03:14.379949+00:00",
-      "new_until": "2026-12-22T10:03:14.379949+00:00"
-    },
-    {
-      "id": "brac-etp-operator-brac-dairy-and-food-project-3232-bulk-false",
-      "title": "ETP Operator, BRAC Dairy and Food Project",
-      "organization": "BRAC",
-      "category": "private",
-      "division": "dhaka",
-      "published_at": null,
-      "deadline": "2026-12-31",
-      "source_name": "BRAC Careers (official)",
-      "source_url": "https://careers.brac.net/jobs/etp-operator-brac-dairy-and-food-project-3232?bulk=false",
-      "location": "BDFP Factory, Gazipur Sadar, Gazipur",
-      "collected_at": "2026-12-19T22:02:36.198522+00:00",
-      "districts": [
-        "gazipur"
-      ],
-      "district": "gazipur",
-      "first_seen": "2026-12-15T10:03:14.379949+00:00",
-      "new_until": "2026-12-22T10:03:14.379949+00:00"
-    },
-    {
-      "id": "brac-officer-sales-brac-fisheries-3231-bulk-false",
-      "title": "Officer, Sales (BRAC Fisheries)",
-      "organization": "BRAC",
-      "category": "private",
-      "division": null,
-      "published_at": null,
-      "deadline": "2026-12-31",
-      "source_name": "BRAC Careers (official)",
-      "source_url": "https://careers.brac.net/jobs/officer-sales-brac-fisheries-3231?bulk=false",
-      "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-19T22:02:36.198633+00:00",
-      "districts": [],
-      "district": null,
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -882,7 +882,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-potato-brac-seed-and-agro-enterprise-3227?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-19T22:02:36.198760+00:00",
+      "collected_at": "2026-12-19T22:06:12.156539+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -899,7 +899,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-pds-brac-seed-and-agro-enterprise-3226?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-19T22:02:36.198888+00:00",
+      "collected_at": "2026-12-19T22:06:12.156612+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -916,7 +916,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-procurement-brac-dairy-and-food-project-3218?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur, Dhaka",
-      "collected_at": "2026-12-19T22:02:36.198994+00:00",
+      "collected_at": "2026-12-19T22:06:12.156687+00:00",
       "districts": [
         "gazipur",
         "dhaka"
@@ -936,7 +936,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/project-operation-manager-rain-for-life-project-climate-and-environmental-innovation-programme-3215?bulk=false",
       "location": "Ashashuni, Sathkhira",
-      "collected_at": "2026-12-19T22:02:36.199094+00:00",
+      "collected_at": "2026-12-19T22:06:12.156760+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
@@ -1016,7 +1016,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/10-dec-26/software-engineer-mid-level/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.172733+00:00",
+      "collected_at": "2026-12-19T22:06:13.334540+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1035,7 +1035,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram",
-      "collected_at": "2026-12-19T22:02:46.255242+00:00",
+      "collected_at": "2026-12-19T22:06:24.515303+00:00",
       "districts": [
         "chattogram"
       ],
@@ -1222,7 +1222,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram, Dhaka",
-      "collected_at": "2026-12-19T22:02:46.253955+00:00",
+      "collected_at": "2026-12-19T22:06:24.514405+00:00",
       "districts": [
         "chattogram",
         "dhaka"
@@ -1452,7 +1452,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.172965+00:00",
+      "collected_at": "2026-12-19T22:06:13.334700+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1471,7 +1471,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.173164+00:00",
+      "collected_at": "2026-12-19T22:06:13.334830+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1490,7 +1490,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-19T22:02:37.173374+00:00",
+      "collected_at": "2026-12-19T22:06:13.334975+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1509,7 +1509,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.173550+00:00",
+      "collected_at": "2026-12-19T22:06:13.335103+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1528,7 +1528,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.173755+00:00",
+      "collected_at": "2026-12-19T22:06:13.335231+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1547,7 +1547,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.173932+00:00",
+      "collected_at": "2026-12-19T22:06:13.335349+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1566,7 +1566,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.174105+00:00",
+      "collected_at": "2026-12-19T22:06:13.335464+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1585,7 +1585,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.174295+00:00",
+      "collected_at": "2026-12-19T22:06:13.335592+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1604,7 +1604,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.174483+00:00",
+      "collected_at": "2026-12-19T22:06:13.335716+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1623,7 +1623,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.174685+00:00",
+      "collected_at": "2026-12-19T22:06:13.335839+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1642,7 +1642,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.174886+00:00",
+      "collected_at": "2026-12-19T22:06:13.335965+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1661,7 +1661,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.175072+00:00",
+      "collected_at": "2026-12-19T22:06:13.336095+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1680,13 +1680,35 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:02:37.175253+00:00",
+      "collected_at": "2026-12-19T22:06:13.336214+00:00",
       "districts": [
         "dhaka"
       ],
       "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
+    },
+    {
+      "id": "esdo-0339806122026120432",
+      "title": "Adolescent Development Specialist",
+      "organization": "Eco-Social Development Organization (ESDO/NGO)",
+      "category": "private",
+      "division": "chattogram",
+      "published_at": "2026-12-06",
+      "deadline": "2026-12-20",
+      "source_name": "ESDO Careers (official)",
+      "source_url": "https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0339806122026120432.pdf",
+      "application_url": "https://datum.bd/ESDO/career/",
+      "application_method": "Online",
+      "location": "Cox`s Bazar (Teknaf, Ukhia)",
+      "vacancy": "1",
+      "collected_at": "2026-12-19T22:06:33.003156+00:00",
+      "districts": [
+        "coxsbazar"
+      ],
+      "district": "coxsbazar",
+      "first_seen": "2026-12-15T10:03:14.379949+00:00",
+      "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
     {
       "id": "teletalk-15637",
@@ -1729,28 +1751,6 @@
       "collected_at": "2026-12-18T22:18:52.512979+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
-    },
-    {
-      "id": "esdo-0339806122026120432",
-      "title": "Adolescent Development Specialist",
-      "organization": "Eco-Social Development Organization (ESDO/NGO)",
-      "category": "private",
-      "division": "chattogram",
-      "published_at": "2026-12-06",
-      "deadline": "2026-12-20",
-      "source_name": "ESDO Careers (official)",
-      "source_url": "https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0339806122026120432.pdf",
-      "application_url": "https://datum.bd/ESDO/career/",
-      "application_method": "Online",
-      "location": "Cox`s Bazar (Teknaf, Ukhia)",
-      "vacancy": "1",
-      "collected_at": "2026-12-19T22:02:54.104710+00:00",
-      "districts": [
-        "coxsbazar"
-      ],
-      "district": "coxsbazar",
-      "first_seen": "2026-12-15T10:03:14.379949+00:00",
-      "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
     {
       "id": "teletalk-15616",
@@ -4089,6 +4089,5 @@
       }
     }
   },
-  "note": "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers, Fakir Group Careers, ANF International Careers and ESDO Careers where available. Always open the original source and verify application status and deadline before applying. Unknown deadlines are not guessed.",
-  "recovery_note": "Teletalk API returned HTTP 502 on the latest collection. Previously verified active Teletalk jobs were restored temporarily; deadlines are still applied. New live collection will replace them when the feed recovers."
+  "note": "Automatically collected from official Teletalk Alljobs, BCC e-Recruitment, BRAC Careers, PulseTech Careers, RSC Careers, Fakir Group Careers, ANF International Careers and ESDO Careers where available. Always open the original source and verify application status and deadline before applying. Unknown deadlines are not guessed."
 }
