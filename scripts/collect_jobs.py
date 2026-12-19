@@ -1494,6 +1494,15 @@ def previous_job_is_current(item: dict, today: date, max_age_days: int = 14) -> 
         return False
 
 
+def teletalk_has_query_errors(diagnostics: dict) -> bool:
+    """Detect partial Teletalk API failures as well as complete endpoint outages."""
+    api_diagnostics = diagnostics.get("teletalk_api") if isinstance(diagnostics, dict) else None
+    if not isinstance(api_diagnostics, dict):
+        return False
+    query_errors = api_diagnostics.get("query_errors")
+    return isinstance(query_errors, list) and bool(query_errors)
+
+
 def current_previous_jobs(previous: list[dict], today: date) -> dict[str, dict]:
     """Return only still-current previous records during a complete source outage."""
     return {
@@ -2137,6 +2146,8 @@ def main() -> None:
         error for error in errors
         if error.startswith(("published jobs API:", "live jobs:", "recruitment notices:"))
     ]
+    if teletalk_has_query_errors(DEBUG_INFO):
+        teletalk_source_errors.append("Teletalk API reported one or more partial search failures.")
     if teletalk_source_errors:
         preserved_teletalk = preserve_unseen_active_teletalk_jobs(found, previous, today)
         if preserved_teletalk:
