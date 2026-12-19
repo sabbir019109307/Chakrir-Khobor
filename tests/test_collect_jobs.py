@@ -247,7 +247,7 @@ class CollectorSafetyTests(unittest.TestCase):
                  if call.kwargs["params"]["searchKeyword"] == "Mymensingh"),
         )
 
-    @patch("scripts/collect_jobs.requests.get")
+    @patch("scripts.collect_jobs.requests.get")
     def test_api_keeps_district_results_when_default_search_fails(self, mocked_get):
         def fake_get(url, params, **kwargs):
             keyword = params["searchKeyword"]
