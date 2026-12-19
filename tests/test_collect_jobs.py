@@ -295,6 +295,26 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertTrue(any("default search" in error for error in diagnostics["query_errors"]))
 
     @patch("scripts.collect_jobs.requests.get")
+    def test_api_stops_repeating_district_queries_when_endpoint_is_down(self, mocked_get):
+        def unavailable(*args, **kwargs):
+            response = collect_jobs.requests.Response()
+            response.status_code = 502
+            raise collect_jobs.requests.HTTPError("502 Bad Gateway", response=response)
+
+        mocked_get.side_effect = unavailable
+        with self.assertRaises(collect_jobs.requests.RequestException):
+            collect_jobs.collect_api_jobs({}, date(2026, 12, 20))
+
+        self.assertEqual(mocked_get.call_count, 2)
+        diagnostics = collect_jobs.DEBUG_INFO["teletalk_api"]
+        self.assertEqual(diagnostics["successful_searches"], 0)
+        self.assertEqual(
+            diagnostics["skipped_search_terms"],
+            len(collect_jobs.LOCATION_SEARCH_TERMS) - 1,
+        )
+        self.assertEqual(len(diagnostics["query_errors"]), 2)
+
+    @patch("scripts.collect_jobs.requests.get")
     def test_api_omits_implausibly_old_published_dates_but_keeps_valid_dates(self, mocked_get):
         mocked_get.return_value = FakeResponse({
             "govtJobs": [
