@@ -2,7 +2,8 @@
 #!/usr/bin/env python3
 """Daily public-site smoke monitor for Chakrir Khobor."""
 import asyncio, json, os, re, sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 from urllib.parse import urljoin, urlparse
 from playwright.async_api import async_playwright
 
@@ -38,7 +39,74 @@ ISSUE_GUIDANCE = {
     'service_worker_unavailable': ('অ্যাপের Service Worker পাওয়া যায়নি', 'অফলাইন ক্যাশ ও পুশ নোটিফিকেশন কাজ নাও করতে পারে।', 'sw.js প্রকাশিত আছে কি না এবং JavaScript syntax পরীক্ষা করুন।'),
     'monitor_execution_failed': ('স্বয়ংক্রিয় পরীক্ষা চালানো যায়নি', 'আজকের ওয়েবসাইটের অবস্থা নিশ্চিত করা যায়নি।', 'GitHub Actions-এর লগে Python/Playwright ইনস্টল বা চালানোর ধাপ পরীক্ষা করুন।'),
     'monitor_step_failed': ('পরীক্ষার ধাপ ব্যর্থ হয়েছে', 'আজকের পরীক্ষার ফল সম্পূর্ণ নাও হতে পারে।', 'GitHub Actions রান লগ খুলে ব্যর্থ ধাপটি পরীক্ষা করুন。'.replace('。','।')),
+
+    'job_feed_unavailable': ('চাকরির তালিকার ডেটা পাওয়া যায়নি', 'ব্যবহারকারীরা নতুন চাকরির বিজ্ঞপ্তি দেখতে নাও পারেন।', 'jobs.json ফাইল, Cloudflare Pages প্রকাশনা এবং চাকরি সংগ্রহের GitHub Actions পরীক্ষা করুন।'),
+    'job_feed_empty': ('চাকরির তালিকা খালি', 'ওয়েবসাইটে কোনো চাকরির বিজ্ঞপ্তি দেখানো নাও হতে পারে।', 'Teletalk ও অন্যান্য অফিসিয়াল উৎসের সংগ্রহ রান এবং jobs.json পরীক্ষা করুন।'),
+    'job_feed_stale': ('চাকরির তালিকার ডেটা পুরোনো', 'সাম্প্রতিক চাকরির বিজ্ঞপ্তি ওয়েবসাইটে যুক্ত হতে দেরি হতে পারে।', 'Collect Bangladesh job notices workflow-এর সর্বশেষ রান ও উৎসের অবস্থা পরীক্ষা করুন।'),
+    'job_feed_source_error': ('চাকরির তথ্যের একটি উৎসে সমস্যা', 'সেই উৎসের নতুন বিজ্ঞপ্তি সাময়িকভাবে সংগ্রহ নাও হতে পারে; সংরক্ষিত সক্রিয় বিজ্ঞপ্তি রাখা হয়েছে কি না যাচাই করুন।', 'রিপোর্টের উৎস-ত্রুটি দেখুন এবং সংশ্লিষ্ট অফিসিয়াল সাইট/Teletalk API আবার সচল হয়েছে কি না পরীক্ষা করুন।'),
+    'job_feed_count_mismatch': ('চাকরির তালিকার মোট সংখ্যায় অমিল', 'কিছু চাকরি গণনায় বা প্রদর্শনে বাদ পড়তে পারে।', 'jobs.json-এর count এবং jobs তালিকার প্রকৃত সংখ্যার মিল পরীক্ষা করুন।'),
+    'job_feed_duplicate_ids': ('একই চাকরির বিজ্ঞপ্তি একাধিকবার এসেছে', 'ব্যবহারকারীরা একই বিজ্ঞপ্তি বারবার দেখতে পারেন।', 'চাকরি সংগ্রাহকের deduplication এবং job ID তৈরির নিয়ম পরীক্ষা করুন।'),
+    'job_feed_expired_jobs': ('মেয়াদ শেষ হওয়া চাকরির বিজ্ঞপ্তি তালিকায় আছে', 'ব্যবহারকারী বন্ধ হয়ে যাওয়া চাকরিতে আবেদন করতে পারেন।', 'চাকরির deadline এবং Bangladesh সময় অনুযায়ী expired filter পরীক্ষা করুন।'),
 }
+
+def inspect_job_feed(payload, now=None):
+    """Return deterministic findings for the published jobs feed."""
+    findings = []
+    feed_url = BASE + "/jobs.json"
+    if not isinstance(payload, dict) or not isinstance(payload.get("jobs"), list):
+        return [{"type": "job_feed_unavailable", "url": feed_url, "detail": "jobs.json-এ বৈধ jobs তালিকা পাওয়া যায়নি"}]
+
+    jobs = payload["jobs"]
+    declared_count = payload.get("count")
+    if type(declared_count) is not int or declared_count != len(jobs):
+        findings.append({"type": "job_feed_count_mismatch", "url": feed_url, "detail": f"count={declared_count!r}; jobs তালিকার সংখ্যা={len(jobs)}"})
+    if not jobs:
+        findings.append({"type": "job_feed_empty", "url": feed_url, "detail": "jobs তালিকায় কোনো বিজ্ঞপ্তি নেই"})
+
+    ids = [str(item.get("id")).strip() for item in jobs if isinstance(item, dict) and item.get("id")]
+    duplicates = sorted({job_id for job_id in ids if ids.count(job_id) > 1})
+    if duplicates:
+        findings.append({"type": "job_feed_duplicate_ids", "url": feed_url, "detail": "ডুপ্লিকেট job ID: " + ", ".join(duplicates[:10])})
+
+    current_time = now or datetime.now(timezone.utc)
+    if current_time.tzinfo is None:
+        current_time = current_time.replace(tzinfo=timezone.utc)
+    bangladesh_today = current_time.astimezone(ZoneInfo("Asia/Dhaka")).date()
+    expired = []
+    for item in jobs:
+        if not isinstance(item, dict):
+            continue
+        raw_deadline = str(item.get("deadline") or "").strip()
+        if not raw_deadline:
+            continue
+        try:
+            deadline = datetime.strptime(raw_deadline[:10], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if deadline < bangladesh_today:
+            expired.append(str(item.get("title") or item.get("id") or "অজানা বিজ্ঞপ্তি"))
+    if expired:
+        findings.append({"type": "job_feed_expired_jobs", "url": feed_url, "detail": f"{len(expired)}টি মেয়াদোত্তীর্ণ বিজ্ঞপ্তি: " + "; ".join(expired[:5])})
+
+    raw_errors = payload.get("errors") or []
+    if isinstance(raw_errors, list):
+        for error in raw_errors[:5]:
+            findings.append({"type": "job_feed_source_error", "url": feed_url, "detail": str(error)[:500]})
+    elif raw_errors:
+        findings.append({"type": "job_feed_source_error", "url": feed_url, "detail": str(raw_errors)[:500]})
+
+    raw_updated = payload.get("updated_at")
+    try:
+        updated = datetime.fromisoformat(str(raw_updated).replace("Z", "+00:00"))
+        if updated.tzinfo is None:
+            updated = updated.replace(tzinfo=timezone.utc)
+        age = current_time.astimezone(timezone.utc) - updated.astimezone(timezone.utc)
+        if age > timedelta(hours=24):
+            findings.append({"type": "job_feed_stale", "url": feed_url, "detail": f"jobs.json সর্বশেষ আপডেট: {updated.isoformat()} (২৪ ঘণ্টার বেশি পুরোনো)"})
+    except (TypeError, ValueError):
+        findings.append({"type": "job_feed_stale", "url": feed_url, "detail": "jobs.json-এর updated_at অনুপস্থিত বা সঠিক তারিখ নয়"})
+    return findings
+
 
 def add_bengali_analysis():
     priority = {'critical': 4, 'high': 3, 'medium': 2, 'low': 1}
@@ -56,6 +124,10 @@ def add_bengali_analysis():
             severity = 'critical' if code >= 500 else 'high'
         elif kind in ('javascript_runtime_error', 'button_function_failed', 'division_filter_failed', 'mobile_menu_missing', 'quick_menu_missing', 'division_filter_missing', 'mobile_functional_test_failed', 'mobile_horizontal_overflow', 'admin_dashboard_login_missing', 'admin_dashboard_mobile_overflow', 'service_worker_unavailable', 'monitor_step_failed'):
             severity = 'high'
+        elif kind in ('job_feed_unavailable', 'job_feed_empty', 'job_feed_count_mismatch', 'job_feed_expired_jobs'):
+            severity = 'critical' if kind == 'job_feed_unavailable' else 'high'
+        elif kind in ('job_feed_stale', 'job_feed_source_error', 'job_feed_duplicate_ids'):
+            severity = 'medium'
         elif kind in ('missing_title', 'sitemap_unavailable', 'pwa_manifest_invalid'):
             severity = 'low'
         issue.update({'title_bn': title, 'severity': severity, 'severity_bn': labels[severity], 'impact_bn': impact, 'recommendation_bn': recommendation})
@@ -276,6 +348,18 @@ async def main():
                 add_issue("service_worker_unavailable", BASE + "/sw.js", "HTTP error অথবা push/click handler অনুপস্থিত")
         except Exception as error:
             add_issue("service_worker_unavailable", BASE + "/sw.js", error)
+
+        # Verify the published job feed as well as the page shell.
+        try:
+            feed_response = await context.request.get(BASE + "/jobs.json", timeout=15000)
+            if not feed_response.ok:
+                add_issue("job_feed_unavailable", BASE + "/jobs.json", f"HTTP {feed_response.status}")
+            else:
+                feed_payload = await feed_response.json()
+                for finding in inspect_job_feed(feed_payload):
+                    add_issue(finding["type"], finding["url"], finding["detail"])
+        except Exception as error:
+            add_issue("job_feed_unavailable", BASE + "/jobs.json", error)
 
         await browser.close()
     if report["issues"]: report["status"] = "needs_attention"
