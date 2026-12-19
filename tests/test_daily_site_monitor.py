@@ -190,6 +190,64 @@ class DailySiteMonitorTests(unittest.TestCase):
         self.assertEqual(monitor_site.report["analysis_bn"]["severity"], "normal")
         self.assertIn("কোনো সমস্যা", monitor_site.report["analysis_bn"]["headline"])
 
+    def test_job_feed_monitor_detects_upstream_teletalk_errors(self) -> None:
+        findings = monitor_site.inspect_job_feed(
+            {
+                "updated_at": "2026-12-20T00:00:00+00:00",
+                "count": 1,
+                "jobs": [{"id": "job-1", "deadline": "2026-12-31", "title": "অফিস সহায়ক"}],
+                "errors": ["published jobs API: HTTPError: 502 Server Error"],
+            },
+            now=monitor_site.datetime(2026, 12, 20, 1, 0, tzinfo=monitor_site.timezone.utc),
+        )
+        self.assertEqual([item["type"] for item in findings], ["job_feed_source_error"])
+        monitor_site.report = {"issues": findings}
+        monitor_site.add_bengali_analysis()
+        self.assertIn("উৎসে সমস্যা", monitor_site.report["issues"][0]["title_bn"])
+        self.assertEqual(monitor_site.report["issues"][0]["severity"], "medium")
+
+    def test_job_feed_monitor_detects_count_duplicates_and_expired_jobs(self) -> None:
+        findings = monitor_site.inspect_job_feed(
+            {
+                "updated_at": "2026-12-20T00:00:00+00:00",
+                "count": 3,
+                "jobs": [
+                    {"id": "same-id", "title": "মেয়াদ শেষ চাকরি", "deadline": "2026-12-19"},
+                    {"id": "same-id", "title": "ডুপ্লিকেট চাকরি", "deadline": "2026-12-31"},
+                ],
+                "errors": [],
+            },
+            now=monitor_site.datetime(2026, 12, 20, 1, 0, tzinfo=monitor_site.timezone.utc),
+        )
+        self.assertEqual(
+            {item["type"] for item in findings},
+            {"job_feed_count_mismatch", "job_feed_duplicate_ids", "job_feed_expired_jobs"},
+        )
+
+    def test_job_feed_monitor_detects_stale_feed(self) -> None:
+        findings = monitor_site.inspect_job_feed(
+            {
+                "updated_at": "2026-12-18T00:00:00+00:00",
+                "count": 1,
+                "jobs": [{"id": "job-1", "deadline": "2026-12-31"}],
+                "errors": [],
+            },
+            now=monitor_site.datetime(2026, 12, 20, 1, 0, tzinfo=monitor_site.timezone.utc),
+        )
+        self.assertIn("job_feed_stale", {item["type"] for item in findings})
+
+    def test_job_feed_monitor_accepts_healthy_feed(self) -> None:
+        findings = monitor_site.inspect_job_feed(
+            {
+                "updated_at": "2026-12-20T00:00:00+00:00",
+                "count": 1,
+                "jobs": [{"id": "job-1", "deadline": "2026-12-31"}],
+                "errors": [],
+            },
+            now=monitor_site.datetime(2026, 12, 20, 1, 0, tzinfo=monitor_site.timezone.utc),
+        )
+        self.assertEqual(findings, [])
+
     def test_report_form_has_required_fields_and_submit_control(self) -> None:
         context = self.browser.new_context(service_workers="block")
         page = context.new_page()
