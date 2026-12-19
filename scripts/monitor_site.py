@@ -88,12 +88,30 @@ def inspect_job_feed(payload, now=None):
     if expired:
         findings.append({"type": "job_feed_expired_jobs", "url": feed_url, "detail": f"{len(expired)}টি মেয়াদোত্তীর্ণ বিজ্ঞপ্তি: " + "; ".join(expired[:5])})
 
+    source_errors = []
     raw_errors = payload.get("errors") or []
     if isinstance(raw_errors, list):
-        for error in raw_errors[:5]:
-            findings.append({"type": "job_feed_source_error", "url": feed_url, "detail": str(error)[:500]})
+        source_errors.extend(str(error) for error in raw_errors[:5])
     elif raw_errors:
-        findings.append({"type": "job_feed_source_error", "url": feed_url, "detail": str(raw_errors)[:500]})
+        source_errors.append(str(raw_errors))
+
+    diagnostics = payload.get("diagnostics")
+    if isinstance(diagnostics, dict):
+        for source_name, diagnostic in diagnostics.items():
+            if not isinstance(diagnostic, dict):
+                continue
+            query_errors = diagnostic.get("query_errors")
+            if isinstance(query_errors, list) and query_errors:
+                sample = "; ".join(str(error) for error in query_errors[:3])
+                source_errors.append(
+                    f"{source_name}: {len(query_errors)}টি অনুসন্ধানে সমস্যা; উদাহরণ: {sample}"
+                )
+    if source_errors:
+        findings.append({
+            "type": "job_feed_source_error",
+            "url": feed_url,
+            "detail": "; ".join(source_errors[:5])[:500],
+        })
 
     raw_updated = payload.get("updated_at")
     try:
