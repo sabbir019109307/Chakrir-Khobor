@@ -21,7 +21,7 @@ button.secondary{background:#e9f5ee;color:var(--g);border:1px solid #cce6d6}butt
 .status{padding:10px 12px;border-radius:9px;background:#f3f8f5;color:var(--muted);margin:12px 0;white-space:pre-wrap}.status.bad{background:#fff2f0;color:var(--red)}.status.good{background:#edf8f1;color:var(--g)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#e8f1eb;color:var(--ink)}.tabs button.active{background:var(--g);color:white}
 .item{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.item h3{margin:0 0 5px;font-size:17px}.item p{margin:6px 0;overflow-wrap:anywhere}.item a{color:var(--g);font-weight:700;text-decoration:none}
-.pill{display:inline-block;border-radius:99px;background:#e9f5ee;color:var(--g);padding:3px 9px;font-size:12px;font-weight:800}.pill.bad{background:#fff0ee;color:var(--red)}.pill.warn{background:#fff7e8;color:var(--amber)}
+.pill{display:inline-block;border-radius:99px;background:#e9f5ee;color:var(--g);padding:3px 9px;font-size:12px;font-weight:800}.pill.bad{background:#fff0ee;color:var(--red)}.pill.warn{background:#fff7e8;color:var(--amber)}.pill.resolved{background:#e8f7ef;color:#087b55}.pill.info{background:#eaf2ff;color:#315c9a}
 .small{font-size:13px;color:var(--muted)}.detail{background:#f8faf8;border-radius:9px;padding:10px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hidden{display:none!important}label{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.wrap{width:calc(100% - 18px)}}
@@ -39,7 +39,7 @@ button.secondary{background:#e9f5ee;color:var(--g);border:1px solid #cce6d6}butt
 <div class="grid" style="margin-top:12px"><div class="metric"><strong id="totalRuns">—</strong><span>সংরক্ষিত পরীক্ষা</span></div><div class="metric"><strong id="lastPages">—</strong><span>শেষবার পরীক্ষা করা পেজ</span></div><div class="metric"><strong id="lastIssues">—</strong><span>শেষবার পাওয়া সমস্যা</span></div><div class="metric"><strong id="lastStatus">—</strong><span>শেষ পরীক্ষার অবস্থা</span></div></div>
 <div id="monitorStatus" class="status" role="status"></div><div id="monitorList"></div></section>
 <div class="tabs"><button type="button" class="active" data-tab="monitor">ওয়েবসাইট পরীক্ষা</button><button type="button" data-tab="reports">ব্যবহারকারীর রিপোর্ট</button></div>
-<section class="panel hidden" id="userReportsPanel"><div class="row" style="justify-content:space-between"><div><h2>ব্যবহারকারীর জমা দেওয়া রিপোর্ট</h2><p class="muted">ভুল চাকরির তথ্য, ভাঙা লিংক বা অন্য সমস্যা।</p></div><button id="refreshUserReports" class="secondary" type="button">রিফ্রেশ</button></div>
+<section class="panel hidden" id="userReportsPanel"><div class="row" style="justify-content:space-between"><div><h2>ব্যবহারকারীর জমা দেওয়া রিপোর্ট</h2><p class="muted">ভুল চাকরির তথ্য, ভাঙা লিংক বা অন্য সমস্যা। কাজ শেষ হলে অবস্থা “সমাধান হয়েছে” করুন—রিপোর্টটি সবুজ চিহ্নে দেখা যাবে।</p></div><button id="refreshUserReports" class="secondary" type="button">রিফ্রেশ</button></div>
 <div class="row"><select id="reportFilter" aria-label="রিপোর্টের অবস্থা"><option value="all">সব রিপোর্ট</option><option value="pending">নতুন</option><option value="reviewing">যাচাই চলছে</option><option value="resolved">সমাধান হয়েছে</option><option value="dismissed">বাতিল</option></select></div>
 <div id="userReportsStatus" class="status"></div><div id="userReports"></div></section>
 </div></div>
@@ -57,8 +57,17 @@ const formatDate=value=>{if(!value)return 'সময় পাওয়া যায়�
 const badge=(status)=>status==='ok'?'<span class="pill">সমস্যা পাওয়া যায়নি</span>':status==='needs_attention'?'<span class="pill bad">সমস্যা পাওয়া গেছে</span>':'<span class="pill warn">পরীক্ষা ব্যর্থ</span>';
 function b64urlToBytes(s){const pad='='.repeat((4-s.length%4)%4);const raw=atob((s+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
 async function invoke(body){const {data,error}=await db.functions.invoke('manage-website-reports',{body});if(error)throw error;return data}
+function issueKey(issue){return String(issue?.type||'')+'|'+String(issue?.url||'').split('#')[0]}
+function monitorIssueResolution(issue,report,latest){
+ if(!latest||latest.checked_at<=report.checked_at)return {label:'সংশোধন বাকি',className:'warn'};
+ const latestIssues=latest.report?.issues||[];
+ if(latestIssues.some(item=>issueKey(item)===issueKey(issue)))return {label:'এখনও সমস্যা আছে',className:'bad'};
+ if(latest.status==='ok'&&Number(latest.issues_count)===0)return {label:'সমাধান হয়েছে',className:'resolved'};
+ const tested=(latest.report?.pages||[]).some(page=>String(page.url||'').split('#')[0]===String(issue.url||'').split('#')[0]);
+ return tested?{label:'সমাধান হয়েছে',className:'resolved'}:{label:'পুনরায় পরীক্ষা বাকি',className:'warn'};
+}
 function renderMonitor(){
- const rows=monitorRows;
+ const rows=[...monitorRows].sort((a,b)=>new Date(b.checked_at)-new Date(a.checked_at));
  $('totalRuns').textContent=rows.length;
  const latest=rows[0];
  if(!latest){$('lastRun').textContent='এখনো কোনো দৈনিক পরীক্ষার রিপোর্ট আসেনি।';$('lastPages').textContent='—';$('lastIssues').textContent='—';$('lastStatus').textContent='অপেক্ষায়';$('monitorList').innerHTML='<p class="muted">প্রথম নির্ধারিত পরীক্ষা শেষ হলে এখানে রিপোর্ট দেখা যাবে।</p>';return}
@@ -69,10 +78,13 @@ function renderMonitor(){
  $('monitorList').innerHTML=rows.map(r=>{
   const analysis=r.report?.analysis_bn;
   const aiLabel=analysis?.ai_status==='free_rules'?'বিনামূল্যের বিশ্লেষণ চালু':analysis?.ai_status==='active'?'AI বিশ্লেষণ চালু':analysis?.ai_status==='needs_api_key'?'AI API Key যোগ করা বাকি':'AI সাময়িকভাবে পাওয়া যায়নি';
-  const analysisText=analysis?[aiLabel,analysis.headline,analysis.impact,'করণীয়: '+(analysis.next_step||''),analysis.ai_setup_bn||''].filter(Boolean).join('\n'):'';
-  const details=(r.report?.issues||[]).map(x=>'• '+(x.title_bn||x.type||'সমস্যা')+' ('+(x.severity_bn||'')+') — '+(x.url||'')+'\n  '+(x.impact_bn?'প্রভাব: '+x.impact_bn+'\n  ':'')+(x.recommendation_bn?'করণীয়: '+x.recommendation_bn+'\n  ':'')+(x.detail||'')).join('\n');
-  const pages=(r.report?.pages||[]).map(p=>'• '+(p.http_status??'—')+' — '+p.url+(p.title?' — '+p.title:'')).join('\n');
-  return '<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(formatDate(r.checked_at))+'</h3>'+badge(r.status)+'</div><p>'+esc(r.summary)+'</p>'+(analysisText?'<div class="detail"><strong>বাংলা বিশ্লেষণ</strong>\n'+esc(analysisText)+'</div>':'')+'<p class="small">পরীক্ষা #'+esc(r.run_number??r.run_id)+' · '+esc(r.pages_checked)+' পেজ · '+esc(r.issues_count)+' সমস্যা · নোটিফিকেশন: '+esc(r.notification_status)+'</p>'+(r.workflow_url?'<a href="'+esc(r.workflow_url)+'" target="_blank" rel="noopener">পরীক্ষার বিস্তারিত লগ খুলুন ↗</a>':'')+(details?'<details><summary>সমস্যার বিস্তারিত</summary><div class="detail">'+esc(details)+'</div></details>':'<details><summary>পরীক্ষা করা পেজ দেখুন</summary><div class="detail">'+esc(pages||'পেজের তালিকা নেই')+'</div></details>')+'</article>';
+  const analysisText=analysis?[aiLabel,analysis.headline,analysis.impact,'করণীয়: '+(analysis.next_step||''),analysis.ai_setup_bn||''].filter(Boolean).join('\\n'):'';
+  const details=(r.report?.issues||[]).map(x=>{
+   const state=monitorIssueResolution(x,r,latest);
+   return '<div class="detail"><div class="row" style="justify-content:space-between"><strong>'+esc(x.title_bn||x.type||'সমস্যা')+'</strong><span class="pill '+state.className+'">'+state.label+'</span></div><p class="small">'+esc(x.severity_bn||'')+' · '+esc(x.url||'')+'</p>'+(x.impact_bn?'<p>প্রভাব: '+esc(x.impact_bn)+'</p>':'')+(x.recommendation_bn?'<p>করণীয়: '+esc(x.recommendation_bn)+'</p>':'')+'<p class="small">'+esc(x.detail||'')+'</p></div>';
+  }).join('');
+  const pages=(r.report?.pages||[]).map(p=>'• '+(p.http_status??'—')+' — '+p.url+(p.title?' — '+p.title:'')).join('\\n');
+  return '<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(formatDate(r.checked_at))+'</h3>'+badge(r.status)+'</div><p>'+esc(r.summary)+'</p>'+(analysisText?'<div class="detail"><strong>বাংলা বিশ্লেষণ</strong>\\n'+esc(analysisText)+'</div>':'')+'<p class="small">পরীক্ষা #'+esc(r.run_number??r.run_id)+' · '+esc(r.pages_checked)+' পেজ · '+esc(r.issues_count)+' সমস্যা · নোটিফিকেশন: '+esc(r.notification_status)+'</p>'+(r.workflow_url?'<a href="'+esc(r.workflow_url)+'" target="_blank" rel="noopener">পরীক্ষার বিস্তারিত লগ খুলুন ↗</a>':'')+(details?'<details open><summary>সমস্যার বিস্তারিত ও সংশোধনের অবস্থা</summary>'+details+'</details>':'<details><summary>পরীক্ষা করা পেজ দেখুন</summary><div class="detail">'+esc(pages||'পেজের তালিকা নেই')+'</div></details>')+'</article>';
  }).join('');
 }
 let monitorLoading=false;
@@ -91,7 +103,9 @@ async function loadUserReports(){
  finally{$('refreshUserReports').disabled=false}
 }
 function renderUserReports(){
- $('userReports').innerHTML=userReports.length?userReports.map(r=>'<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(reportTypeNames[r.report_type]||r.report_type)+'</h3><span class="pill warn">'+esc(r.status)+'</span></div><p>'+esc(r.details)+'</p><p class="small">জমা: '+esc(formatDate(r.created_at))+' · '+esc(r.job_reference||'Job ID দেওয়া হয়নি')+'</p><p><a href="'+esc(r.page_url)+'" target="_blank" rel="noopener">সংশ্লিষ্ট পেজ খুলুন ↗</a>'+(r.reporter_email?' · '+esc(r.reporter_email):'')+'</p><div class="row"><select data-status="'+esc(r.id)+'" aria-label="রিপোর্টের অবস্থা"><option value="pending">নতুন</option><option value="reviewing">যাচাই চলছে</option><option value="resolved">সমাধান হয়েছে</option><option value="dismissed">বাতিল</option></select><button type="button" data-save="'+esc(r.id)+'">অবস্থা সংরক্ষণ</button></div></article>').join(''):'<p class="muted">কোনো রিপোর্ট নেই।</p>';
+ const statusLabels={pending:'নতুন রিপোর্ট',reviewing:'যাচাই চলছে',resolved:'সমাধান হয়েছে',dismissed:'বাতিল'};
+ const statusClasses={pending:'warn',reviewing:'info',resolved:'resolved',dismissed:''};
+ $('userReports').innerHTML=userReports.length?userReports.map(r=>'<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(reportTypeNames[r.report_type]||r.report_type)+'</h3><span class="pill '+(statusClasses[r.status]||'warn')+'">'+esc(statusLabels[r.status]||r.status)+'</span></div><p>'+esc(r.details)+'</p><p class="small">জমা: '+esc(formatDate(r.created_at))+' · '+esc(r.job_reference||'Job ID দেওয়া হয়নি')+'</p><p><a href="'+esc(r.page_url)+'" target="_blank" rel="noopener">সংশ্লিষ্ট পেজ খুলুন ↗</a>'+(r.reporter_email?' · '+esc(r.reporter_email):'')+'</p><div class="row"><select data-status="'+esc(r.id)+'" aria-label="রিপোর্টের অবস্থা"><option value="pending">নতুন</option><option value="reviewing">যাচাই চলছে</option><option value="resolved">সমাধান হয়েছে</option><option value="dismissed">বাতিল</option></select><button type="button" data-save="'+esc(r.id)+'">অবস্থা সংরক্ষণ</button></div></article>').join(''):'<p class="muted">কোনো রিপোর্ট নেই।</p>';
  for(const r of userReports){const sel=$('userReports').querySelector('[data-status="'+r.id+'"]');if(sel)sel.value=r.status}
  $('userReports').querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',async()=>{
   btn.disabled=true;try{const id=btn.dataset.save;const status=$('userReports').querySelector('[data-status="'+id+'"]').value;await invoke({action:'update',id,status});setStatus('userReportsStatus','রিপোর্টের অবস্থা সংরক্ষণ হয়েছে।','good');await loadUserReports()}catch(e){setStatus('userReportsStatus','অবস্থা বদলানো যায়নি: '+(e.message||String(e)),'bad');btn.disabled=false}
