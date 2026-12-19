@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T22:26:12.052659+00:00",
+  "updated_at": "2026-12-19T22:30:39.561066+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
   "count": 191,
@@ -74,13 +74,30 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/senior-officer-content-development-brac-education-programme-3238?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:53.453639+00:00",
+      "collected_at": "2026-12-19T22:31:20.141760+00:00",
       "districts": [
         "dhaka"
       ],
       "district": "dhaka",
       "first_seen": "2026-12-17T18:04:03.474743+00:00",
       "new_until": "2026-12-24T18:04:03.474743+00:00"
+    },
+    {
+      "id": "brac-divisional-manager-brac-education-programme-3237-bulk-false",
+      "title": "Divisional Manager, BRAC Education Programme",
+      "organization": "BRAC",
+      "category": "private",
+      "division": null,
+      "published_at": null,
+      "deadline": "2026-12-27",
+      "source_name": "BRAC Careers (official)",
+      "source_url": "https://careers.brac.net/jobs/divisional-manager-brac-education-programme-3237?bulk=false",
+      "location": "Field Office",
+      "collected_at": "2026-12-19T22:31:20.141955+00:00",
+      "districts": [],
+      "district": null,
+      "first_seen": "2026-12-17T09:57:14.436259+00:00",
+      "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
     {
       "id": "teletalk-15831",
@@ -117,23 +134,6 @@
       "job_code": "15830",
       "vacancy": "30",
       "collected_at": "2026-12-19T22:26:13.537598+00:00",
-      "first_seen": "2026-12-17T09:57:14.436259+00:00",
-      "new_until": "2026-12-24T09:57:14.436259+00:00"
-    },
-    {
-      "id": "brac-divisional-manager-brac-education-programme-3237-bulk-false",
-      "title": "Divisional Manager, BRAC Education Programme",
-      "organization": "BRAC",
-      "category": "private",
-      "division": null,
-      "published_at": null,
-      "deadline": "2026-12-27",
-      "source_name": "BRAC Careers (official)",
-      "source_url": "https://careers.brac.net/jobs/divisional-manager-brac-education-programme-3237?bulk=false",
-      "location": "Field Office",
-      "collected_at": "2026-12-19T22:26:53.453846+00:00",
-      "districts": [],
-      "district": null,
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -554,7 +554,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/15-dec-26/head-of-operations-one-pharmacy/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.579401+00:00",
+      "collected_at": "2026-12-19T22:31:21.234504+00:00",
       "districts": [
         "dhaka"
       ],
@@ -573,7 +573,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/etp-operator-brac-dairy-and-food-project-3232?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur",
-      "collected_at": "2026-12-19T22:26:53.454019+00:00",
+      "collected_at": "2026-12-19T22:31:20.142087+00:00",
       "districts": [
         "gazipur"
       ],
@@ -592,7 +592,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-sales-brac-fisheries-3231?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-19T22:26:53.454203+00:00",
+      "collected_at": "2026-12-19T22:31:20.142205+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
@@ -882,7 +882,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-potato-brac-seed-and-agro-enterprise-3227?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-19T22:26:53.454370+00:00",
+      "collected_at": "2026-12-19T22:31:20.142333+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -899,7 +899,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-pds-brac-seed-and-agro-enterprise-3226?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-19T22:26:53.454525+00:00",
+      "collected_at": "2026-12-19T22:31:20.142442+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -916,7 +916,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-procurement-brac-dairy-and-food-project-3218?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur, Dhaka",
-      "collected_at": "2026-12-19T22:26:53.454686+00:00",
+      "collected_at": "2026-12-19T22:31:20.142545+00:00",
       "districts": [
         "gazipur",
         "dhaka"
@@ -930,15 +930,17 @@
       "title": "Project Operation Manager, Rain for Life Project; Climate and Environmental Innovation Programme",
       "organization": "BRAC",
       "category": "private",
-      "division": null,
+      "division": "khulna",
       "published_at": null,
       "deadline": "2026-12-22",
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/project-operation-manager-rain-for-life-project-climate-and-environmental-innovation-programme-3215?bulk=false",
       "location": "Ashashuni, Sathkhira",
-      "collected_at": "2026-12-19T22:26:53.454842+00:00",
-      "districts": [],
-      "district": null,
+      "collected_at": "2026-12-19T22:31:20.142644+00:00",
+      "districts": [
+        "satkhira"
+      ],
+      "district": "satkhira",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1037,7 +1039,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/10-dec-26/software-engineer-mid-level/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.579715+00:00",
+      "collected_at": "2026-12-19T22:31:21.234766+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1056,7 +1058,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram",
-      "collected_at": "2026-12-19T22:27:05.332779+00:00",
+      "collected_at": "2026-12-19T22:31:32.951897+00:00",
       "districts": [
         "chattogram"
       ],
@@ -1243,7 +1245,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram, Dhaka",
-      "collected_at": "2026-12-19T22:27:05.330994+00:00",
+      "collected_at": "2026-12-19T22:31:32.950603+00:00",
       "districts": [
         "chattogram",
         "dhaka"
@@ -1473,7 +1475,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.580022+00:00",
+      "collected_at": "2026-12-19T22:31:21.235015+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1492,7 +1494,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.580319+00:00",
+      "collected_at": "2026-12-19T22:31:21.235244+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1511,7 +1513,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-19T22:26:54.580601+00:00",
+      "collected_at": "2026-12-19T22:31:21.235463+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1530,7 +1532,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.580858+00:00",
+      "collected_at": "2026-12-19T22:31:21.235674+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1549,7 +1551,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.581122+00:00",
+      "collected_at": "2026-12-19T22:31:21.235881+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1568,7 +1570,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.581390+00:00",
+      "collected_at": "2026-12-19T22:31:21.236071+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1587,7 +1589,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.581629+00:00",
+      "collected_at": "2026-12-19T22:31:21.236247+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1606,7 +1608,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.581890+00:00",
+      "collected_at": "2026-12-19T22:31:21.236442+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1625,7 +1627,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.582162+00:00",
+      "collected_at": "2026-12-19T22:31:21.236631+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1644,7 +1646,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.582430+00:00",
+      "collected_at": "2026-12-19T22:31:21.236840+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1663,7 +1665,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.582696+00:00",
+      "collected_at": "2026-12-19T22:31:21.237036+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1682,7 +1684,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.582972+00:00",
+      "collected_at": "2026-12-19T22:31:21.237225+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1701,13 +1703,35 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-19T22:26:54.583249+00:00",
+      "collected_at": "2026-12-19T22:31:21.237412+00:00",
       "districts": [
         "dhaka"
       ],
       "district": "dhaka",
       "first_seen": "2026-12-07T23:11:46.662040+00:00",
       "new_until": "2026-12-14T23:11:46.662040+00:00"
+    },
+    {
+      "id": "esdo-0339806122026120432",
+      "title": "Adolescent Development Specialist",
+      "organization": "Eco-Social Development Organization (ESDO/NGO)",
+      "category": "private",
+      "division": "chattogram",
+      "published_at": "2026-12-06",
+      "deadline": "2026-12-20",
+      "source_name": "ESDO Careers (official)",
+      "source_url": "https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0339806122026120432.pdf",
+      "application_url": "https://datum.bd/ESDO/career/",
+      "application_method": "Online",
+      "location": "Cox`s Bazar (Teknaf, Ukhia)",
+      "vacancy": "1",
+      "collected_at": "2026-12-19T22:31:41.595768+00:00",
+      "districts": [
+        "coxsbazar"
+      ],
+      "district": "coxsbazar",
+      "first_seen": "2026-12-15T10:03:14.379949+00:00",
+      "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
     {
       "id": "teletalk-15637",
@@ -1750,28 +1774,6 @@
       "collected_at": "2026-12-19T22:26:26.403790+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
-    },
-    {
-      "id": "esdo-0339806122026120432",
-      "title": "Adolescent Development Specialist",
-      "organization": "Eco-Social Development Organization (ESDO/NGO)",
-      "category": "private",
-      "division": "chattogram",
-      "published_at": "2026-12-06",
-      "deadline": "2026-12-20",
-      "source_name": "ESDO Careers (official)",
-      "source_url": "https://datum.bd/ESDO/erp/HR/PDF/VacancyAnnouncement/0339806122026120432.pdf",
-      "application_url": "https://datum.bd/ESDO/career/",
-      "application_method": "Online",
-      "location": "Cox`s Bazar (Teknaf, Ukhia)",
-      "vacancy": "1",
-      "collected_at": "2026-12-19T22:27:14.882315+00:00",
-      "districts": [
-        "coxsbazar"
-      ],
-      "district": "coxsbazar",
-      "first_seen": "2026-12-15T10:03:14.379949+00:00",
-      "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
     {
       "id": "teletalk-15616",
@@ -3867,12 +3869,14 @@
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     }
   ],
-  "errors": [],
+  "errors": [
+    "published jobs API: RequestException: All Teletalk job searches failed: (default search): HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=; Mymensingh: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Mymensingh; Jamalpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Jamalpur; Netrokona: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Netrokona; Sherpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Sherpur"
+  ],
   "diagnostics": {
     "teletalk_api": {
       "endpoint": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
-      "unique_jobs": 165,
-      "successful_searches": 65,
+      "unique_jobs": 0,
+      "successful_searches": 0,
       "district_search_terms": [
         "Mymensingh",
         "Jamalpur",
@@ -3939,7 +3943,73 @@
         "Panchagarh",
         "Thakurgaon"
       ],
-      "query_errors": []
+      "query_errors": [
+        "(default search): HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=",
+        "Mymensingh: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Mymensingh",
+        "Jamalpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Jamalpur",
+        "Netrokona: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Netrokona",
+        "Sherpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Sherpur",
+        "Tangail: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Tangail",
+        "Kishoreganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Kishoreganj",
+        "Dhaka: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Dhaka",
+        "Faridpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Faridpur",
+        "Gazipur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Gazipur",
+        "Gopalganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Gopalganj",
+        "Madaripur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Madaripur",
+        "Manikganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Manikganj",
+        "Munshiganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Munshiganj",
+        "Narayanganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Narayanganj",
+        "Narsingdi: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Narsingdi",
+        "Rajbari: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Rajbari",
+        "Shariatpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Shariatpur",
+        "Chattogram: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Chattogram",
+        "Bandarban: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Bandarban",
+        "Brahmanbaria: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Brahmanbaria",
+        "Chandpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Chandpur",
+        "Cumilla: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Cumilla",
+        "Cox's Bazar: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Cox%27s+Bazar",
+        "Feni: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Feni",
+        "Khagrachhari: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Khagrachhari",
+        "Lakshmipur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Lakshmipur",
+        "Noakhali: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Noakhali",
+        "Rangamati: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Rangamati",
+        "Rajshahi: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Rajshahi",
+        "Bogura: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Bogura",
+        "Chapainawabganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Chapainawabganj",
+        "Joypurhat: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Joypurhat",
+        "Naogaon: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Naogaon",
+        "Natore: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Natore",
+        "Pabna: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Pabna",
+        "Sirajganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Sirajganj",
+        "Khulna: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Khulna",
+        "Bagerhat: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Bagerhat",
+        "Chuadanga: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Chuadanga",
+        "Jashore: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Jashore",
+        "Jhenaidah: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Jhenaidah",
+        "Kushtia: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Kushtia",
+        "Magura: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Magura",
+        "Meherpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Meherpur",
+        "Narail: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Narail",
+        "Satkhira: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Satkhira",
+        "Barishal: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Barishal",
+        "Barguna: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Barguna",
+        "Bhola: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Bhola",
+        "Jhalokati: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Jhalokati",
+        "Patuakhali: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Patuakhali",
+        "Pirojpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Pirojpur",
+        "Sylhet: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Sylhet",
+        "Habiganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Habiganj",
+        "Moulvibazar: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Moulvibazar",
+        "Sunamganj: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Sunamganj",
+        "Rangpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Rangpur",
+        "Dinajpur: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Dinajpur",
+        "Gaibandha: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Gaibandha",
+        "Kurigram: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Kurigram",
+        "Lalmonirhat: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Lalmonirhat",
+        "Nilphamari: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Nilphamari",
+        "Panchagarh: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Panchagarh",
+        "Thakurgaon: HTTPError: 502 Server Error: Bad Gateway for url: https://alljobs.teletalk.com.bd/api/v1/published-jobs/search?searchKeyword=Thakurgaon"
+      ]
     },
     "https://alljobs.teletalk.com.bd/jobs?keyword=&orgid=1&posted=YES": {
       "status": 200,
