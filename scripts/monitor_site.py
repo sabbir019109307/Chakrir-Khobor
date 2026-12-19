@@ -1,3 +1,4 @@
+# Free monitoring mode: website checks and Bengali rule-based analysis require no paid AI API.
 #!/usr/bin/env python3
 """Daily public-site smoke monitor for Chakrir Khobor."""
 import asyncio, json, os, re, sys
