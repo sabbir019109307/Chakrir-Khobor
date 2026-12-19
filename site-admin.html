@@ -78,13 +78,13 @@ function renderMonitor(){
  $('monitorList').innerHTML=rows.map(r=>{
   const analysis=r.report?.analysis_bn;
   const aiLabel=analysis?.ai_status==='free_rules'?'বিনামূল্যের বিশ্লেষণ চালু':analysis?.ai_status==='active'?'AI বিশ্লেষণ চালু':analysis?.ai_status==='needs_api_key'?'AI API Key যোগ করা বাকি':'AI সাময়িকভাবে পাওয়া যায়নি';
-  const analysisText=analysis?[aiLabel,analysis.headline,analysis.impact,'করণীয়: '+(analysis.next_step||''),analysis.ai_setup_bn||''].filter(Boolean).join('\\n'):'';
+  const analysisText=analysis?[aiLabel,analysis.headline,analysis.impact,'করণীয়: '+(analysis.next_step||''),analysis.ai_setup_bn||''].filter(Boolean).join('\n'):'';
   const details=(r.report?.issues||[]).map(x=>{
    const state=monitorIssueResolution(x,r,latest);
    return '<div class="detail"><div class="row" style="justify-content:space-between"><strong>'+esc(x.title_bn||x.type||'সমস্যা')+'</strong><span class="pill '+state.className+'">'+state.label+'</span></div><p class="small">'+esc(x.severity_bn||'')+' · '+esc(x.url||'')+'</p>'+(x.impact_bn?'<p>প্রভাব: '+esc(x.impact_bn)+'</p>':'')+(x.recommendation_bn?'<p>করণীয়: '+esc(x.recommendation_bn)+'</p>':'')+'<p class="small">'+esc(x.detail||'')+'</p></div>';
   }).join('');
-  const pages=(r.report?.pages||[]).map(p=>'• '+(p.http_status??'—')+' — '+p.url+(p.title?' — '+p.title:'')).join('\\n');
-  return '<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(formatDate(r.checked_at))+'</h3>'+badge(r.status)+'</div><p>'+esc(r.summary)+'</p>'+(analysisText?'<div class="detail"><strong>বাংলা বিশ্লেষণ</strong>\\n'+esc(analysisText)+'</div>':'')+'<p class="small">পরীক্ষা #'+esc(r.run_number??r.run_id)+' · '+esc(r.pages_checked)+' পেজ · '+esc(r.issues_count)+' সমস্যা · নোটিফিকেশন: '+esc(r.notification_status)+'</p>'+(r.workflow_url?'<a href="'+esc(r.workflow_url)+'" target="_blank" rel="noopener">পরীক্ষার বিস্তারিত লগ খুলুন ↗</a>':'')+(details?'<details open><summary>সমস্যার বিস্তারিত ও সংশোধনের অবস্থা</summary>'+details+'</details>':'<details><summary>পরীক্ষা করা পেজ দেখুন</summary><div class="detail">'+esc(pages||'পেজের তালিকা নেই')+'</div></details>')+'</article>';
+  const pages=(r.report?.pages||[]).map(p=>'• '+(p.http_status??'—')+' — '+p.url+(p.title?' — '+p.title:'')).join('\n');
+  return '<article class="item"><div class="row" style="justify-content:space-between"><h3>'+esc(formatDate(r.checked_at))+'</h3>'+badge(r.status)+'</div><p>'+esc(r.summary)+'</p>'+(analysisText?'<div class="detail"><strong>বাংলা বিশ্লেষণ</strong>\n'+esc(analysisText)+'</div>':'')+'<p class="small">পরীক্ষা #'+esc(r.run_number??r.run_id)+' · '+esc(r.pages_checked)+' পেজ · '+esc(r.issues_count)+' সমস্যা · নোটিফিকেশন: '+esc(r.notification_status)+'</p>'+(r.workflow_url?'<a href="'+esc(r.workflow_url)+'" target="_blank" rel="noopener">পরীক্ষার বিস্তারিত লগ খুলুন ↗</a>':'')+(details?'<details open><summary>সমস্যার বিস্তারিত ও সংশোধনের অবস্থা</summary>'+details+'</details>':'<details><summary>পরীক্ষা করা পেজ দেখুন</summary><div class="detail">'+esc(pages||'পেজের তালিকা নেই')+'</div></details>')+'</article>';
  }).join('');
 }
 let monitorLoading=false;
