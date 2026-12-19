@@ -485,28 +485,30 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
     # concurrently so a slow district endpoint cannot hold the full run for
     # many minutes. executor.map preserves keyword order for deterministic
     # merging, while every individual request retains its own timeout.
+    successful_searches = 0
     with ThreadPoolExecutor(max_workers=6) as pool:
         search_results = pool.map(fetch_search, search_terms)
         for keyword, response, request_error in search_results:
+            label = keyword or "(default search)"
             if request_error:
-                if not keyword:
-                    raise request_error
                 query_errors.append(
-                    f"{keyword}: {type(request_error).__name__}: {request_error}"
+                    f"{label}: {type(request_error).__name__}: {request_error}"
                 )
                 continue
 
             if response is None:
+                query_errors.append(f"{label}: no response returned")
                 continue
             try:
                 payload = response.json()
-            except ValueError:
-                if not keyword:
-                    print("WARNING API default search did not return JSON")
+            except ValueError as exc:
+                query_errors.append(f"{label}: invalid JSON response: {exc}")
                 continue
-            records = payload.get("govtJobs", []) if isinstance(payload, dict) else []
+            records = payload.get("govtJobs") if isinstance(payload, dict) else None
             if not isinstance(records, list):
+                query_errors.append(f"{label}: response did not contain a govtJobs list")
                 continue
+            successful_searches += 1
 
             for job in records:
                 if not isinstance(job, dict):
@@ -598,13 +600,18 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
     DEBUG_INFO["teletalk_api"] = {
         "endpoint": endpoint,
         "unique_jobs": total,
+        "successful_searches": successful_searches,
         "district_search_terms": list(LOCATION_SEARCH_TERMS),
         "query_errors": query_errors,
     }
     print(
         f"DEBUG API district searches={len(LOCATION_SEARCH_TERMS)} "
+        f"successful_searches={successful_searches} "
         f"unique_jobs={total} query_errors={len(query_errors)}"
     )
+    if successful_searches == 0:
+        details = "; ".join(query_errors[:5]) or "no valid Teletalk API response"
+        raise requests.RequestException("All Teletalk job searches failed: " + details)
     return total
 
 
