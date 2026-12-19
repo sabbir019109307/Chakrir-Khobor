@@ -1522,6 +1522,27 @@ def preserve_unseen_active_private_jobs(
     return preserved
 
 
+def preserve_unseen_active_teletalk_jobs(
+    found: dict[str, dict], previous: list[dict], today: date
+) -> int:
+    """Keep verified Teletalk government vacancies during a temporary feed outage."""
+    preserved = 0
+    for item in previous:
+        job_id = item.get("id")
+        if (
+            not job_id
+            or job_id in found
+            or item.get("category") != "government"
+            or item.get("source_name") != "Teletalk Alljobs"
+            or not same_source(str(item.get("source_url") or ""))
+            or not previous_job_is_current(item, today)
+        ):
+            continue
+        found[job_id] = dict(item)
+        preserved += 1
+    return preserved
+
+
 FAKIR_CAREERS_URL = "https://career.fakirgroup.com/"
 
 
@@ -2102,6 +2123,20 @@ def main() -> None:
     preserved_private = preserve_unseen_active_private_jobs(found, previous, today)
     if preserved_private:
         print(f"Preserved {preserved_private} previously collected active private jobs.")
+
+    # A Teletalk outage must not erase still-open government vacancies while
+    # unrelated private career pages continue to return results.
+    teletalk_source_errors = [
+        error for error in errors
+        if error.startswith(("published jobs API:", "live jobs:", "recruitment notices:"))
+    ]
+    if teletalk_source_errors:
+        preserved_teletalk = preserve_unseen_active_teletalk_jobs(found, previous, today)
+        if preserved_teletalk:
+            print(
+                f"Preserved {preserved_teletalk} previously collected active "
+                "Teletalk government jobs because the source was unavailable."
+            )
 
     # Never erase a working feed just because every upstream job source failed
     # or temporarily returned an empty response.
