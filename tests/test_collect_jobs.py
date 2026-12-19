@@ -247,7 +247,36 @@ class CollectorSafetyTests(unittest.TestCase):
                  if call.kwargs["params"]["searchKeyword"] == "Mymensingh"),
         )
 
-    @patch("scripts.collect_jobs.requests.get")
+        @patch("scripts/collect_jobs.requests.get")
+    def test_api_keeps_district_results_when_default_search_fails(self, mocked_get):
+        def fake_get(url, params, **kwargs):
+            keyword = params["searchKeyword"]
+            if keyword == "":
+                raise collect_jobs.requests.exceptions.HTTPError("502 default search")
+            if keyword == "Mymensingh":
+                return FakeResponse({
+                    "govtJobs": [{
+                        "job_primary_id": 678,
+                        "job_title_bn": "অফিস সহায়ক",
+                        "org_name_bn": "ময়মনসিংহ জেলা",
+                        "deadline_date": "2026-12-31",
+                        "published_date": "2026-12-18",
+                        "application_site_url": "https://dcmyme.teletalk.com.bd/apply",
+                    }]
+                })
+            return FakeResponse({"govtJobs": []})
+
+        mocked_get.side_effect = fake_get
+        found = {}
+        count = collect_jobs.collect_api_jobs(found, date(2026, 12, 20))
+
+        self.assertEqual(count, 1)
+        self.assertIn("teletalk-678", found)
+        diagnostics = collect_jobs.DEBUG_INFO["teletalk_api"]
+        self.assertGreater(diagnostics["successful_searches"], 0)
+        self.assertTrue(any("default search" in error for error in diagnostics["query_errors"]))
+
+@patch("scripts.collect_jobs.requests.get")
     def test_api_omits_implausibly_old_published_dates_but_keeps_valid_dates(self, mocked_get):
         mocked_get.return_value = FakeResponse({
             "govtJobs": [
