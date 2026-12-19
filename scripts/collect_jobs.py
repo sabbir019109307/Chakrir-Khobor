@@ -346,7 +346,7 @@ DISTRICT_NAMES = {
     "chuadanga": ["Chuadanga", "চুয়াডাঙ্গা", "চুয়াডাঙ্গা"], "jashore": ["Jashore", "Jessore", "যশোর"],
     "jhenaidah": ["Jhenaidah", "ঝিনাইদহ"], "kushtia": ["Kushtia", "কুষ্টিয়া", "কুষ্টিয়া"],
     "magura": ["Magura", "মাগুরা"], "meherpur": ["Meherpur", "মেহেরপুর"],
-    "narail": ["Narail", "নড়াইল", "নড়াইল"], "satkhira": ["Satkhira", "সাতক্ষীরা"],
+    "narail": ["Narail", "নড়াইল", "নড়াইল"], "satkhira": ["Satkhira", "Sathkhira", "সাতক্ষীরা"],
     "barishal": ["Barishal", "বরিশাল"], "barguna": ["Barguna", "বরগুনা"],
     "bhola": ["Bhola", "ভোলা"], "jhalokati": ["Jhalokati", "ঝালকাঠি"],
     "patuakhali": ["Patuakhali", "পটুয়াখালী", "পটুয়াখালী"], "pirojpur": ["Pirojpur", "পিরোজপুর"],
@@ -363,6 +363,30 @@ DISTRICT_NAMES = {
 DISTRICT_LABELS = {
     key: aliases[0] for key, aliases in DISTRICT_NAMES.items()
 }
+
+# Map a district to a division only when its official district name is explicit.
+# Normalize punctuation so variants such as Cox's Bazar match safely.
+def district_name_key(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(value or "").casefold())
+
+
+DISTRICT_TO_DIVISION = {
+    district: division
+    for division, names in DIVISION_DISTRICTS.items()
+    for district, aliases in DISTRICT_NAMES.items()
+    if district_name_key(aliases[0]) in {district_name_key(name) for name in names}
+}
+
+
+def infer_division_from_districts(districts: list[str]) -> str | None:
+    """Infer a division only when every explicitly named district belongs to it."""
+    if not districts:
+        return None
+    divisions = {DISTRICT_TO_DIVISION.get(district) for district in districts}
+    if len(divisions) == 1 and None not in divisions:
+        return next(iter(divisions))
+    return None
+
 
 # Search every district, not only Mymensingh and nearby districts. Keep the
 # original high-value terms first, then query all remaining official district names.
@@ -2180,6 +2204,8 @@ def main() -> None:
             districts = infer_districts(district_context)
         item["districts"] = districts
         item["district"] = districts[0] if len(districts) == 1 else None
+        if not item.get("division"):
+            item["division"] = infer_division_from_districts(districts)
         if not item.get("location") and len(districts) == 1:
             item["location"] = DISTRICT_LABELS.get(districts[0], districts[0].title())
         old = previous_by_id.get(item["id"], {})
