@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Generate factual, crawlable detail pages for collected vacancies.
+
+These pages intentionally omit JobPosting structured data until the official
+source provides a complete job description and the required facts.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+FEED = ROOT / "jobs.json"
+OUTPUT = ROOT / "jobs"
+
+
+def slug_for(job: dict) -> str:
+    raw = str(job.get("id") or job.get("job_code") or job.get("source_url") or "job").lower()
+    slug = re.sub(r"[^a-z0-9]+", "-", raw).strip("-") or "job"
+    return slug[:140]
+
+
+def safe_url(value: object) -> str | None:
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    try:
+        parsed = urlparse(raw)
+    except ValueError:
+        return None
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        return None
+    return raw
+
+
+def esc(value: object) -> str:
+    return html.escape(str(value or "").strip(), quote=True)
+
+
+def render(job: dict, slug: str) -> str:
+    title = esc(job.get("title") or "চাকরির বিজ্ঞপ্তি")
+    organization = esc(job.get("organization") or "প্রতিষ্ঠানের নাম মূল বিজ্ঞপ্তিতে যাচাই করুন")
+    source_name = esc(job.get("source_name") or "অফিসিয়াল উৎস")
+    source_url = safe_url(job.get("source_url"))
+    application_url = safe_url(job.get("application_url"))
+    category = "সরকারি চাকরি" if job.get("category") == "government" else "বেসরকারি চাকরি"
+    location = esc(job.get("location") or job.get("district") or "")
+    published = esc(job.get("published_at") or "")
+    deadline = esc(job.get("deadline") or "")
+    vacancy = esc(job.get("vacancy") or "")
+    job_code = esc(job.get("job_code") or job.get("id") or "")
+    detail_rows = []
+    if published:
+        detail_rows.append(f'<div class="item"><span>প্রকাশের তারিখ</span><strong>{published}</strong></div>')
+    if deadline:
+        detail_rows.append(f'<div class="item"><span>আবেদনের শেষ তারিখ</span><strong>{deadline}</strong></div>')
+    if location:
+        detail_rows.append(f'<div class="item"><span>কর্মস্থল</span><strong>{location}</strong></div>')
+    if vacancy:
+        detail_rows.append(f'<div class="item"><span>পদসংখ্যা</span><strong>{vacancy}</strong></div>')
+    if job_code:
+        detail_rows.append(f'<div class="item"><span>বিজ্ঞপ্তি / Job ID</span><strong>{job_code}</strong></div>')
+    source_link = (
+        f'<a class="button" href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন ↗</a>'
+        if source_url else '<p>এই বিজ্ঞপ্তির নির্ভরযোগ্য মূল লিংক পাওয়া যায়নি।</p>'
+    )
+    apply_link = (
+        f'<a class="button secondary" href="{esc(application_url)}" target="_blank" rel="noopener noreferrer">অনলাইনে আবেদন ↗</a>'
+        if application_url else ""
+    )
+    canonical = f"https://chakrir-khobor.pages.dev/jobs/{slug}/"
+    description = esc(f"{organization} — {title}। প্রকাশের তারিখ, শেষ তারিখ ও মূল বিজ্ঞপ্তির লিংক দেখুন।")
+    return f'''<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} — {organization} | চাকরির খবর</title>
+<meta name="description" content="{description}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{title} — {organization}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<style>
+:root{{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#183b2b}}
+*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;color:#fff;padding:16px 20px}}header a{{color:#fff;text-decoration:none;font-weight:800}}main{{max-width:820px;margin:28px auto;padding:0 16px}}.card{{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:22px;box-shadow:0 8px 28px #163c2410}}.tag{{display:inline-block;background:#e8f5ed;color:#087b55;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:700}}h1{{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:14px 0 8px}}.org{{color:#52685a;font-weight:650}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}}.item{{padding:12px;background:#f5faf6;border-radius:10px;display:flex;flex-direction:column;gap:3px}}.item span{{font-size:13px;color:#607367}}.item strong{{overflow-wrap:anywhere}}.notice{{border-left:4px solid #d89b27;background:#fff8e9;padding:14px;border-radius:8px;margin:20px 0}}.actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}.button{{display:inline-block;background:#087b55;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700}}.secondary{{background:#e8f5ed;color:#087b55}}footer{{text-align:center;color:#6b7b70;font-size:13px;padding:26px}}@media(max-width:520px){{.card{{padding:17px}}}}
+</style>
+</head>
+<body>
+<header><a href="/">চাকরির খবর</a></header>
+<main>
+<article class="card">
+<span class="tag">{category} · {source_name}</span>
+<h1>{title}</h1>
+<p class="org">{organization}</p>
+<div class="grid">{''.join(detail_rows)}</div>
+<div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই পেজে সংগৃহীত সংক্ষিপ্ত তথ্য দেখানো হয়েছে। দায়িত্ব, যোগ্যতা, অভিজ্ঞতা, বেতন, আবেদনপদ্ধতি ও অন্যান্য শর্ত সম্পূর্ণভাবে এখানে যাচাই করা হয়নি। আবেদন করার আগে মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন।</div>
+<div class="actions">{source_link}{apply_link}</div>
+</article>
+</main>
+<footer><a href="/">চাকরির খবরের সব চাকরি দেখুন</a> · তথ্যের মূল উৎস: {source_name}</footer>
+</body>
+</html>
+'''
+
+
+def generate() -> int:
+    data = json.loads(FEED.read_text(encoding="utf-8"))
+    jobs = data.get("jobs", [])
+    if not isinstance(jobs, list):
+        raise ValueError("jobs.json jobs must be a list")
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    wanted: set[str] = set()
+    for job in jobs:
+        if not isinstance(job, dict) or not job.get("title"):
+            continue
+        slug = slug_for(job)
+        if slug in wanted:
+            raise ValueError(f"Duplicate job page slug: {slug}")
+        wanted.add(slug)
+        target = OUTPUT / slug / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        content = render(job, slug)
+        if not target.exists() or target.read_text(encoding="utf-8") != content:
+            target.write_text(content, encoding="utf-8")
+    for child in OUTPUT.iterdir():
+        if child.is_dir() and child.name not in wanted:
+            shutil.rmtree(child)
+    print(f"Generated {len(wanted)} crawlable factual job detail pages (without incomplete JobPosting schema).")
+    return len(wanted)
+
+
+if __name__ == "__main__":
+    generate()

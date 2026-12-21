@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Keep the homepage sitemap lastmod aligned with the latest job-feed update."""
+"""Refresh the homepage sitemap date and list generated canonical job detail pages."""
 from __future__ import annotations
 
 import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,7 +21,6 @@ def feed_lastmod() -> str:
     raw_updated_at = feed.get("updated_at")
     if not raw_updated_at:
         raise ValueError("jobs.json is missing updated_at; refusing to guess sitemap lastmod")
-
     updated_at = datetime.fromisoformat(str(raw_updated_at).replace("Z", "+00:00"))
     if updated_at.tzinfo is None:
         updated_at = updated_at.replace(tzinfo=timezone.utc)
@@ -30,12 +30,19 @@ def feed_lastmod() -> str:
 def update_sitemap() -> bool:
     sitemap = SITEMAP_PATH.read_text(encoding="utf-8")
     lastmod = feed_lastmod()
-    pattern = re.compile(
-        rf"(<url>\s*<loc>{re.escape(SITE)}/</loc>\s*<lastmod>)[^<]+(</lastmod>)"
-    )
+    pattern = re.compile(rf"(<url>\\s*<loc>{re.escape(SITE)}/</loc>\\s*<lastmod>)[^<]+(</lastmod>)")
     updated, replacements = pattern.subn(lambda match: match.group(1) + lastmod + match.group(2), sitemap, count=1)
     if replacements != 1:
         raise ValueError("Could not find exactly one homepage URL with a lastmod field in sitemap.xml")
+    # Replace generated job URLs from the current output directory; leave all curated pages untouched.
+    updated = re.sub(r"\\s*<url>\\s*<loc>" + re.escape(SITE) + r"/jobs/[^<]+</loc>.*?</url>", "", updated, flags=re.S)
+    job_pages = sorted((ROOT / "jobs").glob("*/index.html")) if (ROOT / "jobs").exists() else []
+    entries = []
+    for page in job_pages:
+        slug = page.parent.name
+        entries.append(f"  <url><loc>{SITE}/jobs/{quote(slug)}/</loc></url>")
+    block = "\\n" + "\\n".join(entries) + "\\n" if entries else "\\n"
+    updated = re.sub(r"</urlset>\\s*$", block + "</urlset>\\n", updated)
     if updated != sitemap:
         SITEMAP_PATH.write_text(updated, encoding="utf-8")
         return True
@@ -44,4 +51,5 @@ def update_sitemap() -> bool:
 
 if __name__ == "__main__":
     changed = update_sitemap()
-    print(f"Homepage sitemap lastmod {'updated' if changed else 'already current'}: {feed_lastmod()}")
+    count = len(list((ROOT / "jobs").glob("*/index.html"))) if (ROOT / "jobs").exists() else 0
+    print(f"Sitemap {'updated' if changed else 'already current'}; homepage lastmod {feed_lastmod()}; job detail URLs: {count}.")

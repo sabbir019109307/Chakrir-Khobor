@@ -63,16 +63,32 @@ class SiteDiscoveryTests(unittest.TestCase):
         for node in sitemap.findall(".//sm:loc", namespace):
             url = node.text or ""
             path = urlparse(url).path or "/"
-            local_name = route_files.get(path, path.lstrip("/"))
-            local = ROOT / local_name
-            self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url} -> {local_name}")
+            if path.startswith("/jobs/"):
+                local = ROOT / path.lstrip("/") / "index.html"
+            else:
+                local_name = route_files.get(path, path.lstrip("/"))
+                local = ROOT / local_name
+            self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url} -> {local}")
+
+    def test_generated_job_pages_are_indexable_and_do_not_claim_incomplete_jobposting_schema(self):
+        feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
+        jobs = feed.get("jobs", [])
+        pages = sorted((ROOT / "jobs").glob("*/index.html"))
+        self.assertEqual(len(pages), len(jobs), "Every current job must have one generated detail page")
+        for page in pages:
+            html = page.read_text(encoding="utf-8")
+            self.assertIn('<meta name="robots" content="index,follow">', html)
+            self.assertIn('rel="canonical"', html)
+            self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", html)
+            self.assertNotIn('"@type":"JobPosting"', html.replace(" ", ""))
+            self.assertIn("source", html.lower())
 
     def test_service_worker_does_not_cache_dynamic_json_or_xml(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn(r"if(/\.(json|xml)$/i.test(url.pathname))return;", worker)
         cache_version = re.search(r"const CACHE_NAME='chakrir-khobor-shell-v(\d+)';", worker)
         self.assertIsNotNone(cache_version, "Service worker must use a versioned shell cache")
-        self.assertGreaterEqual(int(cache_version.group(1)), 67)
+        self.assertGreaterEqual(int(cache_version.group(1)), 78)
 
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         worker_manifest = re.search(r"'\./manifest\.json\?v=(\d+)'", worker)
@@ -80,6 +96,7 @@ class SiteDiscoveryTests(unittest.TestCase):
         self.assertIsNotNone(worker_manifest, "Service worker must precache the current manifest")
         self.assertIsNotNone(homepage_manifest, "Homepage must reference a versioned manifest")
         self.assertEqual(worker_manifest.group(1), homepage_manifest.group(1))
+        self.assertEqual(worker_manifest.group(1), "6")
 
 
     def test_ads_txt_publisher_matches_the_single_adsense_loader(self):

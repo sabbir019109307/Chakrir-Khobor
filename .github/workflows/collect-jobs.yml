@@ -7,6 +7,7 @@ on:
       - '.github/workflows/collect-jobs.yml'
       - 'scripts/collect_jobs.py'
       - 'scripts/update_sitemap.py'
+      - 'scripts/generate_job_pages.py'
       - 'tests/test_collect_jobs.py'
       - 'tests/**'
   workflow_dispatch:
@@ -50,7 +51,10 @@ jobs:
           git fetch origin main
           git reset --hard origin/main
 
-      - name: Refresh sitemap lastmod from current job feed
+      - name: Generate public job detail pages
+        run: python scripts/generate_job_pages.py
+
+      - name: Refresh sitemap and include job detail pages
         run: python scripts/update_sitemap.py
 
       - name: Run collector safety tests
@@ -67,12 +71,13 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/collect_jobs.py
+            python scripts/generate_job_pages.py
             python scripts/update_sitemap.py
-            if git diff --quiet -- jobs.json updates.json sitemap.xml; then
+            if git diff --quiet -- jobs.json updates.json sitemap.xml jobs/; then
               echo "No job-data changes."
               exit 0
             fi
-            git add jobs.json updates.json sitemap.xml
+            git add jobs.json updates.json sitemap.xml jobs/
             git commit -m "Update automatically collected job notices and sitemap"
             if git push origin HEAD:main; then
               exit 0
