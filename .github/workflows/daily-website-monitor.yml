@@ -40,7 +40,7 @@ jobs:
         continue-on-error: true
         env:
           SITE_URL: https://chakrir-khobor.pages.dev
-          MAX_PAGES: "25"
+          MAX_PAGES: "220"
         run: python scripts/monitor_site.py
       - name: Save daily report
         if: always()
