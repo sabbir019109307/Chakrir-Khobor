@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/collect-jobs.yml'
       - 'scripts/collect_jobs.py'
+      - 'scripts/update_sitemap.py'
       - 'tests/test_collect_jobs.py'
       - 'tests/**'
   workflow_dispatch:
@@ -63,12 +64,13 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python scripts/collect_jobs.py
-            if git diff --quiet -- jobs.json updates.json; then
+            python scripts/update_sitemap.py
+            if git diff --quiet -- jobs.json updates.json sitemap.xml; then
               echo "No job-data changes."
               exit 0
             fi
-            git add jobs.json updates.json
-            git commit -m "Update automatically collected job notices"
+            git add jobs.json updates.json sitemap.xml
+            git commit -m "Update automatically collected job notices and sitemap"
             if git push origin HEAD:main; then
               exit 0
             fi

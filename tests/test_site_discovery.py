@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 import re
 import unittest
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
@@ -90,6 +92,28 @@ class SiteDiscoveryTests(unittest.TestCase):
         self.assertEqual(
             len(re.findall(r"adsbygoogle\.js\?client=ca-pub-3067558202989023", homepage)),
             1,
+        )
+
+
+    def test_homepage_sitemap_lastmod_tracks_job_feed_update(self):
+        feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
+        updated_at = datetime.fromisoformat(
+            str(feed["updated_at"]).replace("Z", "+00:00")
+        )
+        if updated_at.tzinfo is None:
+            updated_at = updated_at.replace(tzinfo=timezone.utc)
+        expected = updated_at.astimezone(ZoneInfo("Asia/Dhaka")).date().isoformat()
+
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        homepage = next(
+            node for node in sitemap.findall(".//sm:url", namespace)
+            if node.findtext("sm:loc", namespaces=namespace) == f"{SITE}/"
+        )
+        self.assertEqual(
+            homepage.findtext("sm:lastmod", namespaces=namespace),
+            expected,
+            "Homepage lastmod must reflect the latest job-feed update in Bangladesh time",
         )
 
 
