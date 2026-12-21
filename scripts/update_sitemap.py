@@ -30,19 +30,31 @@ def feed_lastmod() -> str:
 def update_sitemap() -> bool:
     sitemap = SITEMAP_PATH.read_text(encoding="utf-8")
     lastmod = feed_lastmod()
-    pattern = re.compile(rf"(<url>\\s*<loc>{re.escape(SITE)}/</loc>\\s*<lastmod>)[^<]+(</lastmod>)")
-    updated, replacements = pattern.subn(lambda match: match.group(1) + lastmod + match.group(2), sitemap, count=1)
+    pattern = re.compile(
+        rf"(<url>\s*<loc>{re.escape(SITE)}/</loc>\s*<lastmod>)[^<]+(</lastmod>)"
+    )
+    updated, replacements = pattern.subn(
+        lambda match: match.group(1) + lastmod + match.group(2),
+        sitemap,
+        count=1,
+    )
     if replacements != 1:
         raise ValueError("Could not find exactly one homepage URL with a lastmod field in sitemap.xml")
-    # Replace generated job URLs from the current output directory; leave all curated pages untouched.
-    updated = re.sub(r"\\s*<url>\\s*<loc>" + re.escape(SITE) + r"/jobs/[^<]+</loc>.*?</url>", "", updated, flags=re.S)
+
+    # Replace generated job URLs from the current output directory; leave curated pages untouched.
+    updated = re.sub(
+        r"\s*<url>\s*<loc>" + re.escape(SITE) + r"/jobs/[^<]+</loc>.*?</url>",
+        "",
+        updated,
+        flags=re.S,
+    )
     job_pages = sorted((ROOT / "jobs").glob("*/index.html")) if (ROOT / "jobs").exists() else []
-    entries = []
-    for page in job_pages:
-        slug = page.parent.name
-        entries.append(f"  <url><loc>{SITE}/jobs/{quote(slug)}/</loc></url>")
-    block = "\\n" + "\\n".join(entries) + "\\n" if entries else "\\n"
-    updated = re.sub(r"</urlset>\\s*$", block + "</urlset>\\n", updated)
+    entries = [
+        f"  <url><loc>{SITE}/jobs/{quote(page.parent.name)}/</loc></url>"
+        for page in job_pages
+    ]
+    block = "\n" + "\n".join(entries) + "\n" if entries else "\n"
+    updated = re.sub(r"</urlset>\s*$", block + "</urlset>\n", updated)
     if updated != sitemap:
         SITEMAP_PATH.write_text(updated, encoding="utf-8")
         return True
