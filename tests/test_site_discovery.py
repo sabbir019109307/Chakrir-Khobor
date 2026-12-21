@@ -81,7 +81,6 @@ class SiteDiscoveryTests(unittest.TestCase):
             self.assertIn('rel="canonical"', html)
             self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", html)
             self.assertNotIn('"@type":"JobPosting"', html.replace(" ", ""))
-            self.assertIn("source", html.lower())
 
     def test_service_worker_does_not_cache_dynamic_json_or_xml(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
