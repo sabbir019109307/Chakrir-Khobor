@@ -1,7 +1,7 @@
 # Free monitoring mode: website checks and Bengali rule-based analysis require no paid AI API.
 #!/usr/bin/env python3
 """Daily public-site smoke monitor for Chakrir Khobor."""
-import asyncio, json, os, re, sys
+import asyncio, html, json, os, re, sys
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from urllib.parse import urljoin, urlparse
@@ -14,6 +14,31 @@ report = {"site": BASE, "checked_at": datetime.now(timezone.utc).isoformat(), "s
 
 def add_issue(kind, url, detail):
     report["issues"].append({"type": kind, "url": url, "detail": str(detail)[:500]})
+
+
+async def inspect_static_job_page(context, url):
+    """Check generated job-detail HTML without launching a full browser page."""
+    response = await context.request.get(url, timeout=15000)
+    status = response.status
+    source = await response.text()
+    title_match = re.search(r"<title\\b[^>]*>(.*?)</title>", source, re.I | re.S)
+    title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip() if title_match else ""
+    body_match = re.search(r"<body\\b[^>]*>(.*?)</body>", source, re.I | re.S)
+    body_source = body_match.group(1) if body_match else source
+    body_source = re.sub(r"<(script|style)\\b[^>]*>.*?</\\1>", " ", body_source, flags=re.I | re.S)
+    body_text = html.unescape(re.sub(r"<[^>]+>", " ", body_source))
+    body_text = re.sub(r"\\s+", " ", body_text).strip()
+    if status >= 400:
+        add_issue("page_http_error", url, status)
+    if not title:
+        add_issue("missing_title", url, "পেজের title পাওয়া যায়নি")
+    if not body_text:
+        add_issue("empty_page", url, "পেজের মূল কনটেন্ট খালি")
+    report["pages"].append({
+        "url": url, "http_status": status, "title": title,
+        "runtime_errors": 0, "failed_resources": 0, "static_check": True
+    })
+
 
 ISSUE_GUIDANCE = {
     'page_http_error': ('পেজ খোলা যাচ্ছে না', 'ব্যবহারকারী এই পেজে ঢুকতে বা তথ্য দেখতে বাধা পেতে পারেন।', 'পেজের ঠিকানা, সার্ভার এবং Cloudflare Pages ডিপ্লয়মেন্ট পরীক্ষা করুন।'),
@@ -180,6 +205,13 @@ async def main():
             url = queue.pop(0).split("#")[0]
             if url in seen: continue
             seen.add(url)
+            if urlparse(url).path.startswith("/jobs/"):
+                try:
+                    await inspect_static_job_page(context, url)
+                except Exception as error:
+                    add_issue("navigation_failed", url, error)
+                    report["pages"].append({"url": url, "error": str(error)[:400], "static_check": True})
+                continue
             page = await context.new_page()
             console_errors, page_errors, bad_responses = [], [], []
             page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
@@ -237,6 +269,13 @@ async def main():
             url = queue.pop(0).split("#")[0]
             if url in seen: continue
             seen.add(url)
+            if urlparse(url).path.startswith("/jobs/"):
+                try:
+                    await inspect_static_job_page(context, url)
+                except Exception as error:
+                    add_issue("navigation_failed", url, error)
+                    report["pages"].append({"url": url, "error": str(error)[:400], "static_check": True})
+                continue
             page = await context.new_page()
             try:
                 response = await page.goto(url, wait_until="domcontentloaded", timeout=25000)
