@@ -15,7 +15,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: daily-website-monitor
+  group: daily-website-monitor-v2
   cancel-in-progress: true
 
 jobs:
