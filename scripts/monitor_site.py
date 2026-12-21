@@ -21,13 +21,13 @@ async def inspect_static_job_page(context, url):
     response = await context.request.get(url, timeout=15000)
     status = response.status
     source = await response.text()
-    title_match = re.search(r"<title\\b[^>]*>(.*?)</title>", source, re.I | re.S)
+    title_match = re.search(r"<title\b[^>]*>(.*?)</title>", source, re.I | re.S)
     title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip() if title_match else ""
-    body_match = re.search(r"<body\\b[^>]*>(.*?)</body>", source, re.I | re.S)
+    body_match = re.search(r"<body\b[^>]*>(.*?)</body>", source, re.I | re.S)
     body_source = body_match.group(1) if body_match else source
-    body_source = re.sub(r"<(script|style)\\b[^>]*>.*?</\\1>", " ", body_source, flags=re.I | re.S)
+    body_source = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", body_source, flags=re.I | re.S)
     body_text = html.unescape(re.sub(r"<[^>]+>", " ", body_source))
-    body_text = re.sub(r"\\s+", " ", body_text).strip()
+    body_text = re.sub(r"\s+", " ", body_text).strip()
     if status >= 400:
         add_issue("page_http_error", url, status)
     if not title:
