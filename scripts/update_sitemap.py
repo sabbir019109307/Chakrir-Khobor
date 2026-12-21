@@ -31,7 +31,7 @@ def update_sitemap() -> bool:
     sitemap = SITEMAP_PATH.read_text(encoding="utf-8")
     lastmod = feed_lastmod()
     pattern = re.compile(
-        rf"(<url>\\s*<loc>{re.escape(SITE)}/</loc>\\s*<lastmod>)[^<]+(</lastmod>)"
+        rf"(<url>\s*<loc>{re.escape(SITE)}/</loc>\s*<lastmod>)[^<]+(</lastmod>)"
     )
     updated, replacements = pattern.subn(lambda match: match.group(1) + lastmod + match.group(2), sitemap, count=1)
     if replacements != 1:
