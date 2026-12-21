@@ -42,8 +42,10 @@ def esc(value: object) -> str:
 
 
 def render(job: dict, slug: str) -> str:
-    title = esc(job.get("title") or "চাকরির বিজ্ঞপ্তি")
-    organization = esc(job.get("organization") or "প্রতিষ্ঠানের নাম মূল বিজ্ঞপ্তিতে যাচাই করুন")
+    title_raw = str(job.get("title") or "চাকরির বিজ্ঞপ্তি").strip()
+    organization_raw = str(job.get("organization") or "প্রতিষ্ঠানের নাম মূল বিজ্ঞপ্তিতে যাচাই করুন").strip()
+    title = esc(title_raw)
+    organization = esc(organization_raw)
     source_name = esc(job.get("source_name") or "অফিসিয়াল উৎস")
     source_url = safe_url(job.get("source_url"))
     application_url = safe_url(job.get("application_url"))
@@ -73,7 +75,7 @@ def render(job: dict, slug: str) -> str:
         if application_url else ""
     )
     canonical = f"https://chakrir-khobor.pages.dev/jobs/{slug}/"
-    description = esc(f"{organization} — {title}। প্রকাশের তারিখ, শেষ তারিখ ও মূল বিজ্ঞপ্তির লিংক দেখুন।")
+    description = esc(f"{organization_raw} — {title_raw}। প্রকাশের তারিখ, শেষ তারিখ ও মূল বিজ্ঞপ্তির লিংক দেখুন।")
     return f'''<!doctype html>
 <html lang="bn">
 <head>
