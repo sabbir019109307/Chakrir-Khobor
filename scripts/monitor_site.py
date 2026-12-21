@@ -1,6 +1,7 @@
 # Free monitoring mode: website checks and Bengali rule-based analysis require no paid AI API.
 #!/usr/bin/env python3
 """Daily public-site smoke monitor for Chakrir Khobor."""
+# Fast-path generated static job pages; reserve browser runs for interactive pages.
 import asyncio, html, json, os, re, sys
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
