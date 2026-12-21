@@ -8,7 +8,7 @@ from urllib.parse import urljoin, urlparse
 from playwright.async_api import async_playwright
 
 BASE = os.getenv("SITE_URL", "https://chakrir-khobor.pages.dev").rstrip("/")
-MAX_PAGES = int(os.getenv("MAX_PAGES", "25"))
+MAX_PAGES = int(os.getenv("MAX_PAGES", "220"))
 report = {"site": BASE, "checked_at": datetime.now(timezone.utc).isoformat(), "status": "ok", "pages": [], "issues": []}
 
 def add_issue(kind, url, detail):
