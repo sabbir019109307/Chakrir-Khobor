@@ -129,7 +129,7 @@ def render_detail_sections(job: dict) -> str:
             sections.append(
                 f'<section class="extra-section"><h2>{esc(label)}</h2>{"".join(paragraphs)}</section>'
             )
-    return "\\n".join(sections)
+    return "\n".join(sections)
 
 
 def render(job: dict, slug: str) -> str:
