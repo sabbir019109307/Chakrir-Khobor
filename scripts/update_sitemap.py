@@ -49,9 +49,15 @@ def update_sitemap() -> bool:
         flags=re.S,
     )
     job_pages = sorted((ROOT / "jobs").glob("*/index.html")) if (ROOT / "jobs").exists() else []
+    indexable_pages = []
+    for page in job_pages:
+        page_html = page.read_text(encoding="utf-8")
+        if re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\']noindex', page_html, re.I):
+            continue
+        indexable_pages.append(page)
     entries = [
         f"  <url><loc>{SITE}/jobs/{quote(page.parent.name)}/</loc></url>"
-        for page in job_pages
+        for page in indexable_pages
     ]
     block = "\n" + "\n".join(entries) + "\n" if entries else "\n"
     updated = re.sub(r"</urlset>\s*$", block + "</urlset>\n", updated)
@@ -64,4 +70,5 @@ def update_sitemap() -> bool:
 if __name__ == "__main__":
     changed = update_sitemap()
     count = len(list((ROOT / "jobs").glob("*/index.html"))) if (ROOT / "jobs").exists() else 0
-    print(f"Sitemap {'updated' if changed else 'already current'}; homepage lastmod {feed_lastmod()}; job detail URLs: {count}.")
+    indexable_count = len([page for page in (ROOT / "jobs").glob("*/index.html") if not re.search(r'<meta\\s+name=["\\']robots["\\']\\s+content=["\\']noindex', page.read_text(encoding="utf-8"), re.I)]) if (ROOT / "jobs").exists() else 0
+    print(f"Sitemap {'updated' if changed else 'already current'}; homepage lastmod {feed_lastmod()}; indexable job detail URLs: {indexable_count} of {count}.")
