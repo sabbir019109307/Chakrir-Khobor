@@ -19,6 +19,7 @@ monitor_site = importlib.util.module_from_spec(MONITOR_SPEC)
 MONITOR_SPEC.loader.exec_module(monitor_site)
 PUBLIC_PAGES = [
     "index.html",
+    "all-jobs.html",
     "career-guide.html",
     "company-jobs.html",
     "about.html",
