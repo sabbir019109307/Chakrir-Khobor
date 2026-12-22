@@ -16,6 +16,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "jobs.json"
 OUTPUT = ROOT / "jobs"
+ARCHIVE_PATH = ROOT / "all-jobs.html"
+SITE = "https://chakrir-khobor.pages.dev"
 
 
 def slug_for(job: dict) -> str:
@@ -112,6 +114,73 @@ def render(job: dict, slug: str) -> str:
 '''
 
 
+
+def render_archive(jobs: list[dict]) -> str:
+    """Render a static, crawlable directory linking to every generated job page."""
+    cards: list[str] = []
+    for job in jobs:
+        if not isinstance(job, dict) or not job.get("title"):
+            continue
+        slug = slug_for(job)
+        title = esc(job.get("title"))
+        organization = esc(job.get("organization") or job.get("source_name") or "প্রতিষ্ঠানের নাম পাওয়া যায়নি")
+        category = "সরকারি চাকরি" if job.get("category") == "government" else "বেসরকারি চাকরি"
+        location = esc(job.get("location") or job.get("district") or "")
+        published = esc(job.get("published_at") or "")
+        deadline = esc(job.get("deadline") or "")
+        vacancy = esc(job.get("vacancy") or "")
+        details = []
+        if published:
+            details.append(f"<span>প্রকাশ: {published}</span>")
+        if deadline:
+            details.append(f"<span>শেষ তারিখ: {deadline}</span>")
+        if location:
+            details.append(f"<span>কর্মস্থল: {location}</span>")
+        if vacancy:
+            details.append(f"<span>পদ: {vacancy}</span>")
+        source_url = safe_url(job.get("source_url"))
+        source_link = (
+            f'<p><a class="source" href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি ↗</a></p>'
+            if source_url else ""
+        )
+        cards.append(
+            f'<article class="job"><div class="tag">{category}</div>'
+            f'<h2><a href="/jobs/{slug}/">{title}</a></h2>'
+            f'<p class="org">{organization}</p>'
+            f'<div class="details">{"".join(details)}</div>{source_link}</article>'
+        )
+    if not cards:
+        raise ValueError("Refusing to publish an empty all-jobs archive")
+    return f"""<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>সব চাকরির বিজ্ঞপ্তি | চাকরির খবর</title>
+<meta name="description" content="বাংলাদেশের সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তি, পদ, প্রতিষ্ঠান, কর্মস্থল, প্রকাশের তারিখ ও আবেদনের শেষ তারিখ এক জায়গায় দেখুন।">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{SITE}/all-jobs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="সব চাকরির বিজ্ঞপ্তি | চাকরির খবর">
+<meta property="og:description" content="বাংলাদেশের সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তির তালিকা।">
+<meta property="og:url" content="{SITE}/all-jobs">
+<style>
+:root{{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#183b2b;background:#f4f8f5}}*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;padding:16px 20px}}header a{{color:white;text-decoration:none;font-weight:800}}main{{max-width:980px;margin:24px auto;padding:0 16px}}.intro,.job{{background:#fff;border:1px solid #dce9df;border-radius:14px;padding:18px;margin:0 0 14px;box-shadow:0 6px 20px #163c240a}}.crumb{{font-size:14px;color:#627367}}.crumb a{{color:#087b55}}h1{{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:12px 0}}h2{{font-size:19px;line-height:1.45;margin:8px 0}}.job h2 a{{color:#087b55;text-decoration:none}}.job h2 a:hover{{text-decoration:underline}}.org{{margin:0 0 9px;color:#53675b;font-weight:650}}.tag{{display:inline-block;font-size:12px;font-weight:700;color:#087b55;background:#e8f5ed;padding:3px 9px;border-radius:30px}}.details{{display:flex;flex-wrap:wrap;gap:8px 16px;color:#596c60;font-size:14px}}.source{{font-size:14px;color:#087b55;font-weight:700}}.count{{color:#64766b;font-size:14px}}footer{{text-align:center;color:#68796e;padding:26px;font-size:13px}}@media(max-width:560px){{.intro,.job{{padding:15px}}h2{{font-size:17px}}}}
+</style>
+</head>
+<body>
+<header><a href="/">চাকরির খবর</a></header>
+<main>
+<div class="intro"><nav class="crumb" aria-label="Breadcrumb"><a href="/">হোম</a> › সব চাকরি</nav><h1>বাংলাদেশের সব চাকরির বিজ্ঞপ্তি</h1><p>সরকারি ও বেসরকারি নিয়োগ বিজ্ঞপ্তির তালিকা। প্রতিটি পদের বিস্তারিত শর্ত ও আবেদনপদ্ধতি জানতে মূল নিয়োগ বিজ্ঞপ্তি যাচাই করুন।</p><p class="count">বর্তমানে {len(cards)}টি বিজ্ঞপ্তি তালিকাভুক্ত</p></div>
+<section aria-label="চাকরির তালিকা">
+{''.join(cards)}
+</section>
+</main>
+<footer><a href="/">চাকরির খবরের হোমপেজে ফিরে যান</a> · আবেদন করার আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।</footer>
+</body>
+</html>
+"""
+
 def generate() -> int:
     data = json.loads(FEED.read_text(encoding="utf-8"))
     jobs = data.get("jobs", [])
@@ -131,10 +200,13 @@ def generate() -> int:
         content = render(job, slug)
         if not target.exists() or target.read_text(encoding="utf-8") != content:
             target.write_text(content, encoding="utf-8")
+    archive_content = render_archive([job for job in jobs if isinstance(job, dict) and job.get("title")])
+    if not ARCHIVE_PATH.exists() or ARCHIVE_PATH.read_text(encoding="utf-8") != archive_content:
+        ARCHIVE_PATH.write_text(archive_content, encoding="utf-8")
     for child in OUTPUT.iterdir():
         if child.is_dir() and child.name not in wanted:
             shutil.rmtree(child)
-    print(f"Generated {len(wanted)} crawlable factual job detail pages (without incomplete JobPosting schema).")
+    print(f"Generated {len(wanted)} crawlable factual job detail pages and updated all-jobs.html (without incomplete JobPosting schema).")
     return len(wanted)
 
 
