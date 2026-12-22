@@ -367,7 +367,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("github.com/sabbir019109307/Chakrir-Khobor/issues/new", contact)
         self.assertIn("submit-website-report", report)
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("chakrir-khobor-shell-v78", worker)
+        self.assertIn("chakrir-khobor-shell-v79", worker)
         self.assertIn("'./report.html'", worker)
         self.assertIn("website_reports", function)
         self.assertIn("alter table public.website_reports enable row level security", migration)
@@ -431,7 +431,7 @@ class FrontendContractTests(unittest.TestCase):
         self.assertNotIn("GitHub Issue", contact)
         self.assertNotIn("GitHub issue", contact)
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
-        self.assertIn("chakrir-khobor-shell-v78", worker)
+        self.assertIn("chakrir-khobor-shell-v79", worker)
 
 
 
