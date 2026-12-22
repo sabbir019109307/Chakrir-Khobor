@@ -43,6 +43,95 @@ def esc(value: object) -> str:
     return html.escape(str(value or "").strip(), quote=True)
 
 
+
+DETAIL_SECTION_FIELDS = (
+    ("চাকরির বিবরণ", ("description", "job_description", "job_summary", "summary", "overview")),
+    ("দায়িত্ব", ("responsibilities", "duties", "job_responsibilities")),
+    ("যোগ্যতা", ("requirements", "qualification", "educational_qualification", "education")),
+    ("অভিজ্ঞতা", ("experience", "required_experience")),
+    ("বেতন ও সুবিধা", ("salary", "salary_range", "benefits", "compensation")),
+    ("আবেদনের নিয়ম", ("how_to_apply", "application_instructions", "application_process")),
+    ("চাকরির ধরন", ("employment_type", "job_type")),
+)
+
+
+def field_text(job: dict, keys: tuple[str, ...]) -> str:
+    for key in keys:
+        value = job.get(key)
+        if isinstance(value, list):
+            value = " · ".join(str(part).strip() for part in value if str(part).strip())
+        elif isinstance(value, dict):
+            value = " · ".join(f"{k}: {v}" for k, v in value.items() if str(v).strip())
+        text = re.sub(r"\\s+", " ", str(value or "")).strip()
+        if text:
+            return text[:8000]
+    return ""
+
+
+def has_substantive_details(job: dict) -> bool:
+    """Index a detail page only when the official feed supplies real job information."""
+    values = [field_text(job, keys) for _, keys in DETAIL_SECTION_FIELDS]
+    meaningful = [value for value in values if len(value) >= 40]
+    description = field_text(job, ("description", "job_description", "job_summary", "summary", "overview"))
+    if len(description) >= 180:
+        return True
+    return len(meaningful) >= 2 and sum(len(value) for value in meaningful) >= 200
+
+
+def truncate_text(value: str, limit: int) -> str:
+    value = re.sub(r"\\s+", " ", str(value or "")).strip()
+    if len(value) <= limit:
+        return value
+    candidate = value[:limit - 1]
+    boundary = candidate.rfind(" ")
+    if boundary >= int(limit * 0.6):
+        candidate = candidate[:boundary]
+    return candidate.rstrip(" ,।:;-—") + "…"
+
+
+def build_seo_title(title: str, organization: str) -> str:
+    brand = " | চাকরির খবর"
+    full = f"{title} — {organization}{brand}"
+    if len(full) <= 60:
+        return full
+    with_brand = f"{title}{brand}"
+    if len(with_brand) <= 60:
+        return with_brand
+    return truncate_text(title, 60)
+
+
+def build_meta_description(job: dict, title: str, organization: str) -> str:
+    parts = [title, organization]
+    location = str(job.get("location") or job.get("district") or "").strip()
+    deadline = str(job.get("deadline") or "").strip()
+    vacancy = str(job.get("vacancy") or "").strip()
+    if location:
+        parts.append("কর্মস্থল: " + location)
+    if deadline:
+        parts.append("শেষ তারিখ: " + deadline)
+    if vacancy:
+        parts.append("পদসংখ্যা: " + vacancy)
+    return truncate_text("। ".join(parts) + "। মূল বিজ্ঞপ্তি যাচাই করুন।", 155)
+
+
+def render_detail_sections(job: dict) -> str:
+    sections = []
+    for label, keys in DETAIL_SECTION_FIELDS:
+        value = field_text(job, keys)
+        if not value:
+            continue
+        paragraphs = [
+            f"<p>{esc(part)}</p>"
+            for part in re.split(r"\\n+", value)
+            if part.strip()
+        ]
+        if paragraphs:
+            sections.append(
+                f'<section class="extra-section"><h2>{esc(label)}</h2>{"".join(paragraphs)}</section>'
+            )
+    return "\\n".join(sections)
+
+
 def render(job: dict, slug: str) -> str:
     title_raw = str(job.get("title") or "চাকরির বিজ্ঞপ্তি").strip()
     organization_raw = str(job.get("organization") or "প্রতিষ্ঠানের নাম মূল বিজ্ঞপ্তিতে যাচাই করুন").strip()
@@ -76,16 +165,19 @@ def render(job: dict, slug: str) -> str:
         f'<a class="button secondary" href="{esc(application_url)}" target="_blank" rel="noopener noreferrer">অনলাইনে আবেদন ↗</a>'
         if application_url else ""
     )
-    canonical = f"https://chakrir-khobor.pages.dev/jobs/{slug}/"
-    description = esc(f"{organization_raw} — {title_raw}। প্রকাশের তারিখ, শেষ তারিখ ও মূল বিজ্ঞপ্তির লিংক দেখুন।")
+    canonical = f"{SITE}/jobs/{slug}/"
+    seo_title = esc(build_seo_title(title_raw, organization_raw))
+    description = esc(build_meta_description(job, title_raw, organization_raw))
+    robots = "index,follow" if has_substantive_details(job) else "noindex,follow"
+    extra_sections = render_detail_sections(job)
     return f'''<!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} — {organization} | চাকরির খবর</title>
+<title>{seo_title}</title>
 <meta name="description" content="{description}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{title} — {organization}">
@@ -93,22 +185,23 @@ def render(job: dict, slug: str) -> str:
 <meta property="og:url" content="{canonical}">
 <style>
 :root{{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#183b2b}}
-*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;color:#fff;padding:16px 20px}}header a{{color:#fff;text-decoration:none;font-weight:800}}main{{max-width:820px;margin:28px auto;padding:0 16px}}.card{{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:22px;box-shadow:0 8px 28px #163c2410}}.tag{{display:inline-block;background:#e8f5ed;color:#087b55;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:700}}h1{{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:14px 0 8px}}.org{{color:#52685a;font-weight:650}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}}.item{{padding:12px;background:#f5faf6;border-radius:10px;display:flex;flex-direction:column;gap:3px}}.item span{{font-size:13px;color:#607367}}.item strong{{overflow-wrap:anywhere}}.notice{{border-left:4px solid #d89b27;background:#fff8e9;padding:14px;border-radius:8px;margin:20px 0}}.actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}.button{{display:inline-block;background:#087b55;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700}}.secondary{{background:#e8f5ed;color:#087b55}}footer{{text-align:center;color:#6b7b70;font-size:13px;padding:26px}}@media(max-width:520px){{.card{{padding:17px}}}}
+*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;color:#fff;padding:16px 20px}}header a{{color:#fff;text-decoration:none;font-weight:800}}main{{max-width:820px;margin:28px auto;padding:0 16px}}.card{{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:22px;box-shadow:0 8px 28px #163c2410}}.tag{{display:inline-block;background:#e8f5ed;color:#087b55;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:700}}h1{{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:14px 0 8px}}.org{{color:#52685a;font-weight:650}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}}.item{{padding:12px;background:#f5faf6;border-radius:10px;display:flex;flex-direction:column;gap:3px}}.item span{{font-size:13px;color:#607367}}.item strong{{overflow-wrap:anywhere}}.notice{{border-left:4px solid #d89b27;background:#fff8e9;padding:14px;border-radius:8px;margin:20px 0}}.extra-section{{border-top:1px solid #e3ece5;margin-top:18px;padding-top:12px}}.extra-section h2{{font-size:19px;margin:0 0 8px}}.extra-section p{{margin:7px 0}}.actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}.button{{display:inline-block;background:#087b55;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700}}.secondary{{background:#e8f5ed;color:#087b55}}footer{{text-align:center;color:#6b7b70;font-size:13px;padding:26px}}@media(max-width:520px){{.card{{padding:17px}}}}
 </style>
 </head>
 <body>
-<header><a href="/">চাকরির খবর</a></header>
+<header><a href="/">চাকরির খবর</a> · <a href="/all-jobs">সব চাকরি</a></header>
 <main>
 <article class="card">
 <span class="tag">{category} · {source_name}</span>
 <h1>{title}</h1>
 <p class="org">{organization}</p>
 <div class="grid">{''.join(detail_rows)}</div>
+{extra_sections}
 <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই পেজে সংগৃহীত সংক্ষিপ্ত তথ্য দেখানো হয়েছে। দায়িত্ব, যোগ্যতা, অভিজ্ঞতা, বেতন, আবেদনপদ্ধতি ও অন্যান্য শর্ত সম্পূর্ণভাবে এখানে যাচাই করা হয়নি। আবেদন করার আগে মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন।</div>
 <div class="actions">{source_link}{apply_link}</div>
 </article>
 </main>
-<footer><a href="/">চাকরির খবরের সব চাকরি দেখুন</a> · তথ্যের মূল উৎস: {source_name}</footer>
+<footer><a href="/all-jobs">সব চাকরির তালিকা দেখুন</a> · <a href="/">হোম</a> · তথ্যের মূল উৎস: {source_name}</footer>
 </body>
 </html>
 '''
