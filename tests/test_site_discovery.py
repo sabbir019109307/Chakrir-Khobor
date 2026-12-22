@@ -71,18 +71,56 @@ class SiteDiscoveryTests(unittest.TestCase):
                 local = ROOT / local_name
             self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url} -> {local}")
 
-    def test_generated_job_pages_are_indexable_and_do_not_claim_incomplete_jobposting_schema(self):
+    def test_job_detail_pages_stay_noindex_until_real_description_is_available(self):
+        from scripts.generate_job_pages import has_substantive_details
+
         feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
-        jobs = feed.get("jobs", [])
+        jobs = sorted(feed.get("jobs", []), key=lambda item: str(item.get("id") or ""))
         pages = sorted((ROOT / "jobs").glob("*/index.html"))
         self.assertEqual(len(pages), len(jobs), "Every current job must have one generated detail page")
-        for page in pages:
-            html = page.read_text(encoding="utf-8")
-            self.assertIn('<meta name="robots" content="index,follow">', html)
-            self.assertIn('rel="canonical"', html)
-            self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", html)
-            self.assertNotIn('"@type":"JobPosting"', html.replace(" ", ""))
+        current_indexable = 0
+        for page, job in zip(pages, jobs):
+            page_html = page.read_text(encoding="utf-8")
+            self.assertIn('rel="canonical"', page_html)
+            self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", page_html)
+            self.assertIn('<a href="/all-jobs">সব চাকরি</a>', page_html)
+            self.assertNotIn('"@type":"JobPosting"', page_html.replace(" ", ""))
+            if has_substantive_details(job):
+                current_indexable += 1
+                self.assertIn('<meta name="robots" content="index,follow">', page_html)
+            else:
+                self.assertIn('<meta name="robots" content="noindex,follow">', page_html)
+        self.assertEqual(current_indexable, 0, "Current feed does not yet contain enough unique details to index individual job pages")
 
+    def test_substantive_job_details_can_become_indexable(self):
+        from scripts.generate_job_pages import has_substantive_details
+
+        self.assertTrue(has_substantive_details({
+            "description": "A detailed role description with duties, scope, and day-to-day responsibilities. " * 4,
+        }))
+        self.assertTrue(has_substantive_details({
+            "qualification": "Relevant degree and professional certification required, with the stated subject area and grade. " * 2,
+            "experience": "At least two years of directly relevant experience in the specified field and responsibilities. " * 2,
+        }))
+        self.assertFalse(has_substantive_details({"salary": "25000", "location": "Dhaka"}))
+
+    def test_sitemap_excludes_noindex_job_detail_pages(self):
+        from scripts.generate_job_pages import has_substantive_details
+
+        feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locations = {
+            node.text for node in sitemap.findall(".//sm:loc", namespace) if node.text
+        }
+        for job in feed.get("jobs", []):
+            raw = str(job.get("id") or job.get("job_code") or job.get("source_url") or "job").lower()
+            slug = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")[:140] or "job"
+            url = f"{SITE}/jobs/{slug}/"
+            if has_substantive_details(job):
+                self.assertIn(url, locations, f"Detailed job must be in sitemap: {url}")
+            else:
+                self.assertNotIn(url, locations, f"Thin job detail must stay out of sitemap: {url}")
 
     def test_all_jobs_archive_is_static_and_links_every_current_job_page(self):
         feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
