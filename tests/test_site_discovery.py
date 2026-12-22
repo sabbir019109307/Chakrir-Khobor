@@ -75,12 +75,14 @@ class SiteDiscoveryTests(unittest.TestCase):
         from scripts.generate_job_pages import has_substantive_details
 
         feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
-        jobs = sorted(feed.get("jobs", []), key=lambda item: str(item.get("id") or ""))
+        jobs = feed.get("jobs", [])
         pages = sorted((ROOT / "jobs").glob("*/index.html"))
         self.assertEqual(len(pages), len(jobs), "Every current job must have one generated detail page")
         current_indexable = 0
-        for page, job in zip(pages, jobs):
-            page_html = page.read_text(encoding="utf-8")
+        for job in jobs:
+            raw = str(job.get("id") or job.get("job_code") or job.get("source_url") or "job").lower()
+            slug = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")[:140] or "job"
+            page_html = (ROOT / "jobs" / slug / "index.html").read_text(encoding="utf-8")
             self.assertIn('rel="canonical"', page_html)
             self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", page_html)
             self.assertIn('<a href="/all-jobs">সব চাকরি</a>', page_html)
