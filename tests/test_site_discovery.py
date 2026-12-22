@@ -50,6 +50,8 @@ class SiteDiscoveryTests(unittest.TestCase):
         route_files = {
             "/": "index.html",
             "/all-jobs": "all-jobs.html",
+            "/government-jobs": "government-jobs.html",
+            "/private-jobs": "private-jobs.html",
             "/career-guide": "career-guide.html",
             "/company-jobs": "company-jobs.html",
             "/about": "about.html",
