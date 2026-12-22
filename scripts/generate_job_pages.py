@@ -62,7 +62,7 @@ def field_text(job: dict, keys: tuple[str, ...]) -> str:
             value = " · ".join(str(part).strip() for part in value if str(part).strip())
         elif isinstance(value, dict):
             value = " · ".join(f"{k}: {v}" for k, v in value.items() if str(v).strip())
-        text = re.sub(r"\\s+", " ", str(value or "")).strip()
+        text = re.sub(r"\s+", " ", str(value or "")).strip()
         if text:
             return text[:8000]
     return ""
@@ -79,7 +79,7 @@ def has_substantive_details(job: dict) -> bool:
 
 
 def truncate_text(value: str, limit: int) -> str:
-    value = re.sub(r"\\s+", " ", str(value or "")).strip()
+    value = re.sub(r"\s+", " ", str(value or "")).strip()
     if len(value) <= limit:
         return value
     candidate = value[:limit - 1]
@@ -122,7 +122,7 @@ def render_detail_sections(job: dict) -> str:
             continue
         paragraphs = [
             f"<p>{esc(part)}</p>"
-            for part in re.split(r"\\n+", value)
+            for part in re.split(r"\n+", value)
             if part.strip()
         ]
         if paragraphs:
