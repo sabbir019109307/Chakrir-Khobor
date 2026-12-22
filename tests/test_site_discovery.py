@@ -49,6 +49,7 @@ class SiteDiscoveryTests(unittest.TestCase):
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         route_files = {
             "/": "index.html",
+            "/all-jobs": "all-jobs.html",
             "/career-guide": "career-guide.html",
             "/company-jobs": "company-jobs.html",
             "/about": "about.html",
@@ -82,12 +83,35 @@ class SiteDiscoveryTests(unittest.TestCase):
             self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", html)
             self.assertNotIn('"@type":"JobPosting"', html.replace(" ", ""))
 
+
+    def test_all_jobs_archive_is_static_and_links_every_current_job_page(self):
+        feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
+        archive = (ROOT / "all-jobs.html").read_text(encoding="utf-8")
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locations = {
+            node.text for node in sitemap.findall(".//sm:loc", namespace) if node.text
+        }
+        self.assertIn('rel="canonical" href="https://chakrir-khobor.pages.dev/all-jobs"', archive)
+        self.assertIn('<meta name="robots" content="index,follow">', archive)
+        self.assertIn('href="./all-jobs"', homepage)
+        self.assertIn(f"{SITE}/all-jobs", locations)
+        links = set(re.findall(r'href="/jobs/([^/]+)/"', archive))
+        expected = set()
+        for job in feed.get("jobs", []):
+            raw = str(job.get("id") or job.get("job_code") or job.get("source_url") or "job").lower()
+            slug = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")[:140] or "job"
+            expected.add(slug)
+        self.assertEqual(links, expected, "The static archive must link every current job detail page")
+
     def test_service_worker_does_not_cache_dynamic_json_or_xml(self):
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn(r"if(/\.(json|xml)$/i.test(url.pathname))return;", worker)
         cache_version = re.search(r"const CACHE_NAME='chakrir-khobor-shell-v(\d+)';", worker)
         self.assertIsNotNone(cache_version, "Service worker must use a versioned shell cache")
-        self.assertGreaterEqual(int(cache_version.group(1)), 78)
+        self.assertGreaterEqual(int(cache_version.group(1)), 79)
+        self.assertIn("'./all-jobs.html'", worker)
 
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         worker_manifest = re.search(r"'\./manifest\.json\?v=(\d+)'", worker)
