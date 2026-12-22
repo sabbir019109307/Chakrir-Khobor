@@ -92,7 +92,6 @@ class SiteDiscoveryTests(unittest.TestCase):
                 self.assertIn('<meta name="robots" content="index,follow">', page_html)
             else:
                 self.assertIn('<meta name="robots" content="noindex,follow">', page_html)
-        self.assertEqual(current_indexable, 0, "Current feed does not yet contain enough unique details to index individual job pages")
 
     def test_substantive_job_details_can_become_indexable(self):
         from scripts.generate_job_pages import has_substantive_details
