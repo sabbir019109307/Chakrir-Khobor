@@ -262,7 +262,7 @@ def render_archive(jobs: list[dict]) -> str:
 </style>
 </head>
 <body>
-<header><a href="/">চাকরির খবর</a></header>
+<header><a href="/">চাকরির খবর</a><nav><a href="/all-jobs">সব চাকরি</a> · <a href="/government-jobs">সরকারি চাকরি</a> · <a href="/private-jobs">বেসরকারি চাকরি</a></nav></header>
 <main>
 <div class="intro"><nav class="crumb" aria-label="Breadcrumb"><a href="/">হোম</a> › সব চাকরি</nav><h1>বাংলাদেশের সব চাকরির বিজ্ঞপ্তি</h1><p>সরকারি ও বেসরকারি নিয়োগ বিজ্ঞপ্তির তালিকা। প্রতিটি পদের বিস্তারিত শর্ত ও আবেদনপদ্ধতি জানতে মূল নিয়োগ বিজ্ঞপ্তি যাচাই করুন।</p><p class="count">বর্তমানে {len(cards)}টি বিজ্ঞপ্তি তালিকাভুক্ত</p></div>
 <section aria-label="চাকরির তালিকা">
@@ -272,6 +272,82 @@ def render_archive(jobs: list[dict]) -> str:
 <footer><a href="/">চাকরির খবরের হোমপেজে ফিরে যান</a> · আবেদন করার আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।</footer>
 </body>
 </html>
+"""
+
+
+def render_category_archive(jobs: list[dict], category_key: str) -> str:
+    """Render an indexable, factual archive for one populated job category."""
+    if category_key not in ("government", "private"):
+        raise ValueError(f"Unsupported job category: {category_key}")
+    selected = [
+        job for job in jobs
+        if isinstance(job, dict) and job.get("title") and job.get("category") == category_key
+    ]
+    if len(selected) < 5:
+        raise ValueError(f"Refusing to publish a thin {category_key} archive")
+
+    if category_key == "government":
+        route = "/government-jobs"
+        page_title = "সরকারি চাকরির খবর | নিয়োগ বিজ্ঞপ্তি | চাকরির খবর"
+        description = "বাংলাদেশের সরকারি চাকরির খবর ও নিয়োগ বিজ্ঞপ্তি দেখুন। নিয়োগকারী দপ্তর, পদ, প্রকাশের তারিখ, আবেদনের শেষ তারিখ এবং পাওয়া গেলে মূল বিজ্ঞপ্তির লিংক দেখুন।"
+        heading = "বাংলাদেশের সরকারি চাকরির খবর ও নিয়োগ বিজ্ঞপ্তি"
+        intro = "বাংলাদেশের সরকারি দপ্তর, অধিদপ্তর, মন্ত্রণালয় ও স্বায়ত্তশাসিত প্রতিষ্ঠানের নিয়োগ বিজ্ঞপ্তি একসঙ্গে দেখুন। পদ, নিয়োগকারী প্রতিষ্ঠান, প্রকাশের তারিখ, আবেদনের শেষ তারিখ ও মূল বিজ্ঞপ্তির লিংক—মূল উৎসে যে তথ্য পাওয়া যায় তা দেখানো হয়। আবেদন করার আগে মূল বিজ্ঞপ্তিতে শিক্ষাগত যোগ্যতা, বয়সসীমা, আবেদন ফি ও অন্যান্য শর্ত নিশ্চিত করুন।"
+    else:
+        route = "/private-jobs"
+        page_title = "বেসরকারি চাকরির খবর | নিয়োগ বিজ্ঞপ্তি | চাকরির খবর"
+        description = "বাংলাদেশের বেসরকারি চাকরির খবর ও নিয়োগ বিজ্ঞপ্তি দেখুন। কোম্পানি, এনজিও, পদ, কর্মস্থল, আবেদনের শেষ তারিখ এবং পাওয়া গেলে মূল আবেদন লিংক দেখুন।"
+        heading = "বাংলাদেশের বেসরকারি চাকরির খবর ও নিয়োগ বিজ্ঞপ্তি"
+        intro = "বাংলাদেশের কোম্পানি, এনজিও ও বেসরকারি প্রতিষ্ঠানের নিয়োগ বিজ্ঞপ্তি একসঙ্গে দেখুন। প্রতিষ্ঠান, পদ, কর্মস্থল, প্রকাশের তারিখ, আবেদনের শেষ তারিখ ও মূল আবেদন লিংক—মূল উৎসে যে তথ্য পাওয়া যায় তা দেখানো হয়। আবেদন করার আগে নিয়োগদাতার নিজস্ব ওয়েবসাইটে যোগ্যতা, অভিজ্ঞতা, বেতন ও অন্যান্য শর্ত নিশ্চিত করুন।"
+
+    cards = []
+    for job in selected:
+        title = esc(job.get("title"))
+        organization = esc(job.get("organization") or job.get("source_name") or "প্রতিষ্ঠানের নাম পাওয়া যায়নি")
+        slug = slug_for(job)
+        published = esc(job.get("published_at") or "")
+        deadline = esc(job.get("deadline") or "")
+        location = esc(job.get("location") or job.get("district") or "")
+        vacancy = esc(job.get("vacancy") or "")
+        details = []
+        for label, value in (("প্রকাশ", published), ("শেষ তারিখ", deadline), ("কর্মস্থল", location), ("পদ", vacancy)):
+            if value:
+                details.append(f"<span>{label}: {value}</span>")
+        source_url = safe_url(job.get("source_url"))
+        source_link = (
+            f'<p><a class="source" href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি ↗</a></p>'
+            if source_url else ""
+        )
+        category_label = "সরকারি চাকরি" if category_key == "government" else "বেসরকারি চাকরি"
+        cards.append(
+            f'<article class="job"><span class="tag">{category_label}</span>'
+            f'<h2><a href="/jobs/{slug}/">{title}</a></h2>'
+            f'<p class="org">{organization}</p><div class="details">{"".join(details)}</div>{source_link}</article>'
+        )
+
+    return f"""<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(page_title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{SITE}{route}">
+<meta property="og:type" content="website"><meta property="og:locale" content="bn_BD">
+<meta property="og:site_name" content="চাকরির খবর"><meta property="og:title" content="{esc(page_title)}">
+<meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{SITE}{route}">
+<style>
+:root{{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#183b2b;background:#f4f8f5}}*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;padding:14px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}}header a{{color:#fff;text-decoration:none;font-weight:800}}nav{{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}}main{{max-width:980px;margin:24px auto;padding:0 16px}}.intro,.job{{background:#fff;border:1px solid #dce9df;border-radius:14px;padding:18px;margin:0 0 14px;box-shadow:0 6px 20px #163c240a}}.crumb{{font-size:14px;color:#627367}}.crumb a{{color:#087b55}}h1{{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:12px 0}}h2{{font-size:19px;line-height:1.45;margin:8px 0}}.job h2 a,.source,footer a{{color:#087b55;text-decoration:none;font-weight:700}}.org{{margin:0 0 9px;color:#53675b;font-weight:650}}.tag{{display:inline-block;font-size:12px;font-weight:700;color:#087b55;background:#e8f5ed;padding:3px 9px;border-radius:30px}}.details{{display:flex;flex-wrap:wrap;gap:8px 16px;color:#596c60;font-size:14px}}.count{{color:#64766b;font-size:14px}}footer{{text-align:center;color:#68796e;padding:26px;font-size:13px}}@media(max-width:560px){{.intro,.job{{padding:15px}}h2{{font-size:17px}}}}
+</style>
+</head>
+<body>
+<header><a href="/">চাকরির খবর</a><nav aria-label="চাকরির বিভাগ"><a href="/all-jobs">সব চাকরি</a><a href="/government-jobs">সরকারি চাকরি</a><a href="/private-jobs">বেসরকারি চাকরি</a></nav></header>
+<main>
+<div class="intro"><div class="crumb"><a href="/">হোম</a> › <a href="/all-jobs">সব চাকরি</a> › { "সরকারি চাকরি" if category_key == "government" else "বেসরকারি চাকরি" }</div>
+<h1>{heading}</h1><p>{intro}</p><p class="count">বর্তমানে {len(cards)}টি বিজ্ঞপ্তি তালিকাভুক্ত</p></div>
+<section aria-label="{heading}">{"".join(cards)}</section>
+</main>
+<footer><a href="/all-jobs">সব চাকরির তালিকা</a> · <a href="/government-jobs">সরকারি চাকরি</a> · <a href="/private-jobs">বেসরকারি চাকরি</a> · <a href="/">হোম</a><p>আবেদনের আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।</p></footer>
+</body></html>
 """
 
 def generate() -> int:
@@ -293,9 +369,21 @@ def generate() -> int:
         content = render(job, slug)
         if not target.exists() or target.read_text(encoding="utf-8") != content:
             target.write_text(content, encoding="utf-8")
-    archive_content = render_archive([job for job in jobs if isinstance(job, dict) and job.get("title")])
+    archive_jobs = [job for job in jobs if isinstance(job, dict) and job.get("title")]
+    archive_content = render_archive(archive_jobs)
     if not ARCHIVE_PATH.exists() or ARCHIVE_PATH.read_text(encoding="utf-8") != archive_content:
         ARCHIVE_PATH.write_text(archive_content, encoding="utf-8")
+
+    # Create focused public landing pages only when each category has enough listings.
+    for category_key in ("government", "private"):
+        category_path = ROOT / f"{category_key}-jobs.html"
+        category_jobs = [job for job in archive_jobs if job.get("category") == category_key]
+        if len(category_jobs) >= 5:
+            category_content = render_category_archive(category_jobs, category_key)
+            if not category_path.exists() or category_path.read_text(encoding="utf-8") != category_content:
+                category_path.write_text(category_content, encoding="utf-8")
+        elif category_path.exists():
+            category_path.unlink()
     for child in OUTPUT.iterdir():
         if child.is_dir() and child.name not in wanted:
             shutil.rmtree(child)

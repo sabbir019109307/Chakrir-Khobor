@@ -73,11 +73,11 @@ jobs:
             python scripts/collect_jobs.py
             python scripts/generate_job_pages.py
             python scripts/update_sitemap.py
-            if git diff --quiet -- jobs.json updates.json sitemap.xml jobs/; then
+            if git diff --quiet -- jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html; then
               echo "No job-data changes."
               exit 0
             fi
-            git add jobs.json updates.json sitemap.xml jobs/
+            git add jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html
             git commit -m "Update automatically collected job notices and sitemap"
             if git push origin HEAD:main; then
               exit 0

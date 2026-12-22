@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the homepage sitemap date and list generated canonical job detail pages."""
+"""Refresh the homepage and generated job URLs in the XML sitemap."""
 from __future__ import annotations
 
 import json
@@ -41,24 +41,39 @@ def update_sitemap() -> bool:
     if replacements != 1:
         raise ValueError("Could not find exactly one homepage URL with a lastmod field in sitemap.xml")
 
-    # Replace generated job URLs from the current output directory; leave curated pages untouched.
+    # Replace generated job details and category pages so removed pages cannot linger.
     updated = re.sub(
         r"\s*<url>\s*<loc>" + re.escape(SITE) + r"/jobs/[^<]+</loc>.*?</url>",
         "",
         updated,
         flags=re.S,
     )
+    for category_key in ("government", "private"):
+        category_url = f"{SITE}/{category_key}-jobs"
+        updated = re.sub(
+            r"\s*<url>\s*<loc>" + re.escape(category_url) + r"</loc>.*?</url>",
+            "",
+            updated,
+            flags=re.S,
+        )
+
+    entries = []
+    for category_key in ("government", "private"):
+        category_page = ROOT / f"{category_key}-jobs.html"
+        if category_page.exists():
+            page_html = category_page.read_text(encoding="utf-8")
+            if 'name="robots" content="index,follow"' in page_html:
+                entries.append(
+                    f"  <url><loc>{SITE}/{category_key}-jobs</loc><lastmod>{lastmod}</lastmod><changefreq>hourly</changefreq><priority>0.85</priority></url>"
+                )
+
     job_pages = sorted((ROOT / "jobs").glob("*/index.html")) if (ROOT / "jobs").exists() else []
-    indexable_pages = []
     for page in job_pages:
         page_html = page.read_text(encoding="utf-8")
         if 'name="robots" content="noindex,follow"' in page_html:
             continue
-        indexable_pages.append(page)
-    entries = [
-        f"  <url><loc>{SITE}/jobs/{quote(page.parent.name)}/</loc></url>"
-        for page in indexable_pages
-    ]
+        entries.append(f"  <url><loc>{SITE}/jobs/{quote(page.parent.name)}/</loc></url>")
+
     block = "\n" + "\n".join(entries) + "\n" if entries else "\n"
     updated = re.sub(r"</urlset>\s*$", block + "</urlset>\n", updated)
     if updated != sitemap:
@@ -69,6 +84,14 @@ def update_sitemap() -> bool:
 
 if __name__ == "__main__":
     changed = update_sitemap()
-    count = len(list((ROOT / "jobs").glob("*/index.html"))) if (ROOT / "jobs").exists() else 0
-    indexable_count = len([page for page in (ROOT / "jobs").glob("*/index.html") if 'name="robots" content="noindex,follow"' not in page.read_text(encoding="utf-8")]) if (ROOT / "jobs").exists() else 0
-    print(f"Sitemap {'updated' if changed else 'already current'}; homepage lastmod {feed_lastmod()}; indexable job detail URLs: {indexable_count} of {count}.")
+    job_count = len(list((ROOT / "jobs").glob("*/index.html"))) if (ROOT / "jobs").exists() else 0
+    category_count = sum((ROOT / f"{category}-jobs.html").exists() for category in ("government", "private"))
+    indexable_count = sum(
+        'name="robots" content="noindex,follow"' not in page.read_text(encoding="utf-8")
+        for page in (ROOT / "jobs").glob("*/index.html")
+    ) if (ROOT / "jobs").exists() else 0
+    print(
+        f"Sitemap {'updated' if changed else 'already current'}; "
+        f"homepage lastmod {feed_lastmod()}; category archives: {category_count}; "
+        f"indexable job detail URLs: {indexable_count} of {job_count}."
+    )
