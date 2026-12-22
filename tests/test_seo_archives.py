@@ -36,7 +36,7 @@ class SEOArchiveTests(unittest.TestCase):
         self.assertIn("<title>বেসরকারি চাকরির খবর", page)
         self.assertIn('href="https://chakrir-khobor.pages.dev/private-jobs"', page)
         self.assertIn("বেসরকারি পদ 0", page)
-        self.assertNotIn("সরকারি পদ 0", page)
+        self.assertNotIn(">সরকারি পদ 0</a>", page)
 
     def test_category_archive_refuses_thin_content(self):
         with self.assertRaises(ValueError):
