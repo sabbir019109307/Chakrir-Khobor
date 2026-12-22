@@ -24,9 +24,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Install browser test runner
@@ -44,7 +44,7 @@ jobs:
         run: python scripts/monitor_site.py
       - name: Save daily report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chakrir-khobor-monitor-report-${{ github.run_number }}
           path: monitor-report/
@@ -52,7 +52,7 @@ jobs:
           retention-days: 30
       - name: Send daily report securely to the admin dashboard
         if: always()
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           MONITOR_OUTCOME: ${{ steps.monitor.outcome }}
         with:
