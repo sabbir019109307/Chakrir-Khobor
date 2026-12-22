@@ -6,7 +6,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 PAGES = [
-    "index.html", "site-admin.html", "collection-report.html", "candidate.html", "company-jobs.html", "career-guide.html", "employer-dashboard.html", "apply.html", "admin-reports.html",
+    "index.html", "all-jobs.html", "site-admin.html", "collection-report.html", "candidate.html", "company-jobs.html", "career-guide.html", "employer-dashboard.html", "apply.html", "admin-reports.html",
     "about.html", "contact.html", "report.html", "privacy.html", "terms.html",
     "application-tracker.html", "cv-builder.html", "skill-test.html", "salary-guide.html",
 ]
@@ -100,7 +100,7 @@ def main():
         failures.append("candidate.html: Bengali job collection/CV matching schedule copy is incorrect")
     if expected_en_schedule not in candidate_page:
         failures.append("candidate.html: English job collection/CV matching schedule copy is incorrect")
-    if "chakrir-khobor-shell-v78" not in shell:
+    if "chakrir-khobor-shell-v79" not in shell:
         failures.append("sw.js: cache version was not refreshed after the report page update")
     report_page = Path("report.html").read_text(encoding="utf-8") if Path("report.html").exists() else ""
     if 'id="reportGuidance"' not in report_page or "মূল নিয়োগদাতা বা অফিসিয়াল বিজ্ঞপ্তির সঙ্গে" not in report_page:
