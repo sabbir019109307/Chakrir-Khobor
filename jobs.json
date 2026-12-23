@@ -1,9 +1,104 @@
 {
-  "updated_at": "2026-12-23T08:58:11.179332+00:00",
+  "updated_at": "2026-12-23T10:12:50.083283+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
   "count": 173,
   "jobs": [
+    {
+      "id": "teletalk-15873",
+      "title": "অফিস সহায়ক",
+      "organization": "বন অধিদপ্তর",
+      "category": "government",
+      "division": null,
+      "district": null,
+      "districts": [],
+      "location": null,
+      "published_at": null,
+      "deadline": "2027-01-14",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://ccffd.teletalk.com.bd/",
+      "job_code": "15873",
+      "vacancy": "220",
+      "collected_at": "2026-12-23T10:13:07.766683+00:00",
+      "first_seen": "2026-12-23T10:12:50.083283+00:00",
+      "new_until": "2026-12-30T10:12:50.083283+00:00"
+    },
+    {
+      "id": "teletalk-15872",
+      "title": "অফিস সহকারী কাম কম্পিউটার মুদ্রাক্ষরিক",
+      "organization": "বন অধিদপ্তর",
+      "category": "government",
+      "division": null,
+      "district": null,
+      "districts": [],
+      "location": null,
+      "published_at": null,
+      "deadline": "2027-01-14",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://ccffd.teletalk.com.bd/",
+      "job_code": "15872",
+      "vacancy": "94",
+      "collected_at": "2026-12-23T10:13:07.767065+00:00",
+      "first_seen": "2026-12-23T10:12:50.083283+00:00",
+      "new_until": "2026-12-30T10:12:50.083283+00:00"
+    },
+    {
+      "id": "teletalk-15871",
+      "title": "সার্ভেয়ার",
+      "organization": "বন অধিদপ্তর",
+      "category": "government",
+      "division": null,
+      "district": null,
+      "districts": [],
+      "location": null,
+      "published_at": null,
+      "deadline": "2027-01-14",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://ccffd.teletalk.com.bd/",
+      "job_code": "15871",
+      "vacancy": "08",
+      "collected_at": "2026-12-23T10:13:07.767354+00:00",
+      "first_seen": "2026-12-23T10:12:50.083283+00:00",
+      "new_until": "2026-12-30T10:12:50.083283+00:00"
+    },
+    {
+      "id": "teletalk-15870",
+      "title": "ড্রাফটসম্যান (নন-ডিপ্লোমাধারী)",
+      "organization": "বন অধিদপ্তর",
+      "category": "government",
+      "division": null,
+      "district": null,
+      "districts": [],
+      "location": null,
+      "published_at": null,
+      "deadline": "2027-01-14",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://ccffd.teletalk.com.bd/",
+      "job_code": "15870",
+      "vacancy": "07",
+      "collected_at": "2026-12-23T10:13:07.767693+00:00",
+      "first_seen": "2026-12-23T10:12:50.083283+00:00",
+      "new_until": "2026-12-30T10:12:50.083283+00:00"
+    },
+    {
+      "id": "teletalk-15869",
+      "title": "সাঁটমুদ্রাক্ষরিক কাম-কম্পিউটার অপারেটর",
+      "organization": "বন অধিদপ্তর",
+      "category": "government",
+      "division": null,
+      "district": null,
+      "districts": [],
+      "location": null,
+      "published_at": null,
+      "deadline": "2027-01-14",
+      "source_name": "Teletalk Alljobs",
+      "source_url": "https://ccffd.teletalk.com.bd/",
+      "job_code": "15869",
+      "vacancy": "16",
+      "collected_at": "2026-12-23T10:13:07.768026+00:00",
+      "first_seen": "2026-12-23T10:12:50.083283+00:00",
+      "new_until": "2026-12-30T10:12:50.083283+00:00"
+    },
     {
       "id": "teletalk-15868",
       "title": "অফিস সহায়ক",
@@ -21,7 +116,7 @@
       "source_url": "https://zpngn.teletalk.com.bd/",
       "job_code": "15868",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.232246+00:00",
+      "collected_at": "2026-12-23T10:13:07.807449+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -42,7 +137,7 @@
       "source_url": "https://zpngn.teletalk.com.bd/",
       "job_code": "15867",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.232739+00:00",
+      "collected_at": "2026-12-23T10:13:07.807799+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -63,7 +158,7 @@
       "source_url": "https://dcsylhet.teletalk.com.bd/",
       "job_code": "15866",
       "vacancy": "05",
-      "collected_at": "2026-12-23T08:58:27.245740+00:00",
+      "collected_at": "2026-12-23T10:13:07.817304+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -84,7 +179,7 @@
       "source_url": "https://dcsylhet.teletalk.com.bd/",
       "job_code": "15865",
       "vacancy": "16",
-      "collected_at": "2026-12-23T08:58:27.246223+00:00",
+      "collected_at": "2026-12-23T10:13:07.817663+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -99,7 +194,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/assistant-manager-operations-brac-learning-center-blc-3245?bulk=false",
       "location": "BRAC Field Office",
-      "collected_at": "2026-12-23T08:58:49.963086+00:00",
+      "collected_at": "2026-12-23T10:13:31.373241+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
@@ -116,7 +211,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/lead-legal-aid-and-policy-advocacy-social-empowerment-and-legal-protection-programme-3242?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:49.963302+00:00",
+      "collected_at": "2026-12-23T10:13:31.373413+00:00",
       "districts": [
         "dhaka"
       ],
@@ -139,7 +234,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15864",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.178234+00:00",
+      "collected_at": "2026-12-23T10:13:07.770009+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -158,7 +253,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15863",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.178726+00:00",
+      "collected_at": "2026-12-23T10:13:07.770392+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -177,7 +272,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15862",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.179191+00:00",
+      "collected_at": "2026-12-23T10:13:07.770786+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -196,7 +291,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15861",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.179748+00:00",
+      "collected_at": "2026-12-23T10:13:07.771154+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -215,7 +310,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15860",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.180184+00:00",
+      "collected_at": "2026-12-23T10:13:07.771476+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -234,7 +329,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15859",
       "vacancy": "19",
-      "collected_at": "2026-12-23T08:58:27.180605+00:00",
+      "collected_at": "2026-12-23T10:13:07.771776+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -253,7 +348,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15858",
       "vacancy": "22",
-      "collected_at": "2026-12-23T08:58:27.181045+00:00",
+      "collected_at": "2026-12-23T10:13:07.772084+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -272,7 +367,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15857",
       "vacancy": "21",
-      "collected_at": "2026-12-23T08:58:27.181469+00:00",
+      "collected_at": "2026-12-23T10:13:07.772387+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -291,7 +386,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15856",
       "vacancy": "18",
-      "collected_at": "2026-12-23T08:58:27.181895+00:00",
+      "collected_at": "2026-12-23T10:13:07.772698+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -310,7 +405,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15855",
       "vacancy": "34",
-      "collected_at": "2026-12-23T08:58:27.182314+00:00",
+      "collected_at": "2026-12-23T10:13:07.773006+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -329,102 +424,7 @@
       "source_url": "https://biwta.teletalk.com.bd/",
       "job_code": "15854",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.182743+00:00",
-      "first_seen": "2026-12-21T10:43:33.762731+00:00",
-      "new_until": "2026-12-28T10:43:33.762731+00:00"
-    },
-    {
-      "id": "teletalk-15853",
-      "title": "মাস্টার পাইলট",
-      "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
-      "category": "government",
-      "division": null,
-      "district": null,
-      "districts": [],
-      "location": null,
-      "published_at": "2026-12-22",
-      "deadline": "2027-01-20",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://biwta.teletalk.com.bd/",
-      "job_code": "15853",
-      "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.183188+00:00",
-      "first_seen": "2026-12-21T10:43:33.762731+00:00",
-      "new_until": "2026-12-28T10:43:33.762731+00:00"
-    },
-    {
-      "id": "teletalk-15852",
-      "title": "সহকারী সমন্বয় কর্মকর্তা/তৎসম",
-      "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
-      "category": "government",
-      "division": null,
-      "district": null,
-      "districts": [],
-      "location": null,
-      "published_at": "2026-12-22",
-      "deadline": "2027-01-20",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://biwta.teletalk.com.bd/",
-      "job_code": "15852",
-      "vacancy": "05",
-      "collected_at": "2026-12-23T08:58:27.183740+00:00",
-      "first_seen": "2026-12-21T10:43:33.762731+00:00",
-      "new_until": "2026-12-28T10:43:33.762731+00:00"
-    },
-    {
-      "id": "teletalk-15851",
-      "title": "চিকিৎসা কর্মকর্তা",
-      "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
-      "category": "government",
-      "division": null,
-      "district": null,
-      "districts": [],
-      "location": null,
-      "published_at": "2026-12-22",
-      "deadline": "2027-01-20",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://biwta.teletalk.com.bd/",
-      "job_code": "15851",
-      "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.184186+00:00",
-      "first_seen": "2026-12-21T10:43:33.762731+00:00",
-      "new_until": "2026-12-28T10:43:33.762731+00:00"
-    },
-    {
-      "id": "teletalk-15850",
-      "title": "সহকারী নৌ-স্থপতি এবং প্রকল্প কর্মকর্তা",
-      "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
-      "category": "government",
-      "division": null,
-      "district": null,
-      "districts": [],
-      "location": null,
-      "published_at": "2026-12-22",
-      "deadline": "2027-01-20",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://biwta.teletalk.com.bd/",
-      "job_code": "15850",
-      "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.184724+00:00",
-      "first_seen": "2026-12-21T10:43:33.762731+00:00",
-      "new_until": "2026-12-28T10:43:33.762731+00:00"
-    },
-    {
-      "id": "teletalk-15849",
-      "title": "সহকারী পরিচালক (মেরিন সেফটি)",
-      "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
-      "category": "government",
-      "division": null,
-      "district": null,
-      "districts": [],
-      "location": null,
-      "published_at": "2026-12-22",
-      "deadline": "2027-01-20",
-      "source_name": "Teletalk Alljobs",
-      "source_url": "https://biwta.teletalk.com.bd/",
-      "job_code": "15849",
-      "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.185212+00:00",
+      "collected_at": "2026-12-23T10:13:07.773302+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -445,7 +445,7 @@
       "source_url": "https://digraj.teletalk.com.bd/digraj2026/",
       "job_code": "15737",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.230386+00:00",
+      "collected_at": "2026-12-23T10:13:07.806072+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -466,7 +466,7 @@
       "source_url": "https://dcmagura.teletalk.com.bd/",
       "job_code": "15832",
       "vacancy": "06",
-      "collected_at": "2026-12-23T08:58:27.240700+00:00",
+      "collected_at": "2026-12-23T10:13:07.813639+00:00",
       "first_seen": "2026-12-20T12:27:06.320670+00:00",
       "new_until": "2026-12-27T12:27:06.320670+00:00"
     },
@@ -481,7 +481,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/senior-officer-content-development-brac-education-programme-3238?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:49.963472+00:00",
+      "collected_at": "2026-12-23T10:13:31.373560+00:00",
       "districts": [
         "dhaka"
       ],
@@ -500,7 +500,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/divisional-manager-brac-education-programme-3237?bulk=false",
       "location": "Field Office",
-      "collected_at": "2026-12-23T08:58:49.963654+00:00",
+      "collected_at": "2026-12-23T10:13:31.373671+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
@@ -523,7 +523,7 @@
       "source_url": "https://spmanikganj.teletalk.com.bd/",
       "job_code": "15780",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.219202+00:00",
+      "collected_at": "2026-12-23T10:13:07.797862+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -544,7 +544,7 @@
       "source_url": "https://spmanikganj.teletalk.com.bd/",
       "job_code": "15779",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.219718+00:00",
+      "collected_at": "2026-12-23T10:13:07.798224+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -565,7 +565,7 @@
       "source_url": "https://dcchandpur.teletalk.com.bd/",
       "job_code": "15702",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.224495+00:00",
+      "collected_at": "2026-12-23T10:13:07.801735+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -586,7 +586,7 @@
       "source_url": "https://dclakshmipur.teletalk.com.bd/",
       "job_code": "15732",
       "vacancy": "06",
-      "collected_at": "2026-12-23T08:58:27.228749+00:00",
+      "collected_at": "2026-12-23T10:13:07.804845+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -607,7 +607,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15827",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.233290+00:00",
+      "collected_at": "2026-12-23T10:13:07.808211+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -628,7 +628,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15826",
       "vacancy": "171",
-      "collected_at": "2026-12-23T08:58:27.233748+00:00",
+      "collected_at": "2026-12-23T10:13:07.808548+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -649,7 +649,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15825",
       "vacancy": "07",
-      "collected_at": "2026-12-23T08:58:27.234180+00:00",
+      "collected_at": "2026-12-23T10:13:07.808866+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -670,7 +670,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15824",
       "vacancy": "06",
-      "collected_at": "2026-12-23T08:58:27.234689+00:00",
+      "collected_at": "2026-12-23T10:13:07.809225+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -691,7 +691,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15823",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.235138+00:00",
+      "collected_at": "2026-12-23T10:13:07.809558+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -712,7 +712,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15822",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.235587+00:00",
+      "collected_at": "2026-12-23T10:13:07.809890+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -733,7 +733,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15821",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.236025+00:00",
+      "collected_at": "2026-12-23T10:13:07.810206+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -754,7 +754,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15820",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.236526+00:00",
+      "collected_at": "2026-12-23T10:13:07.810590+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -775,7 +775,7 @@
       "source_url": "https://csjashore.teletalk.com.bd/",
       "job_code": "15819",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.237008+00:00",
+      "collected_at": "2026-12-23T10:13:07.810950+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -790,7 +790,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/15-dec-26/head-of-operations-one-pharmacy/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.037853+00:00",
+      "collected_at": "2026-12-23T10:13:32.420825+00:00",
       "districts": [
         "dhaka"
       ],
@@ -809,7 +809,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/etp-operator-brac-dairy-and-food-project-3232?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur",
-      "collected_at": "2026-12-23T08:58:49.963825+00:00",
+      "collected_at": "2026-12-23T10:13:31.373783+00:00",
       "districts": [
         "gazipur"
       ],
@@ -828,7 +828,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-sales-brac-fisheries-3231?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-23T08:58:49.963980+00:00",
+      "collected_at": "2026-12-23T10:13:31.373886+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
@@ -851,7 +851,7 @@
       "source_url": "https://dcshariatpur.teletalk.com.bd/",
       "job_code": "15701",
       "vacancy": "07",
-      "collected_at": "2026-12-23T08:58:27.220220+00:00",
+      "collected_at": "2026-12-23T10:13:07.798593+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -872,7 +872,7 @@
       "source_url": "https://dcshariatpur.teletalk.com.bd/",
       "job_code": "15700",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.220656+00:00",
+      "collected_at": "2026-12-23T10:13:07.798899+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -893,7 +893,7 @@
       "source_url": "https://dcshariatpur.teletalk.com.bd/",
       "job_code": "15699",
       "vacancy": "10",
-      "collected_at": "2026-12-23T08:58:27.221075+00:00",
+      "collected_at": "2026-12-23T10:13:07.799198+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -914,7 +914,7 @@
       "source_url": "https://dcshariatpur.teletalk.com.bd/",
       "job_code": "15698",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.221485+00:00",
+      "collected_at": "2026-12-23T10:13:07.799513+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -935,7 +935,7 @@
       "source_url": "https://dcshariatpur.teletalk.com.bd/",
       "job_code": "15697",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.221974+00:00",
+      "collected_at": "2026-12-23T10:13:07.799856+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -956,7 +956,7 @@
       "source_url": "https://dcshariatpur.teletalk.com.bd/",
       "job_code": "15696",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.222392+00:00",
+      "collected_at": "2026-12-23T10:13:07.800159+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -977,7 +977,7 @@
       "source_url": "https://dcnoakhali.teletalk.com.bd/",
       "job_code": "15688",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.229317+00:00",
+      "collected_at": "2026-12-23T10:13:07.805277+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -998,7 +998,7 @@
       "source_url": "https://dcnoakhali.teletalk.com.bd/",
       "job_code": "15687",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.229805+00:00",
+      "collected_at": "2026-12-23T10:13:07.805641+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1019,7 +1019,7 @@
       "source_url": "https://dckushtia.teletalk.com.bd/dckushtia2026/",
       "job_code": "15707",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.238425+00:00",
+      "collected_at": "2026-12-23T10:13:07.812003+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1040,7 +1040,7 @@
       "source_url": "https://dckushtia.teletalk.com.bd/dckushtia2026/",
       "job_code": "15706",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.238894+00:00",
+      "collected_at": "2026-12-23T10:13:07.812333+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1061,7 +1061,7 @@
       "source_url": "https://dckushtia.teletalk.com.bd/dckushtia2026/",
       "job_code": "15705",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.239311+00:00",
+      "collected_at": "2026-12-23T10:13:07.812641+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1082,7 +1082,7 @@
       "source_url": "https://dckushtia.teletalk.com.bd/dckushtia2026/",
       "job_code": "15704",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.239775+00:00",
+      "collected_at": "2026-12-23T10:13:07.812964+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1103,7 +1103,7 @@
       "source_url": "https://dckushtia.teletalk.com.bd/dckushtia2026/",
       "job_code": "15703",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.240223+00:00",
+      "collected_at": "2026-12-23T10:13:07.813286+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1118,7 +1118,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-potato-brac-seed-and-agro-enterprise-3227?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-23T08:58:49.964142+00:00",
+      "collected_at": "2026-12-23T10:13:31.373993+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -1135,7 +1135,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-pds-brac-seed-and-agro-enterprise-3226?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-23T08:58:49.964297+00:00",
+      "collected_at": "2026-12-23T10:13:31.374088+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -1152,7 +1152,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-procurement-brac-dairy-and-food-project-3218?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur, Dhaka",
-      "collected_at": "2026-12-23T08:58:49.964455+00:00",
+      "collected_at": "2026-12-23T10:13:31.374187+00:00",
       "districts": [
         "gazipur",
         "dhaka"
@@ -1178,7 +1178,7 @@
       "source_url": "https://spbandarban.teletalk.com.bd/index.php",
       "job_code": "15686",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.223502+00:00",
+      "collected_at": "2026-12-23T10:13:07.800989+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1199,7 +1199,7 @@
       "source_url": "https://spbandarban.teletalk.com.bd/index.php",
       "job_code": "15685",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.223954+00:00",
+      "collected_at": "2026-12-23T10:13:07.801308+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1220,7 +1220,7 @@
       "source_url": "https://dckc.teletalk.com.bd/dckc_2024_2026/",
       "job_code": "15683",
       "vacancy": "12",
-      "collected_at": "2026-12-23T08:58:27.228210+00:00",
+      "collected_at": "2026-12-23T10:13:07.804429+00:00",
       "first_seen": "2026-12-10T14:26:47.262694+00:00",
       "new_until": "2026-12-17T14:26:47.262694+00:00"
     },
@@ -1241,7 +1241,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15453",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.208431+00:00",
+      "collected_at": "2026-12-23T10:13:07.790024+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -1256,7 +1256,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/10-dec-26/software-engineer-mid-level/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.038167+00:00",
+      "collected_at": "2026-12-23T10:13:32.421075+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1275,7 +1275,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram",
-      "collected_at": "2026-12-23T08:59:01.078829+00:00",
+      "collected_at": "2026-12-23T10:13:43.278527+00:00",
       "districts": [
         "chattogram"
       ],
@@ -1300,7 +1300,7 @@
       "source_url": "https://digctg.teletalk.com.bd/",
       "job_code": "15661",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.222947+00:00",
+      "collected_at": "2026-12-23T10:13:07.800562+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1321,7 +1321,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15660",
       "vacancy": "27",
-      "collected_at": "2026-12-23T08:58:27.241187+00:00",
+      "collected_at": "2026-12-23T10:13:07.813996+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1342,7 +1342,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15659",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.241672+00:00",
+      "collected_at": "2026-12-23T10:13:07.814344+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1363,7 +1363,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15658",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.242152+00:00",
+      "collected_at": "2026-12-23T10:13:07.814700+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1384,7 +1384,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/",
       "job_code": "15657",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.242646+00:00",
+      "collected_at": "2026-12-23T10:13:07.815051+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1405,7 +1405,7 @@
       "source_url": "https://dcnarail.teletalk.com.bd/dcnarail202611/",
       "job_code": "15656",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.243096+00:00",
+      "collected_at": "2026-12-23T10:13:07.815374+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1426,7 +1426,7 @@
       "source_url": "https://rrfrangpur.teletalk.com.bd/rrfrang2026/",
       "job_code": "15655",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.251537+00:00",
+      "collected_at": "2026-12-23T10:13:07.821466+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1447,7 +1447,7 @@
       "source_url": "https://rrfrangpur.teletalk.com.bd/rrfrang2026/",
       "job_code": "15654",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.251998+00:00",
+      "collected_at": "2026-12-23T10:13:07.821785+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1462,7 +1462,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram, Dhaka",
-      "collected_at": "2026-12-23T08:59:01.077098+00:00",
+      "collected_at": "2026-12-23T10:13:43.277109+00:00",
       "districts": [
         "chattogram",
         "dhaka"
@@ -1488,7 +1488,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15644",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.225025+00:00",
+      "collected_at": "2026-12-23T10:13:07.802124+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1509,7 +1509,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15643",
       "vacancy": "10",
-      "collected_at": "2026-12-23T08:58:27.225451+00:00",
+      "collected_at": "2026-12-23T10:13:07.802447+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1530,7 +1530,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15642",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.225902+00:00",
+      "collected_at": "2026-12-23T10:13:07.802764+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1551,7 +1551,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15641",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.226332+00:00",
+      "collected_at": "2026-12-23T10:13:07.803073+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1572,7 +1572,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15640",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.226818+00:00",
+      "collected_at": "2026-12-23T10:13:07.803413+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1593,7 +1593,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15639",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.227251+00:00",
+      "collected_at": "2026-12-23T10:13:07.803732+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1614,7 +1614,7 @@
       "source_url": "https://dcfeni.teletalk.com.bd/dcfeni202608/",
       "job_code": "15638",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.227744+00:00",
+      "collected_at": "2026-12-23T10:13:07.804089+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1635,7 +1635,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15647",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.230848+00:00",
+      "collected_at": "2026-12-23T10:13:07.806402+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1656,7 +1656,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15646",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.231280+00:00",
+      "collected_at": "2026-12-23T10:13:07.806741+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1677,7 +1677,7 @@
       "source_url": "https://dcrajshahi.teletalk.com.bd/",
       "job_code": "15645",
       "vacancy": "07",
-      "collected_at": "2026-12-23T08:58:27.231785+00:00",
+      "collected_at": "2026-12-23T10:13:07.807102+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1692,7 +1692,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.038464+00:00",
+      "collected_at": "2026-12-23T10:13:32.421297+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1711,7 +1711,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.038749+00:00",
+      "collected_at": "2026-12-23T10:13:32.421504+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1730,7 +1730,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-23T08:58:51.039027+00:00",
+      "collected_at": "2026-12-23T10:13:32.421713+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1749,7 +1749,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.039272+00:00",
+      "collected_at": "2026-12-23T10:13:32.421895+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1768,7 +1768,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.039532+00:00",
+      "collected_at": "2026-12-23T10:13:32.422083+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1787,7 +1787,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.039801+00:00",
+      "collected_at": "2026-12-23T10:13:32.422254+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1806,7 +1806,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.040043+00:00",
+      "collected_at": "2026-12-23T10:13:32.422417+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1825,7 +1825,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.040302+00:00",
+      "collected_at": "2026-12-23T10:13:32.422622+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1844,7 +1844,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.040566+00:00",
+      "collected_at": "2026-12-23T10:13:32.422802+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1863,7 +1863,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.040853+00:00",
+      "collected_at": "2026-12-23T10:13:32.422980+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1882,7 +1882,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.041115+00:00",
+      "collected_at": "2026-12-23T10:13:32.423169+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1901,7 +1901,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.041370+00:00",
+      "collected_at": "2026-12-23T10:13:32.423351+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1920,7 +1920,7 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-23T08:58:51.041617+00:00",
+      "collected_at": "2026-12-23T10:13:32.423539+00:00",
       "districts": [
         "dhaka"
       ],
@@ -1945,7 +1945,7 @@
       "source_url": "https://sylvat.teletalk.com.bd/",
       "job_code": "15637",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.246762+00:00",
+      "collected_at": "2026-12-23T10:13:07.818048+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1966,7 +1966,7 @@
       "source_url": "https://sylvat.teletalk.com.bd/",
       "job_code": "15636",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.247226+00:00",
+      "collected_at": "2026-12-23T10:13:07.818384+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1987,7 +1987,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15616",
       "vacancy": "11",
-      "collected_at": "2026-12-23T08:58:27.210800+00:00",
+      "collected_at": "2026-12-23T10:13:07.791661+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2008,7 +2008,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15615",
       "vacancy": "14",
-      "collected_at": "2026-12-23T08:58:27.211292+00:00",
+      "collected_at": "2026-12-23T10:13:07.792018+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2029,7 +2029,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15614",
       "vacancy": "09",
-      "collected_at": "2026-12-23T08:58:27.211784+00:00",
+      "collected_at": "2026-12-23T10:13:07.792365+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2050,7 +2050,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15613",
       "vacancy": "14",
-      "collected_at": "2026-12-23T08:58:27.212208+00:00",
+      "collected_at": "2026-12-23T10:13:07.792685+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2071,7 +2071,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15612",
       "vacancy": "12",
-      "collected_at": "2026-12-23T08:58:27.212612+00:00",
+      "collected_at": "2026-12-23T10:13:07.792982+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2092,7 +2092,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15611",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.213043+00:00",
+      "collected_at": "2026-12-23T10:13:07.793287+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2113,7 +2113,7 @@
       "source_url": "https://tax23.teletalk.com.bd/tax23_2026/",
       "job_code": "15610",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.213456+00:00",
+      "collected_at": "2026-12-23T10:13:07.793703+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2134,7 +2134,7 @@
       "source_url": "https://dcjashore.teletalk.com.bd/",
       "job_code": "15618",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.237464+00:00",
+      "collected_at": "2026-12-23T10:13:07.811281+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2155,7 +2155,7 @@
       "source_url": "https://dcjashore.teletalk.com.bd/",
       "job_code": "15617",
       "vacancy": "42",
-      "collected_at": "2026-12-23T08:58:27.237916+00:00",
+      "collected_at": "2026-12-23T10:13:07.811620+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2176,7 +2176,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15497",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.185906+00:00",
+      "collected_at": "2026-12-23T10:13:07.773842+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2195,7 +2195,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15493",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.186434+00:00",
+      "collected_at": "2026-12-23T10:13:07.774231+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2216,7 +2216,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15491",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.186963+00:00",
+      "collected_at": "2026-12-23T10:13:07.774618+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2235,7 +2235,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15488",
       "vacancy": "20",
-      "collected_at": "2026-12-23T08:58:27.187467+00:00",
+      "collected_at": "2026-12-23T10:13:07.774984+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2254,7 +2254,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15483",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.188050+00:00",
+      "collected_at": "2026-12-23T10:13:07.775376+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2273,7 +2273,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15472",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.188603+00:00",
+      "collected_at": "2026-12-23T10:13:07.775789+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2292,7 +2292,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15470",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.189138+00:00",
+      "collected_at": "2026-12-23T10:13:07.776163+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2313,7 +2313,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15467",
       "vacancy": "07",
-      "collected_at": "2026-12-23T08:58:27.189656+00:00",
+      "collected_at": "2026-12-23T10:13:07.776548+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2332,7 +2332,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15464",
       "vacancy": "10",
-      "collected_at": "2026-12-23T08:58:27.190163+00:00",
+      "collected_at": "2026-12-23T10:13:07.776913+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2351,7 +2351,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15460",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.190702+00:00",
+      "collected_at": "2026-12-23T10:13:07.777290+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2370,7 +2370,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15455",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.191213+00:00",
+      "collected_at": "2026-12-23T10:13:07.777664+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2389,7 +2389,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15448",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.191799+00:00",
+      "collected_at": "2026-12-23T10:13:07.778084+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2410,7 +2410,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15441",
       "vacancy": "12",
-      "collected_at": "2026-12-23T08:58:27.192327+00:00",
+      "collected_at": "2026-12-23T10:13:07.778472+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2429,7 +2429,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15437",
       "vacancy": "15",
-      "collected_at": "2026-12-23T08:58:27.192860+00:00",
+      "collected_at": "2026-12-23T10:13:07.778849+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2448,7 +2448,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15432",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.193488+00:00",
+      "collected_at": "2026-12-23T10:13:07.779304+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2469,7 +2469,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15499",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.194131+00:00",
+      "collected_at": "2026-12-23T10:13:07.779788+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2488,7 +2488,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15490",
       "vacancy": "09",
-      "collected_at": "2026-12-23T08:58:27.194622+00:00",
+      "collected_at": "2026-12-23T10:13:07.780151+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2509,7 +2509,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15486",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.195175+00:00",
+      "collected_at": "2026-12-23T10:13:07.780556+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2530,7 +2530,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15480",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.195705+00:00",
+      "collected_at": "2026-12-23T10:13:07.780933+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2549,7 +2549,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15477",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.196218+00:00",
+      "collected_at": "2026-12-23T10:13:07.781304+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2568,7 +2568,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15473",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.196778+00:00",
+      "collected_at": "2026-12-23T10:13:07.781705+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2589,7 +2589,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15468",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.197283+00:00",
+      "collected_at": "2026-12-23T10:13:07.782067+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2608,7 +2608,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15466",
       "vacancy": "08",
-      "collected_at": "2026-12-23T08:58:27.197793+00:00",
+      "collected_at": "2026-12-23T10:13:07.782420+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2627,7 +2627,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15457",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.198299+00:00",
+      "collected_at": "2026-12-23T10:13:07.782792+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2646,7 +2646,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15450",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.198893+00:00",
+      "collected_at": "2026-12-23T10:13:07.783210+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2665,7 +2665,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15447",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.199415+00:00",
+      "collected_at": "2026-12-23T10:13:07.783593+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2686,7 +2686,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15443",
       "vacancy": "05",
-      "collected_at": "2026-12-23T08:58:27.199970+00:00",
+      "collected_at": "2026-12-23T10:13:07.783970+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2705,7 +2705,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15439",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.200496+00:00",
+      "collected_at": "2026-12-23T10:13:07.784343+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2726,7 +2726,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15498",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.201134+00:00",
+      "collected_at": "2026-12-23T10:13:07.784814+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2745,7 +2745,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15494",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.201678+00:00",
+      "collected_at": "2026-12-23T10:13:07.785192+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2764,7 +2764,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15489",
       "vacancy": "7",
-      "collected_at": "2026-12-23T08:58:27.202181+00:00",
+      "collected_at": "2026-12-23T10:13:07.785568+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2783,7 +2783,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15484",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.202741+00:00",
+      "collected_at": "2026-12-23T10:13:07.785961+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2802,7 +2802,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15465",
       "vacancy": "05",
-      "collected_at": "2026-12-23T08:58:27.203242+00:00",
+      "collected_at": "2026-12-23T10:13:07.786324+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2821,7 +2821,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15456",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.203781+00:00",
+      "collected_at": "2026-12-23T10:13:07.786701+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2840,7 +2840,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15449",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.204369+00:00",
+      "collected_at": "2026-12-23T10:13:07.787119+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2861,7 +2861,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15442",
       "vacancy": "05",
-      "collected_at": "2026-12-23T08:58:27.204919+00:00",
+      "collected_at": "2026-12-23T10:13:07.787520+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2880,7 +2880,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15438",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.205449+00:00",
+      "collected_at": "2026-12-23T10:13:07.787897+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2899,7 +2899,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15433",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.206099+00:00",
+      "collected_at": "2026-12-23T10:13:07.788355+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2918,7 +2918,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15495",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.206714+00:00",
+      "collected_at": "2026-12-23T10:13:07.788796+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2937,7 +2937,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15478",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.207244+00:00",
+      "collected_at": "2026-12-23T10:13:07.789177+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2958,7 +2958,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15474",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.207821+00:00",
+      "collected_at": "2026-12-23T10:13:07.789590+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2977,7 +2977,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15452",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.209051+00:00",
+      "collected_at": "2026-12-23T10:13:07.790461+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2998,7 +2998,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15444",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.209596+00:00",
+      "collected_at": "2026-12-23T10:13:07.790847+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3017,7 +3017,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15440",
       "vacancy": "08",
-      "collected_at": "2026-12-23T08:58:27.210194+00:00",
+      "collected_at": "2026-12-23T10:13:07.791228+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3036,7 +3036,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15492",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.213984+00:00",
+      "collected_at": "2026-12-23T10:13:07.794096+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3055,7 +3055,7 @@
       "source_url": "https://alljobs.teletalk.com.bd/",
       "job_code": "15487",
       "vacancy": "90",
-      "collected_at": "2026-12-23T08:58:27.214481+00:00",
+      "collected_at": "2026-12-23T10:13:07.794482+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3074,7 +3074,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15482",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.215038+00:00",
+      "collected_at": "2026-12-23T10:13:07.794880+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3093,7 +3093,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15476",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.215555+00:00",
+      "collected_at": "2026-12-23T10:13:07.795250+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3112,7 +3112,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15471",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.216119+00:00",
+      "collected_at": "2026-12-23T10:13:07.795644+00:00",
       "first_seen": "2026-12-20T19:22:25.504936+00:00",
       "new_until": "2026-12-27T19:22:25.504936+00:00"
     },
@@ -3131,7 +3131,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15463",
       "vacancy": "24",
-      "collected_at": "2026-12-23T08:58:27.216609+00:00",
+      "collected_at": "2026-12-23T10:13:07.795992+00:00",
       "first_seen": "2026-12-20T19:22:25.504936+00:00",
       "new_until": "2026-12-27T19:22:25.504936+00:00"
     },
@@ -3150,7 +3150,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15459",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.217137+00:00",
+      "collected_at": "2026-12-23T10:13:07.796355+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3169,7 +3169,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15454",
       "vacancy": "08",
-      "collected_at": "2026-12-23T08:58:27.217641+00:00",
+      "collected_at": "2026-12-23T10:13:07.796730+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3188,7 +3188,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15446",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.218156+00:00",
+      "collected_at": "2026-12-23T10:13:07.797093+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3207,7 +3207,7 @@
       "source_url": "https://pmgcc.teletalk.com.bd/",
       "job_code": "15436",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.218682+00:00",
+      "collected_at": "2026-12-23T10:13:07.797469+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3228,7 +3228,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15424",
       "vacancy": "07",
-      "collected_at": "2026-12-23T08:58:27.247693+00:00",
+      "collected_at": "2026-12-23T10:13:07.818727+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3249,7 +3249,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15423",
       "vacancy": "155",
-      "collected_at": "2026-12-23T08:58:27.248137+00:00",
+      "collected_at": "2026-12-23T10:13:07.819049+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3270,7 +3270,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15422",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.248565+00:00",
+      "collected_at": "2026-12-23T10:13:07.819366+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3291,7 +3291,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15421",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.249010+00:00",
+      "collected_at": "2026-12-23T10:13:07.819688+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3312,7 +3312,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15420",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.249475+00:00",
+      "collected_at": "2026-12-23T10:13:07.820024+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3333,7 +3333,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15419",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.249947+00:00",
+      "collected_at": "2026-12-23T10:13:07.820352+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3354,7 +3354,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15418",
       "vacancy": "04",
-      "collected_at": "2026-12-23T08:58:27.250478+00:00",
+      "collected_at": "2026-12-23T10:13:07.820724+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3375,7 +3375,7 @@
       "source_url": "https://cssylhet.teletalk.com.bd/cssylhet2026/",
       "job_code": "15417",
       "vacancy": "06",
-      "collected_at": "2026-12-23T08:58:27.250949+00:00",
+      "collected_at": "2026-12-23T10:13:07.821032+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3396,7 +3396,7 @@
       "source_url": "https://divcombsl.teletalk.com.bd/",
       "job_code": "15400",
       "vacancy": "02",
-      "collected_at": "2026-12-23T08:58:27.243621+00:00",
+      "collected_at": "2026-12-23T10:13:07.815768+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3417,7 +3417,7 @@
       "source_url": "https://divcombsl.teletalk.com.bd/",
       "job_code": "15399",
       "vacancy": "01",
-      "collected_at": "2026-12-23T08:58:27.244115+00:00",
+      "collected_at": "2026-12-23T10:13:07.816116+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3438,7 +3438,7 @@
       "source_url": "https://divcombsl.teletalk.com.bd/",
       "job_code": "15398",
       "vacancy": "03",
-      "collected_at": "2026-12-23T08:58:27.244577+00:00",
+      "collected_at": "2026-12-23T10:13:07.816465+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3459,7 +3459,7 @@
       "source_url": "https://divcombsl.teletalk.com.bd/",
       "job_code": "15397",
       "vacancy": "05",
-      "collected_at": "2026-12-23T08:58:27.245117+00:00",
+      "collected_at": "2026-12-23T10:13:07.816856+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     }
