@@ -41,6 +41,19 @@ def update_sitemap() -> bool:
     if replacements != 1:
         raise ValueError("Could not find exactly one homepage URL with a lastmod field in sitemap.xml")
 
+    # The all-jobs archive changes when the collected feed changes, so keep its
+    # lastmod synchronized with the same verified feed timestamp as the homepage.
+    archive_pattern = re.compile(
+        rf"(<url>\\s*<loc>{re.escape(SITE)}/all-jobs</loc>\\s*)(?:<lastmod>[^<]+</lastmod>\\s*)?(<changefreq>)"
+    )
+    updated, archive_replacements = archive_pattern.subn(
+        lambda match: match.group(1) + f"<lastmod>{lastmod}</lastmod>" + match.group(2),
+        updated,
+        count=1,
+    )
+    if archive_replacements != 1:
+        raise ValueError("Could not find exactly one all-jobs URL with a changefreq field in sitemap.xml")
+
     # Replace generated job details and category pages so removed pages cannot linger.
     updated = re.sub(
         r"\s*<url>\s*<loc>" + re.escape(SITE) + r"/jobs/[^<]+</loc>.*?</url>",
