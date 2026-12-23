@@ -18,6 +18,7 @@ class JobPageRouteTests(unittest.TestCase):
         end = homepage.index("\n    }", start)
         job_detail_path = homepage[start:end]
         self.assertIn(".slice(0,140)", job_detail_path)
+        self.assertIn("job.source_url", job_detail_path)
 
 
 if __name__ == "__main__":
