@@ -44,7 +44,7 @@ def update_sitemap() -> bool:
     # The all-jobs archive changes when the collected feed changes, so keep its
     # lastmod synchronized with the same verified feed timestamp as the homepage.
     archive_pattern = re.compile(
-        rf"(<url>\\s*<loc>{re.escape(SITE)}/all-jobs</loc>\\s*)(?:<lastmod>[^<]+</lastmod>\\s*)?(<changefreq>)"
+        rf"(<url>\s*<loc>{re.escape(SITE)}/all-jobs</loc>\s*)(?:<lastmod>[^<]+</lastmod>\s*)?(<changefreq>)"
     )
     updated, archive_replacements = archive_pattern.subn(
         lambda match: match.group(1) + f"<lastmod>{lastmod}</lastmod>" + match.group(2),
