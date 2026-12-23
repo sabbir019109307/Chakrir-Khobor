@@ -622,7 +622,7 @@
 function localizedJobText(value){const text=String(value??'');if(language!=='en')return text;if(JOB_TEXT_EN[text])return JOB_TEXT_EN[text];if(DISTRICT_LABELS_BN){for(const [key,bn] of Object.entries(DISTRICT_LABELS_BN)){if(text===bn)return key==='coxsbazar'?"Cox's Bazar":key.replace(/(^|[-_])([a-z])/g,(_,a,b)=>a+b.toUpperCase());}}return text;}
     function jobDetailPath(job){
       const raw=String(job.id||job.job_code||'job').toLowerCase();
-      const slug=raw.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'job';
+      const slug=(raw.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,140))||'job';
       return './jobs/'+slug+'/';
     }
     function jobCard(job,showCountdown=false){
