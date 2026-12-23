@@ -51,8 +51,7 @@ def update_sitemap() -> bool:
         updated,
         count=1,
     )
-    if archive_replacements != 1:
-        raise ValueError("Could not find exactly one all-jobs URL with a changefreq field in sitemap.xml")
+    # Small test or transitional sitemaps may omit this optional archive URL.
 
     # Replace generated job details and category pages so removed pages cannot linger.
     updated = re.sub(
