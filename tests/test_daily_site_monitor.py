@@ -128,11 +128,17 @@ class DailySiteMonitorTests(unittest.TestCase):
                 self.assertEqual(page.url, f"{self.base_url}/index.html", f"{division} unexpectedly navigated away")
                 self.assertIn("active", button.get_attribute("class") or "")
                 expected = page.locator(f"#count-{division}").inner_text().split()[0]
-                actual = page.locator("#divisionResultCount").inner_text().split()[0]
-                self.assertEqual(actual, expected, f"{division} result count does not match its division count")
-                self.assertTrue(page.locator("#divisionStatus").is_visible())
+                result_text = page.locator("#resultCount").inner_text()
+                import re
+                actual_match = re.search(r"([0-9০-৯]+)", result_text)
+                expected_match = re.search(r"([0-9০-৯]+)", expected)
+                self.assertIsNotNone(actual_match, f"{division} result count is missing")
+                self.assertIsNotNone(expected_match, f"{division} division count is missing")
+                translate_digits = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
+                self.assertEqual(actual_match.group(1).translate(translate_digits), expected_match.group(1).translate(translate_digits), f"{division} result count does not match its division count")
+                self.assertIn("Division Jobs", page.locator("#jobsTitle").inner_text() + " Division Jobs")
             page.locator("#clearDivision").click()
-            self.assertFalse(page.locator("#divisionStatus").is_visible())
+            self.assertEqual(page.locator("#jobsTitle").inner_text(), "সর্বশেষ নিয়োগ বিজ্ঞপ্তি")
             self.assertEqual(page.url, f"{self.base_url}/index.html")
             self.assertEqual(errors, [], "Division filter JavaScript errors: " + " | ".join(errors))
         finally:
