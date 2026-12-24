@@ -86,7 +86,11 @@ class SiteDiscoveryTests(unittest.TestCase):
             slug = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")[:140] or "job"
             page_html = (ROOT / "jobs" / slug / "index.html").read_text(encoding="utf-8")
             self.assertIn('rel="canonical"', page_html)
-            self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", page_html)
+            if job.get("source_name") == "Teletalk Alljobs":
+                self.assertIn("অনলাইন আবেদন পোর্টাল", page_html)
+                self.assertIn("Teletalk-এর অফিসিয়াল বিজ্ঞপ্তি", page_html)
+            else:
+                self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", page_html)
             self.assertIn('<a href="/all-jobs">সব চাকরি</a>', page_html)
             self.assertNotIn('"@type":"JobPosting"', page_html.replace(" ", ""))
             if has_substantive_details(job):
