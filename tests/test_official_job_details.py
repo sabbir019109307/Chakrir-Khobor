@@ -129,11 +129,23 @@ class TeletalkOfficialCircularTests(unittest.TestCase):
         self.assertFalse(safe_teletalk_notice_pdf_url(
             "https://alljobs.teletalk.com.bd/media/other/file.pdf"
         ))
+        self.assertTrue(safe_teletalk_notice_pdf_url(
+            "https://acc.teletalk.com.bd/docs/ACC20261210.pdf"
+        ))
+        self.assertTrue(safe_teletalk_notice_pdf_url(
+            "https://splalmonirhat.teletalk.com.bd/docs/20261115.pdf"
+        ))
+        self.assertFalse(safe_teletalk_notice_pdf_url(
+            "https://example.com/docs/circular.pdf"
+        ))
+        self.assertFalse(safe_teletalk_notice_pdf_url(
+            "https://teletalk.com.bd/docs/circular.pdf"
+        ))
 
     def test_notice_page_parser_uses_only_official_government_pdf_links(self):
         html = """
         <html><body>
-          <a href="/media/public/uploads/governments/jobs/advertisement-123.pdf">Download Notice</a>
+          <a href="https://acc.teletalk.com.bd/docs/ACC20261210.pdf">View Circular</a>
           <a href="https://evil.example/steal.pdf">View Circular</a>
         </body></html>
         """
@@ -142,7 +154,7 @@ class TeletalkOfficialCircularTests(unittest.TestCase):
         )
         self.assertEqual(
             found,
-            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-123.pdf",
+            "https://acc.teletalk.com.bd/docs/ACC20261210.pdf",
         )
 
     def test_post_specific_excerpt_requires_matching_title_and_real_conditions(self):
