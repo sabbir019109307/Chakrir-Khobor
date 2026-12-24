@@ -208,6 +208,14 @@ def render(job: dict, slug: str) -> str:
     source_url = safe_url(job.get("source_url"))
     application_url = safe_url(job.get("application_url"))
     official_notice_page = safe_teletalk_notice_page_url(job.get("official_notice_page"))
+    if (
+        not official_notice_page
+        and str(job.get("source_name") or "").startswith("Teletalk Alljobs")
+        and str(job.get("job_code") or "").strip().isdigit()
+    ):
+        official_notice_page = safe_teletalk_notice_page_url(
+            f"https://alljobs.teletalk.com.bd/exam-notices/{str(job.get('job_code')).strip()}"
+        )
     category = "সরকারি চাকরি" if job.get("category") == "government" else "বেসরকারি চাকরি"
     location = esc(job.get("location") or job.get("district") or "")
     published = esc(job.get("published_at") or "")
