@@ -12,6 +12,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from io import BytesIO
 from urllib.parse import parse_qs, urljoin, urlparse
 
 import requests
@@ -624,6 +625,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                 found[key] = {
                     "id": key,
                     "title": title[:240],
+                    "title_en": title_english[:240],
                     "organization": org[:140],
                     "category": "government",
                     "division": infer_division(
@@ -636,6 +638,7 @@ def collect_api_jobs(found: dict[str, dict], today: date) -> int:
                     "deadline": deadline.isoformat() if deadline else None,
                     "source_name": "Teletalk Alljobs",
                     "source_url": source_url,
+                    "official_notice_page": f"https://alljobs.teletalk.com.bd/exam-notices/{job_id}",
                     "job_code": job_id,
                     "vacancy": job.get("vacancy"),
                     "collected_at": datetime.now(timezone.utc).isoformat(),
@@ -2159,6 +2162,8 @@ def is_approved_job_detail_url(job: dict, url: str) -> bool:
         return same_fakir_job_url(url)
     if source_name.startswith("ANF International Careers"):
         return same_anf_job_url(url)
+    if source_name == "Teletalk Alljobs":
+        return safe_teletalk_notice_page_url(url)
     return False
 
 
@@ -2227,19 +2232,256 @@ def parse_official_job_detail_sections(page_html: str) -> dict[str, str]:
     return result
 
 
+
+def safe_teletalk_notice_page_url(value: str) -> bool:
+    """Allow only a numeric notice detail page on the official Alljobs host."""
+    try:
+        parsed = urlparse(str(value or ""))
+        return (
+            parsed.scheme == "https"
+            and (parsed.hostname or "").lower().rstrip(".") == "alljobs.teletalk.com.bd"
+            and parsed.port in (None, 443)
+            and not parsed.username
+            and not parsed.password
+            and re.fullmatch(r"/exam-notices/\d+/?", parsed.path or "") is not None
+        )
+    except ValueError:
+        return False
+
+
+def safe_teletalk_notice_pdf_url(value: str) -> bool:
+    """Allow only PDF circulars in Teletalk's official government notice folder."""
+    try:
+        parsed = urlparse(str(value or ""))
+        path = parsed.path or ""
+        return (
+            parsed.scheme == "https"
+            and (parsed.hostname or "").lower().rstrip(".") == "alljobs.teletalk.com.bd"
+            and parsed.port in (None, 443)
+            and not parsed.username
+            and not parsed.password
+            and path.startswith("/media/public/uploads/governments/jobs/")
+            and path.lower().endswith(".pdf")
+        )
+    except ValueError:
+        return False
+
+
+def teletalk_notice_pdf_from_html(page_html: str, page_url: str) -> str | None:
+    """Find a PDF linked by the official Teletalk notice page."""
+    soup = BeautifulSoup(page_html or "", "html.parser")
+    candidates = []
+    for anchor in soup.find_all("a", href=True):
+        href = urljoin(page_url, str(anchor.get("href") or "").strip())
+        if safe_teletalk_notice_pdf_url(href):
+            label = clean(anchor.get_text(" ", strip=True)).casefold()
+            priority = 0 if any(term in label for term in ("download notice", "view circular", "notice")) else 1
+            candidates.append((priority, href))
+    for node in soup.find_all(["iframe", "embed", "object"]):
+        raw = node.get("src") or node.get("data")
+        if raw:
+            href = urljoin(page_url, str(raw).strip())
+            if safe_teletalk_notice_pdf_url(href):
+                candidates.append((0, href))
+    if not candidates:
+        return None
+    return sorted(set(candidates), key=lambda item: (item[0], item[1]))[0][1]
+
+
+def extract_teletalk_pdf_text(pdf_bytes: bytes) -> str:
+    """Extract selectable text from an official Teletalk PDF; never OCR a scanned file."""
+    from io import BytesIO
+    from pypdf import PdfReader
+
+    reader = PdfReader(BytesIO(pdf_bytes), strict=False)
+    page_text = []
+    # Keep the extraction bounded so unusually large documents cannot create huge feeds.
+    for page in reader.pages[:12]:
+        try:
+            value = page.extract_text() or ""
+        except Exception:
+            value = ""
+        if value.strip():
+            page_text.append(value)
+    text_value = "\n".join(page_text)
+    text_value = text_value.replace("\x00", " ").replace("\ufeff", " ")
+    text_value = re.sub(r"[ \t]+\n", "\n", text_value)
+    text_value = re.sub(r"\n[ \t]+", "\n", text_value)
+    text_value = re.sub(r"\n{3,}", "\n\n", text_value)
+    return text_value.strip()[:24000]
+
+
+def extract_job_specific_notice_excerpt(pdf_text: str, job: dict) -> str | None:
+    """Return text near this post's actual title, not a guessed or unrelated summary."""
+    source_text = re.sub(r"\s+", " ", str(pdf_text or "")).strip()
+    if len(source_text) < 350:
+        return None
+
+    titles = [
+        str(job.get("title") or "").strip(),
+        str(job.get("title_en") or "").strip(),
+    ]
+    match_at = None
+    for title in titles:
+        if len(title) < 4:
+            continue
+        at = source_text.casefold().find(title.casefold())
+        if at >= 0:
+            match_at = at
+            break
+    if match_at is None:
+        return None
+
+    # The PDF may contain a multi-post table. Keep a bounded surrounding excerpt,
+    # which usually includes the row's grade/vacancy/qualification and nearby terms.
+    start = max(0, match_at - 1800)
+    end = min(len(source_text), match_at + 5200)
+    excerpt = source_text[start:end].strip()
+    useful_terms = re.compile(
+        r"যোগ্যতা|শিক্ষাগত|অভিজ্ঞতা|বেতন|গ্রেড|বয়স|বয়স|আবেদনের শর্ত|"
+        r"qualification|education|experience|salary|pay scale|grade|age limit",
+        re.I,
+    )
+    if len(excerpt) < 450 or not useful_terms.search(excerpt):
+        return None
+    return excerpt[:7000]
+
+
+def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None, str | None, str | None]:
+    """Fetch one official PDF per employer/deadline group from Alljobs notice pages."""
+    representative = group_jobs[0]
+    job_code = str(representative.get("job_code") or "").strip()
+    if not job_code.isdigit():
+        return "", None, None, "invalid Teletalk job code"
+
+    page_url = str(
+        representative.get("official_notice_page")
+        or f"https://alljobs.teletalk.com.bd/exam-notices/{job_code}"
+    )
+    if not safe_teletalk_notice_page_url(page_url):
+        return "", None, None, "notice page is outside the official Alljobs route"
+
+    try:
+        page_response = requests.get(
+            page_url,
+            headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+            timeout=18,
+        )
+        page_response.raise_for_status()
+        final_page_url = getattr(page_response, "url", None) or page_url
+        if not safe_teletalk_notice_page_url(final_page_url):
+            raise ValueError("Teletalk notice page redirected outside the official route")
+
+        pdf_url = teletalk_notice_pdf_from_html(page_response.text, final_page_url)
+        if not pdf_url:
+            raise ValueError("official notice page did not expose a PDF circular link")
+
+        pdf_response = requests.get(
+            pdf_url,
+            headers={**HEADERS, "Accept": "application/pdf,*/*"},
+            timeout=25,
+        )
+        pdf_response.raise_for_status()
+        final_pdf_url = getattr(pdf_response, "url", None) or pdf_url
+        if not safe_teletalk_notice_pdf_url(final_pdf_url):
+            raise ValueError("circular PDF redirected outside the approved official folder")
+        if "pdf" not in str(pdf_response.headers.get("content-type", "")).casefold() and not pdf_response.content.startswith(b"%PDF"):
+            raise ValueError("official circular response was not a PDF")
+        pdf_text = extract_teletalk_pdf_text(pdf_response.content)
+        if len(pdf_text) < 350:
+            raise ValueError("official circular has no selectable text; scanned PDFs are not OCR-processed")
+        return final_page_url, final_pdf_url, pdf_text, None
+    except Exception as exc:
+        return page_url, None, None, f"{type(exc).__name__}: {exc}"
+
+
+def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
+    """Extract post-specific text from official Teletalk circular PDFs."""
+    groups: dict[tuple[str, str, str], list[dict]] = {}
+    for job in jobs:
+        if not isinstance(job, dict) or job.get("source_name") != "Teletalk Alljobs":
+            continue
+        job_code = str(job.get("job_code") or "").strip()
+        if not job_code.isdigit():
+            continue
+        job["official_notice_page"] = (
+            f"https://alljobs.teletalk.com.bd/exam-notices/{job_code}"
+        )
+        key = (
+            str(job.get("organization") or "").casefold(),
+            str(job.get("source_url") or "").casefold(),
+            str(job.get("deadline") or ""),
+        )
+        groups.setdefault(key, []).append(job)
+
+    if not groups:
+        return {"groups_attempted": 0, "pdfs_found": 0, "jobs_enriched": 0, "failed": 0}
+
+    group_items = list(groups.values())
+    attempted = len(group_items)
+    pdfs_found = 0
+    jobs_enriched = 0
+    failed = 0
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(fetch_teletalk_notice_group, group_items))
+
+    for group_jobs, (page_url, pdf_url, pdf_text, error) in zip(group_items, results):
+        for job in group_jobs:
+            job["official_notice_page"] = page_url or job.get("official_notice_page")
+        if error or not pdf_url or not pdf_text:
+            failed += 1
+            continue
+        pdfs_found += 1
+
+        for job in group_jobs:
+            excerpt = extract_job_specific_notice_excerpt(pdf_text, job)
+            if not excerpt:
+                continue
+            job["official_notice_pdf_url"] = pdf_url
+            job["official_notice_text"] = excerpt
+            job["official_notice_verified"] = True
+            job["official_notice_checked_at"] = datetime.now(timezone.utc).isoformat()
+            jobs_enriched += 1
+
+    summary = {
+        "groups_attempted": attempted,
+        "pdfs_found": pdfs_found,
+        "jobs_enriched": jobs_enriched,
+        "failed": failed,
+    }
+    DEBUG_INFO["teletalk_notice_enrichment"] = summary
+    print(
+        "Teletalk notice enrichment: "
+        f"groups={attempted} PDFs={pdfs_found} jobs_enriched={jobs_enriched} failed={failed}"
+    )
+    return summary
+
+
 def enrich_official_job_details(jobs: list[dict] | object) -> dict[str, int]:
     """Fetch eligible employer detail pages and store their verified factual sections.
 
     Teletalk application landing pages are deliberately excluded: they are not
     individual job detail URLs and must not be mistaken for full vacancy content.
     """
+    teletalk_summary = enrich_teletalk_job_details(
+        [job for job in jobs if isinstance(job, dict)]
+    )
     candidates = [
         job for job in jobs
         if isinstance(job, dict)
+        and job.get("source_name") != "Teletalk Alljobs"
         and is_approved_job_detail_url(job, str(job.get("source_url") or ""))
     ]
     if not candidates:
-        return {"attempted": 0, "enriched": 0, "failed": 0}
+        summary = {
+            "attempted": 0,
+            "enriched": 0,
+            "failed": 0,
+            "teletalk": teletalk_summary,
+        }
+        DEBUG_INFO["official_job_detail_enrichment"] = summary
+        return summary
 
     def fetch_one(job: dict):
         source_url = str(job.get("source_url") or "")
@@ -2299,6 +2541,7 @@ def enrich_official_job_details(jobs: list[dict] | object) -> dict[str, int]:
         "enriched": enriched,
         "failed": failed,
         "fields_found": field_totals,
+        "teletalk": teletalk_summary,
     }
     DEBUG_INFO["official_job_detail_enrichment"] = summary
     print(
