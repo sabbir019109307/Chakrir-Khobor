@@ -2250,17 +2250,29 @@ def safe_teletalk_notice_page_url(value: str) -> bool:
 
 
 def safe_teletalk_notice_pdf_url(value: str) -> bool:
-    """Allow only PDF circulars in Teletalk's official government notice folder."""
+    """Allow PDF circulars only on official Teletalk hosts and known notice paths."""
     try:
         parsed = urlparse(str(value or ""))
+        host = (parsed.hostname or "").lower().rstrip(".")
         path = parsed.path or ""
+        official_host = (
+            host == "alljobs.teletalk.com.bd"
+            or (
+                host.endswith(".teletalk.com.bd")
+                and host != "teletalk.com.bd"
+            )
+        )
+        official_path = (
+            path.startswith("/media/public/uploads/governments/jobs/")
+            or path.startswith("/docs/")
+        )
         return (
             parsed.scheme == "https"
-            and (parsed.hostname or "").lower().rstrip(".") == "alljobs.teletalk.com.bd"
+            and official_host
             and parsed.port in (None, 443)
             and not parsed.username
             and not parsed.password
-            and path.startswith("/media/public/uploads/governments/jobs/")
+            and official_path
             and path.lower().endswith(".pdf")
         )
     except ValueError:
