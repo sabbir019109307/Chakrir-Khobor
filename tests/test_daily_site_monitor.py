@@ -110,6 +110,34 @@ class DailySiteMonitorTests(unittest.TestCase):
             context.close()
 
 
+    def test_all_eight_division_filters_stay_on_homepage_and_match_counts(self) -> None:
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        page = context.new_page()
+        page.route("**/rest/v1/**", lambda route: route.abort())
+        errors: list[str] = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        divisions = ["dhaka", "chattogram", "rajshahi", "khulna", "barishal", "sylhet", "rangpur", "mymensingh"]
+        try:
+            response = page.goto(f"{self.base_url}/index.html", wait_until="domcontentloaded")
+            self.assertIsNotNone(response)
+            self.assertEqual(response.status, 200)
+            for division in divisions:
+                button = page.locator(f'[data-division="{division}"]')
+                self.assertTrue(button.is_visible(), f"{division} division button is not visible")
+                button.click()
+                self.assertEqual(page.url, f"{self.base_url}/index.html", f"{division} unexpectedly navigated away")
+                self.assertIn("active", button.get_attribute("class") or "")
+                expected = page.locator(f"#count-{division}").inner_text().split()[0]
+                actual = page.locator("#divisionResultCount").inner_text().split()[0]
+                self.assertEqual(actual, expected, f"{division} result count does not match its division count")
+                self.assertTrue(page.locator("#divisionStatus").is_visible())
+            page.locator("#clearDivision").click()
+            self.assertFalse(page.locator("#divisionStatus").is_visible())
+            self.assertEqual(page.url, f"{self.base_url}/index.html")
+            self.assertEqual(errors, [], "Division filter JavaScript errors: " + " | ".join(errors))
+        finally:
+            context.close()
+
     def test_monitor_adds_bengali_severity_impact_and_recommendation(self) -> None:
         monitor_site.report = {
             "issues": [{
