@@ -54,6 +54,16 @@ class CollectorSafetyTests(unittest.TestCase):
             "https://bpsc.gov.bd/pages/psc-exams",
         )
 
+    def test_bpsc_title_cleanup_preserves_bengali_ordinal_numbers(self):
+        self.assertEqual(
+            collect_jobs.clean_bpsc_title("৫০তম বিসিএস পরীক্ষা-২০২৫ এর অধীন নন-ক্যাডার"),
+            "৫০তম বিসিএস পরীক্ষা-২০২৫ এর অধীন নন-ক্যাডার",
+        )
+        self.assertEqual(
+            collect_jobs.clean_bpsc_title("১২. নিয়োগ পরীক্ষার সময়সূচি"),
+            "নিয়োগ পরীক্ষার সময়সূচি",
+        )
+
     def test_bangla_date_and_invalid_date(self):
         self.assertEqual(collect_jobs.parse_date("প্রকাশ: ২০২৬-১২-০৭"), date(2026, 12, 7))
         self.assertIsNone(collect_jobs.parse_date("2026-19-45"))
