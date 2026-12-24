@@ -1,8 +1,12 @@
 import unittest
 
 from scripts.collect_jobs import (
+    extract_job_specific_notice_excerpt,
     is_approved_job_detail_url,
     parse_official_job_detail_sections,
+    safe_teletalk_notice_page_url,
+    safe_teletalk_notice_pdf_url,
+    teletalk_notice_pdf_from_html,
 )
 from scripts.generate_job_pages import has_substantive_details
 
@@ -102,6 +106,89 @@ class OfficialJobDetailEnrichmentTests(unittest.TestCase):
             teletalk,
             "https://pmgcc.teletalk.com.bd/",
         ))
+
+
+
+class TeletalkOfficialCircularTests(unittest.TestCase):
+    def test_only_official_teletalk_notice_and_pdf_urls_are_accepted(self):
+        self.assertTrue(safe_teletalk_notice_page_url(
+            "https://alljobs.teletalk.com.bd/exam-notices/15436"
+        ))
+        self.assertFalse(safe_teletalk_notice_page_url(
+            "https://example.com/exam-notices/15436"
+        ))
+        self.assertFalse(safe_teletalk_notice_page_url(
+            "https://alljobs.teletalk.com.bd/jobs/government/1181"
+        ))
+        self.assertTrue(safe_teletalk_notice_pdf_url(
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-123.pdf"
+        ))
+        self.assertFalse(safe_teletalk_notice_pdf_url(
+            "https://example.com/media/public/uploads/governments/jobs/advertisement-123.pdf"
+        ))
+        self.assertFalse(safe_teletalk_notice_pdf_url(
+            "https://alljobs.teletalk.com.bd/media/other/file.pdf"
+        ))
+
+    def test_notice_page_parser_uses_only_official_government_pdf_links(self):
+        html = """
+        <html><body>
+          <a href="/media/public/uploads/governments/jobs/advertisement-123.pdf">Download Notice</a>
+          <a href="https://evil.example/steal.pdf">View Circular</a>
+        </body></html>
+        """
+        found = teletalk_notice_pdf_from_html(
+            html, "https://alljobs.teletalk.com.bd/exam-notices/15436"
+        )
+        self.assertEqual(
+            found,
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-123.pdf",
+        )
+
+    def test_post_specific_excerpt_requires_matching_title_and_real_conditions(self):
+        long_text = (
+            "সরকারি নিয়োগ বিজ্ঞপ্তি। Office Assistant পদে নিয়োগ দেওয়া হবে। "
+            "শিক্ষাগত যোগ্যতা: স্বীকৃত বোর্ড হতে উচ্চ মাধ্যমিক সার্টিফিকেট বা সমমানের পরীক্ষায় উত্তীর্ণ। "
+            "বয়সসীমা, বেতন গ্রেড, আবেদন ফি, প্রয়োজনীয় কাগজপত্র এবং আবেদনপদ্ধতি বিজ্ঞপ্তি অনুযায়ী নির্ধারিত হবে। "
+            "প্রার্থীকে নির্ধারিত সময়ের মধ্যে অনলাইনে আবেদন সম্পন্ন করতে হবে। "
+        ) * 5
+        job = {"title": "Office Assistant", "title_en": "Office Assistant"}
+        excerpt = extract_job_specific_notice_excerpt(long_text, job)
+        self.assertIsNotNone(excerpt)
+        self.assertIn("Office Assistant", excerpt)
+        self.assertIn("শিক্ষাগত যোগ্যতা", excerpt)
+
+        unrelated = extract_job_specific_notice_excerpt(
+            long_text, {"title": "Driver", "title_en": "Motor Driver"}
+        )
+        self.assertIsNone(unrelated)
+
+    def test_verified_teletalk_pdf_excerpt_can_make_detail_page_indexable(self):
+        from scripts.generate_job_pages import has_substantive_details, render
+
+        job = {
+            "id": "teletalk-15436",
+            "title": "Office Assistant",
+            "organization": "Example Government Office",
+            "category": "government",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://pmgcc.teletalk.com.bd/",
+            "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15436",
+            "official_notice_pdf_url": "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-123.pdf",
+            "official_notice_verified": True,
+            "official_notice_text": (
+                "Office Assistant. শিক্ষাগত যোগ্যতা: স্বীকৃত বোর্ড হতে উচ্চ মাধ্যমিক বা সমমান। "
+                "বয়সসীমা ১৮ থেকে ৩২ বছর। বেতন গ্রেড ও আবেদনপদ্ধতি বিজ্ঞপ্তি অনুযায়ী। "
+            ) * 5,
+        }
+        self.assertTrue(has_substantive_details(job))
+        page = render(job, "teletalk-15436")
+        self.assertIn('name="robots" content="index,follow"', page)
+        self.assertIn("সরকারি মূল বিজ্ঞপ্তি থেকে সংগৃহীত তথ্য", page)
+        self.assertIn(job["official_notice_pdf_url"], page)
+        self.assertIn(job["official_notice_page"], page)
+
+
 
 
 if __name__ == "__main__":
