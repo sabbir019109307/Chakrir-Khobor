@@ -39,6 +39,45 @@ def safe_url(value: object) -> str | None:
     return raw
 
 
+def safe_teletalk_notice_pdf_url(value: object) -> str | None:
+    """Return only official Alljobs government circular PDF URLs."""
+    raw = str(value or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except ValueError:
+        return None
+    if (
+        parsed.scheme != "https"
+        or (parsed.hostname or "").lower().rstrip(".") != "alljobs.teletalk.com.bd"
+        or parsed.username
+        or parsed.password
+        or parsed.port not in (None, 443)
+        or not parsed.path.startswith("/media/public/uploads/governments/jobs/")
+        or not parsed.path.lower().endswith(".pdf")
+    ):
+        return None
+    return raw
+
+
+def safe_teletalk_notice_page_url(value: object) -> str | None:
+    """Return only numeric notice pages on the official Alljobs host."""
+    raw = str(value or "").strip()
+    try:
+        parsed = urlparse(raw)
+    except ValueError:
+        return None
+    if (
+        parsed.scheme != "https"
+        or (parsed.hostname or "").lower().rstrip(".") != "alljobs.teletalk.com.bd"
+        or parsed.username
+        or parsed.password
+        or parsed.port not in (None, 443)
+        or re.fullmatch(r"/exam-notices/\d+/?", parsed.path or "") is None
+    ):
+        return None
+    return raw
+
+
 def esc(value: object) -> str:
     return html.escape(str(value or "").strip(), quote=True)
 
@@ -69,7 +108,15 @@ def field_text(job: dict, keys: tuple[str, ...]) -> str:
 
 
 def has_substantive_details(job: dict) -> bool:
-    """Index a detail page only when the official feed supplies real job information."""
+    """Index a detail page only when official sources provide substantial, specific content."""
+    notice_text = field_text(job, ("official_notice_text",))
+    if (
+        job.get("official_notice_verified") is True
+        and len(notice_text) >= 450
+        and bool(str(job.get("official_notice_pdf_url") or "").strip())
+    ):
+        return True
+
     values = [field_text(job, keys) for _, keys in DETAIL_SECTION_FIELDS]
     meaningful = [value for value in values if len(value) >= 40]
     description = field_text(job, ("description", "job_description", "job_summary", "summary", "overview"))
@@ -132,6 +179,26 @@ def render_detail_sections(job: dict) -> str:
     return "\n".join(sections)
 
 
+def render_official_notice_excerpt(job: dict) -> str:
+    excerpt = field_text(job, ("official_notice_text",))
+    pdf_url = safe_teletalk_notice_pdf_url(job.get("official_notice_pdf_url"))
+    if not excerpt or not pdf_url or job.get("official_notice_verified") is not True:
+        return ""
+    lines = [line.strip() for line in excerpt.splitlines() if line.strip()]
+    body = "".join(f"<p>{esc(line)}</p>" for line in lines)
+    pdf_link = (
+        f'<p><a class="button secondary" href="{esc(pdf_url)}" target="_blank" rel="noopener noreferrer">'
+        'মূল সরকারি নিয়োগ বিজ্ঞপ্তি (PDF) দেখুন ↗</a></p>'
+    )
+    return (
+        '<section class="extra-section official-notice">'
+        '<h2>সরকারি মূল বিজ্ঞপ্তি থেকে সংগৃহীত তথ্য</h2>'
+        '<p>এই অংশটি অফিসিয়াল Teletalk PDF থেকে পাঠযোগ্য লেখা হিসেবে নেওয়া হয়েছে। '
+        'PDF-এ বিন্যাস বা শব্দ পড়ার ভুল থাকতে পারে; চূড়ান্ত শর্ত মূল বিজ্ঞপ্তিতে যাচাই করুন।</p>'
+        f'<div class="official-text">{"".join(body)}</div>{pdf_link}</section>'
+    )
+
+
 def render(job: dict, slug: str) -> str:
     title_raw = str(job.get("title") or "চাকরির বিজ্ঞপ্তি").strip()
     organization_raw = str(job.get("organization") or "প্রতিষ্ঠানের নাম মূল বিজ্ঞপ্তিতে যাচাই করুন").strip()
@@ -140,6 +207,7 @@ def render(job: dict, slug: str) -> str:
     source_name = esc(job.get("source_name") or "অফিসিয়াল উৎস")
     source_url = safe_url(job.get("source_url"))
     application_url = safe_url(job.get("application_url"))
+    official_notice_page = safe_teletalk_notice_page_url(job.get("official_notice_page"))
     category = "সরকারি চাকরি" if job.get("category") == "government" else "বেসরকারি চাকরি"
     location = esc(job.get("location") or job.get("district") or "")
     published = esc(job.get("published_at") or "")
@@ -165,11 +233,21 @@ def render(job: dict, slug: str) -> str:
         f'<a class="button secondary" href="{esc(application_url)}" target="_blank" rel="noopener noreferrer">অনলাইনে আবেদন ↗</a>'
         if application_url else ""
     )
+    notice_page_link = (
+        f'<a class="button secondary" href="{esc(official_notice_page)}" target="_blank" rel="noopener noreferrer">Teletalk-এর অফিসিয়াল বিজ্ঞপ্তি ↗</a>'
+        if official_notice_page else ""
+    )
     canonical = f"{SITE}/jobs/{slug}/"
     seo_title = esc(build_seo_title(title_raw, organization_raw))
     description = esc(build_meta_description(job, title_raw, organization_raw))
     robots = "index,follow" if has_substantive_details(job) else "noindex,follow"
     extra_sections = render_detail_sections(job)
+    official_notice_section = render_official_notice_excerpt(job)
+    warning_note = (
+        ""
+        if has_substantive_details(job)
+        else '<div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই পেজে এখনো পূর্ণ চাকরির বিবরণ যাচাই করা হয়নি। দায়িত্ব, যোগ্যতা, বেতন, বয়সসীমা ও অন্যান্য শর্ত মূল নিয়োগ বিজ্ঞপ্তিতে দেখুন।</div>'
+    )
     return f'''<!doctype html>
 <html lang="bn">
 <head>
@@ -185,7 +263,7 @@ def render(job: dict, slug: str) -> str:
 <meta property="og:url" content="{canonical}">
 <style>
 :root{{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#183b2b}}
-*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;color:#fff;padding:16px 20px}}header a{{color:#fff;text-decoration:none;font-weight:800}}main{{max-width:820px;margin:28px auto;padding:0 16px}}.card{{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:22px;box-shadow:0 8px 28px #163c2410}}.tag{{display:inline-block;background:#e8f5ed;color:#087b55;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:700}}h1{{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:14px 0 8px}}.org{{color:#52685a;font-weight:650}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}}.item{{padding:12px;background:#f5faf6;border-radius:10px;display:flex;flex-direction:column;gap:3px}}.item span{{font-size:13px;color:#607367}}.item strong{{overflow-wrap:anywhere}}.notice{{border-left:4px solid #d89b27;background:#fff8e9;padding:14px;border-radius:8px;margin:20px 0}}.extra-section{{border-top:1px solid #e3ece5;margin-top:18px;padding-top:12px}}.extra-section h2{{font-size:19px;margin:0 0 8px}}.extra-section p{{margin:7px 0}}.actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}.button{{display:inline-block;background:#087b55;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700}}.secondary{{background:#e8f5ed;color:#087b55}}footer{{text-align:center;color:#6b7b70;font-size:13px;padding:26px}}@media(max-width:520px){{.card{{padding:17px}}}}
+*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;color:#fff;padding:16px 20px}}header a{{color:#fff;text-decoration:none;font-weight:800}}main{{max-width:820px;margin:28px auto;padding:0 16px}}.card{{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:22px;box-shadow:0 8px 28px #163c2410}}.tag{{display:inline-block;background:#e8f5ed;color:#087b55;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:700}}h1{{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:14px 0 8px}}.org{{color:#52685a;font-weight:650}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}}.item{{padding:12px;background:#f5faf6;border-radius:10px;display:flex;flex-direction:column;gap:3px}}.item span{{font-size:13px;color:#607367}}.item strong{{overflow-wrap:anywhere}}.notice{{border-left:4px solid #d89b27;background:#fff8e9;padding:14px;border-radius:8px;margin:20px 0}}.official-text{{white-space:pre-line;overflow-wrap:anywhere;background:#f8fbf9;border:1px solid #e3ece5;border-radius:10px;padding:14px;max-height:680px;overflow:auto}}.official-text p{{margin:0 0 8px}}.extra-section{{border-top:1px solid #e3ece5;margin-top:18px;padding-top:12px}}.extra-section h2{{font-size:19px;margin:0 0 8px}}.extra-section p{{margin:7px 0}}.actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}.button{{display:inline-block;background:#087b55;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700}}.secondary{{background:#e8f5ed;color:#087b55}}footer{{text-align:center;color:#6b7b70;font-size:13px;padding:26px}}@media(max-width:520px){{.card{{padding:17px}}}}
 </style>
 </head>
 <body>
@@ -197,8 +275,9 @@ def render(job: dict, slug: str) -> str:
 <p class="org">{organization}</p>
 <div class="grid">{''.join(detail_rows)}</div>
 {extra_sections}
-<div class="notice"><strong>গুরুত্বপূর্ণ:</strong> এই পেজে সংগৃহীত সংক্ষিপ্ত তথ্য দেখানো হয়েছে। দায়িত্ব, যোগ্যতা, অভিজ্ঞতা, বেতন, আবেদনপদ্ধতি ও অন্যান্য শর্ত সম্পূর্ণভাবে এখানে যাচাই করা হয়নি। আবেদন করার আগে মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন।</div>
-<div class="actions">{source_link}{apply_link}</div>
+{official_notice_section}
+{warning_note}
+<div class="actions">{source_link}{notice_page_link}{apply_link}</div>
 </article>
 </main>
 <footer><a href="/all-jobs">সব চাকরির তালিকা দেখুন</a> · <a href="/">হোম</a> · তথ্যের মূল উৎস: {source_name}</footer>
