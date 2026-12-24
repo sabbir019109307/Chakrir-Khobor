@@ -2434,6 +2434,7 @@ def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
     pdfs_found = 0
     jobs_enriched = 0
     failed = 0
+    failure_samples = []
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         results = list(pool.map(fetch_teletalk_notice_group, group_items))
@@ -2443,6 +2444,12 @@ def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
             job["official_notice_page"] = page_url or job.get("official_notice_page")
         if error or not pdf_url or not pdf_text:
             failed += 1
+            if error and len(failure_samples) < 8:
+                failure_samples.append({
+                    "organization": str(group_jobs[0].get("organization") or "")[:100],
+                    "job_code": str(group_jobs[0].get("job_code") or ""),
+                    "error": error[:300],
+                })
             continue
         pdfs_found += 1
 
@@ -2461,6 +2468,7 @@ def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
         "pdfs_found": pdfs_found,
         "jobs_enriched": jobs_enriched,
         "failed": failed,
+        "failure_samples": failure_samples,
     }
     DEBUG_INFO["teletalk_notice_enrichment"] = summary
     print(
