@@ -180,7 +180,7 @@ def render_detail_sections(job: dict) -> str:
 
 
 def render_official_notice_excerpt(job: dict) -> str:
-    excerpt = field_text(job, ("official_notice_text",))
+    excerpt = str(job.get("official_notice_text") or "").strip()[:7000]
     pdf_url = safe_teletalk_notice_pdf_url(job.get("official_notice_pdf_url"))
     if not excerpt or not pdf_url or job.get("official_notice_verified") is not True:
         return ""
@@ -225,8 +225,13 @@ def render(job: dict, slug: str) -> str:
         detail_rows.append(f'<div class="item"><span>পদসংখ্যা</span><strong>{vacancy}</strong></div>')
     if job_code:
         detail_rows.append(f'<div class="item"><span>বিজ্ঞপ্তি / Job ID</span><strong>{job_code}</strong></div>')
+    source_label = (
+        "অনলাইন আবেদন পোর্টাল ↗"
+        if str(job.get("source_name") or "").startswith("Teletalk Alljobs")
+        else "মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন ↗"
+    )
     source_link = (
-        f'<a class="button" href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন ↗</a>'
+        f'<a class="button" href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">{source_label}</a>'
         if source_url else '<p>এই বিজ্ঞপ্তির নির্ভরযোগ্য মূল লিংক পাওয়া যায়নি।</p>'
     )
     apply_link = (
