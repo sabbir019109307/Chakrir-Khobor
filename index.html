@@ -425,8 +425,7 @@
     <section class="amanah-ad-section" aria-label="বিজ্ঞাপন">
       <div class="wrap amanah-ad-wrap">
         <div class="amanah-ad-label" data-bn="বিজ্ঞাপন" data-en="Advertisement">বিজ্ঞাপন</div>
-        <div class="amanah-ad-desktop" data-amanah-ad data-size="LEADERBOARD"></div>
-        <div class="amanah-ad-mobile" data-amanah-ad data-size="MOBILE_BANNER"></div>
+        <div class="amanah-ad-slot" data-amanah-ad data-size="LEADERBOARD" data-mode="iframe"></div>
       </div>
     </section>
     <div class="wrap stats">
@@ -858,6 +857,13 @@ function localizedJobText(value){const text=String(value??'');if(language!=='en'
 
 
 
+  </script>
+  <!-- Select the registered banner size before the AmanahAds loader starts -->
+  <script>
+    (function(){
+      var slot=document.querySelector('.amanah-ad-slot');
+      if(slot) slot.setAttribute('data-size',window.matchMedia('(max-width: 600px)').matches?'MOBILE_BANNER':'LEADERBOARD');
+    })();
   </script>
   <!-- AmanahAds development key: testing only; replace with Production key after domain verification -->
   <script src="https://amanahads.com/api/ads/serve.js" data-key="dev_f32134ffd9d44faaa7023c725b1e2055" async></script>
