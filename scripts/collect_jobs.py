@@ -1465,6 +1465,12 @@ UPDATES_OUTPUT = Path("updates.json")
 EXAM_RESULT_TERMS = re.compile(r"পরীক্ষা|ফলাফল|রেজাল্ট|প্রবেশপত্র|আসন বিন্যাস|সময়সূচি|সময়সূচি|লিখিত|মৌখিক|ব্যবহারিক|exam|result|admit card|seat plan|viva|schedule", re.I)
 
 
+def clean_bpsc_title(value: str) -> str:
+    """Remove a table serial only when it is separated from the notice title."""
+    title = clean(str(value or ""))
+    return re.sub(r"^\d+[.)]?\s+", "", title).strip()
+
+
 def parse_bpsc_date(value: str):
     text = str(value or "").translate(BANGLA_DIGITS)
     match = re.search(r"(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})(?!\d)", text)
@@ -1500,7 +1506,7 @@ def collect_bpsc_updates(today: date) -> list[dict]:
                 continue
             cells = row.find_all(["td", "th"])
             title = clean(cells[1].get_text(" ", strip=True)) if len(cells) > 1 else row_text
-            title = re.sub(r"^\d+\s*", "", title).strip()
+            title = clean_bpsc_title(title)
             if len(title) < 8:
                 continue
             # Ignore administrative leave/transfer notices even if they contain the word notice.
