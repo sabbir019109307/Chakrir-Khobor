@@ -40,20 +40,30 @@ def safe_url(value: object) -> str | None:
 
 
 def safe_teletalk_notice_pdf_url(value: object) -> str | None:
-    """Return only official Alljobs government circular PDF URLs."""
+    """Return only official Teletalk government circular PDFs."""
     raw = str(value or "").strip()
     try:
         parsed = urlparse(raw)
     except ValueError:
         return None
+    host = (parsed.hostname or "").lower().rstrip(".")
+    path = parsed.path or ""
+    official_host = (
+        host == "alljobs.teletalk.com.bd"
+        or (host.endswith(".teletalk.com.bd") and host != "teletalk.com.bd")
+    )
+    official_path = (
+        path.startswith("/media/public/uploads/governments/jobs/")
+        or path.startswith("/docs/")
+    )
     if (
         parsed.scheme != "https"
-        or (parsed.hostname or "").lower().rstrip(".") != "alljobs.teletalk.com.bd"
+        or not official_host
         or parsed.username
         or parsed.password
         or parsed.port not in (None, 443)
-        or not parsed.path.startswith("/media/public/uploads/governments/jobs/")
-        or not parsed.path.lower().endswith(".pdf")
+        or not official_path
+        or not path.lower().endswith(".pdf")
     ):
         return None
     return raw
