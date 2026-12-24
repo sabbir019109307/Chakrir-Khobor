@@ -2139,6 +2139,176 @@ def collect_esdo_jobs(found: dict[str, dict], today: date) -> int:
     return len(vacancies)
 
 
+
+
+def is_approved_job_detail_url(job: dict, url: str) -> bool:
+    """Allow detail extraction only from the exact official career hosts and detail routes."""
+    source_name = str(job.get("source_name") or "")
+    if source_name.startswith("BRAC Careers"):
+        return same_brac_source(url)
+    if source_name.startswith("PulseTech Careers"):
+        if not same_employer_job_url(url, "pulsetechltd.com", "/careers/") and not same_employer_job_url(
+            url, "www.pulsetechltd.com", "/careers/"
+        ):
+            return False
+        path_parts = [part for part in urlparse(url).path.split("/") if part]
+        return len(path_parts) >= 3
+    if source_name.startswith("RSC Careers"):
+        return same_rsc_job_url(url)
+    if source_name.startswith("Fakir Group Careers"):
+        return same_fakir_job_url(url)
+    if source_name.startswith("ANF International Careers"):
+        return same_anf_job_url(url)
+    return False
+
+
+def parse_official_job_detail_sections(page_html: str) -> dict[str, str]:
+    """Extract factual job sections from an official HTML detail page."""
+    soup = BeautifulSoup(page_html or "", "html.parser")
+    for element in soup.find_all(
+        ["script", "style", "nav", "header", "footer", "form", "noscript", "iframe", "svg"]
+    ):
+        element.decompose()
+
+    root = soup.find("main") or soup.find("article") or soup.body or soup
+    heading_tags = {"h2", "h3", "h4"}
+    sections: dict[str, list[str]] = {}
+
+    def field_for_heading(value: str) -> str | None:
+        label = clean(value).casefold().rstrip(":")
+        if re.search(r"\b(key )?responsibilities\b|\bduties\b|\baccountabilities\b", label):
+            return "responsibilities"
+        if re.search(r"\b(required )?qualifications?\b|\brequirements?\b|\b(required )?skills?\b", label):
+            return "requirements"
+        if re.search(r"\bwhat we offer\b|\bbenefits?\b|\bperks\b", label):
+            return "benefits"
+        if re.search(r"\bhow to apply\b|\bapplication process\b|\bapplication instructions\b", label):
+            return "how_to_apply"
+        if re.search(r"\b(job|role|position) description\b|\babout the role\b|\brole overview\b", label):
+            return "description"
+        if re.search(r"\bexperience\b", label):
+            return "experience"
+        return None
+
+    ignored_lines = {
+        "required", "preferred", "optional", "read more", "learn more",
+        "apply now", "view details",
+    }
+    for heading in root.find_all(sorted(heading_tags)):
+        field = field_for_heading(heading.get_text(" ", strip=True))
+        if not field:
+            continue
+
+        pieces: list[str] = []
+        for node in heading.next_elements:
+            tag_name = getattr(node, "name", None)
+            if tag_name in heading_tags:
+                break
+            if tag_name not in {"p", "li", "dd", "dt"}:
+                continue
+            if tag_name == "p" and node.find_parent("li") is not None:
+                continue
+            value = clean(node.get_text(" ", strip=True))
+            if not value or value.casefold() in ignored_lines:
+                continue
+            if re.fullmatch(r"\d+\s+(responsibilities|benefits|qualifications|skills)", value, re.I):
+                continue
+            if len(value) >= 8 and value not in pieces:
+                pieces.append(value)
+        if pieces:
+            sections.setdefault(field, []).extend(pieces)
+
+    result = {}
+    for field, values in sections.items():
+        unique_values = list(dict.fromkeys(values))
+        combined = "\n".join(unique_values).strip()
+        if len(combined) >= 20:
+            result[field] = combined[:9000]
+    return result
+
+
+def enrich_official_job_details(jobs: list[dict] | object) -> dict[str, int]:
+    """Fetch eligible employer detail pages and store their verified factual sections.
+
+    Teletalk application landing pages are deliberately excluded: they are not
+    individual job detail URLs and must not be mistaken for full vacancy content.
+    """
+    candidates = [
+        job for job in jobs
+        if isinstance(job, dict)
+        and is_approved_job_detail_url(job, str(job.get("source_url") or ""))
+    ]
+    if not candidates:
+        return {"attempted": 0, "enriched": 0, "failed": 0}
+
+    def fetch_one(job: dict):
+        source_url = str(job.get("source_url") or "")
+        try:
+            response = requests.get(
+                source_url,
+                headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                timeout=25,
+            )
+            response.raise_for_status()
+            final_url = getattr(response, "url", None) or source_url
+            if not is_approved_job_detail_url(job, final_url):
+                raise ValueError("Official job detail redirected outside its approved detail route")
+
+            fields = parse_official_job_detail_sections(response.text)
+            # BRAC uses a client-rendered careers application. Use the existing
+            # browser renderer only when its server response contains no job sections.
+            if not fields and str(job.get("source_name", "")).startswith("BRAC Careers"):
+                rendered_html, rendered_url = render_official_page(
+                    source_url, {BRAC_HOST}
+                )
+                if not is_approved_job_detail_url(job, rendered_url):
+                    raise ValueError("Rendered BRAC detail redirected outside the approved job route")
+                fields = parse_official_job_detail_sections(rendered_html)
+                final_url = rendered_url
+
+            return job.get("id"), final_url, fields, None
+        except Exception as exc:
+            return job.get("id"), source_url, {}, f"{type(exc).__name__}: {exc}"
+
+    enriched = 0
+    failed = 0
+    field_totals: dict[str, int] = {}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for job_id, detail_url, fields, error in pool.map(fetch_one, candidates):
+            if error:
+                failed += 1
+                continue
+            if not fields:
+                continue
+
+            job = next((item for item in candidates if item.get("id") == job_id), None)
+            if not job:
+                continue
+            for field, value in fields.items():
+                previous_value = str(job.get(field) or "").strip()
+                if len(value) > len(previous_value):
+                    job[field] = value
+                field_totals[field] = field_totals.get(field, 0) + 1
+            job["detail_source_url"] = detail_url
+            job["details_checked_at"] = datetime.now(timezone.utc).isoformat()
+            job["details_verified"] = True
+            enriched += 1
+
+    summary = {
+        "attempted": len(candidates),
+        "enriched": enriched,
+        "failed": failed,
+        "fields_found": field_totals,
+    }
+    DEBUG_INFO["official_job_detail_enrichment"] = summary
+    print(
+        "Official job detail enrichment: "
+        f"attempted={len(candidates)} enriched={enriched} failed={failed} "
+        f"fields={json.dumps(field_totals, ensure_ascii=False)}"
+    )
+    return summary
+
+
 def main() -> None:
     # Job deadlines are published in Bangladesh local dates, not GitHub runner UTC dates.
     today = bangladesh_today()
@@ -2209,6 +2379,11 @@ def main() -> None:
     if not found and previous and job_source_errors:
         print("WARNING All job sources failed; preserving the previous jobs feed.")
         found = current_previous_jobs(previous, today)
+
+    # Add only details verified from an individual official employer job page.
+    detail_summary = enrich_official_job_details(list(found.values()))
+    if detail_summary.get("attempted", 0) == 0:
+        DEBUG_INFO["official_job_detail_enrichment"] = detail_summary
 
     jobs = []
     for item in found.values():
