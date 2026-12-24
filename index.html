@@ -375,6 +375,15 @@
     .victory-banner p{margin:3px 0 0;color:#e4f8ed;font-size:14px;line-height:1.5}
     @media(max-width:520px){.victory-banner{padding:13px 0}.victory-banner-inner{gap:10px}.victory-banner p{font-size:12px}}
 
+
+    /* AmanahAds responsive banner: show one slot per viewport */
+    .amanah-ad-section{padding:18px 0 8px;background:transparent}
+    .amanah-ad-wrap{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+    .amanah-ad-label{font:500 11px/1.2 Inter,sans-serif;color:#87958d;letter-spacing:.04em}
+    .amanah-ad-desktop,.amanah-ad-mobile{width:100%;display:flex;justify-content:center;align-items:center;min-height:50px;overflow:hidden}
+    .amanah-ad-mobile{display:none}
+    @media(max-width:600px){.amanah-ad-section{padding:12px 0 4px}.amanah-ad-desktop{display:none}.amanah-ad-mobile{display:flex;min-height:50px}}
+
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3067558202989023" crossorigin="anonymous"></script>
 </head>
@@ -412,6 +421,14 @@
         </figure>
       </div>
     </div></section>
+    <!-- AmanahAds responsive banner placement -->
+    <section class="amanah-ad-section" aria-label="বিজ্ঞাপন">
+      <div class="wrap amanah-ad-wrap">
+        <div class="amanah-ad-label" data-bn="বিজ্ঞাপন" data-en="Advertisement">বিজ্ঞাপন</div>
+        <div class="amanah-ad-desktop" data-amanah-ad data-size="LEADERBOARD"></div>
+        <div class="amanah-ad-mobile" data-amanah-ad data-size="MOBILE_BANNER"></div>
+      </div>
+    </section>
     <div class="wrap stats">
       <div class="stat"><span class="stat-icon">🏛️</span><div><strong id="statGov">সরকারি</strong><small id="statGovLabel">সরকারি নিয়োগ</small></div></div>
       <div class="stat"><span class="stat-icon">🏢</span><div><strong id="statPrivate">বেসরকারি</strong><small id="statPrivateLabel">বেসরকারি নিয়োগ</small></div></div>
@@ -841,6 +858,8 @@ function localizedJobText(value){const text=String(value??'');if(language!=='en'
 
 
 
+    <!-- AmanahAds development key: testing only; replace with Production key after domain verification -->
+    <script src="https://amanahads.com/api/ads/serve.js" data-key="dev_f32134ffd9d44faaa7023c725b1e2055" async></script>
   </script>
 </body>
 </html>
