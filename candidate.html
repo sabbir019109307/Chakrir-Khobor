@@ -35,7 +35,7 @@ const skillMap=[
 ['Record Keeping',['record keeping','records management','ফাইল সংরক্ষণ']],
 ['Problem Solving',['problem solving','problem-solving','সমস্যা সমাধান']],
 ['Email and Internet',['email','e-mail','internet','ইন্টারনেট']],
-['Computer Operations',['computer operations','computer skills','computer literacy','কম্পিউটার চালনা']],
+['Computer Operations',['computer operations','computer skills','computer literacy','computer knowledge','কম্পিউটার চালনা','কম্পিউটার জ্ঞান']],
 ['Typing',['typing','বাংলা টাইপ','ইংরেজি টাইপ']],
 ['Accounting',['accounting','bookkeeping','accounts','হিসাবরক্ষণ']],
 ['Cash Handling',['cash handling','cashier','ক্যাশ পরিচালনা']],
@@ -75,7 +75,7 @@ const roleMap=[
 ['HR Assistant',['hr assistant','human resources assistant']],
 ['Marketing Executive',['marketing executive','marketing officer']],['IT Support Assistant',['it support assistant','it support technician','help desk assistant']],['Sales Associate',['sales associate','retail sales']],['Customer Service Executive',['customer service executive','customer experience executive']]
 ];
-const skillSection=(rawText.match(/(?:key skills|skills|দক্ষতা)\s*[:：-]?([\s\S]*?)(?=\n\s*(?:education|academic|experience|professional experience|languages|preferred roles|matching keywords|শিক্ষা|অভিজ্ঞতা|ভাষা)\b|$)/i)||[])[1];
+const skillSection=(rawText.match(/(?:^|\n)[ \t]*(?:key skills|skills|দক্ষতা)[ \t]*[:：-]?[ \t]*([\s\S]*?)(?=\n[ \t]*(?:education|academic|experience|professional experience|languages|preferred roles|matching keywords|শিক্ষা|অভিজ্ঞতা|ভাষা)\b|$)/i)||[])[1];
 const skillText=(skillSection||'').toLowerCase();
 const skills=skillMap.filter(x=>x[1].some(k=>skillText.includes(k))).map(x=>x[0]);
 const roles=roleMap.filter(x=>x[1].some(k=>t.includes(k))).map(x=>x[0]);
