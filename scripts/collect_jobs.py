@@ -75,18 +75,36 @@ def render_official_page(
                     except Exception:
                         break
             popup_pages = []
+            circular_download_urls = []
+            circular_request_urls = []
             if click_text:
-                # Some Alljobs notice pages expose "View Circular" as a
-                # JavaScript button rather than an href. Clicking it may open
-                # the official PDF in a new tab or reveal it in the current DOM.
+                # Alljobs may add the circular control after the first render,
+                # then open the PDF as a popup or as a browser download. Capture
+                # those events while waiting for the actual clickable control.
                 page.on("popup", lambda popup: popup_pages.append(popup))
+                page.on("download", lambda download: circular_download_urls.append(download.url))
+
+                def capture_circular_request(request):
+                    request_url = str(getattr(request, "url", "") or "")
+                    if safe_teletalk_notice_pdf_url(request_url):
+                        circular_request_urls.append(request_url)
+
+                page.on("request", capture_circular_request)
+                page.on(
+                    "response",
+                    lambda response: capture_circular_request(response.request),
+                )
+
+                pattern = re.compile(re.escape(click_text), re.I)
+                clickable = page.locator("button, a, [role='button']").filter(has_text=pattern)
                 try:
-                    circular = page.get_by_text(
-                        re.compile(re.escape(click_text), re.I)
-                    )
-                    if circular.count():
-                        circular.first.click(timeout=5000)
-                        page.wait_for_timeout(2500)
+                    target = clickable.first if clickable.count() else page.get_by_text(pattern).first
+                    target.wait_for(state="visible", timeout=12000)
+                    try:
+                        target.click(timeout=5000)
+                    except Exception:
+                        target.click(timeout=3000, force=True)
+                    page.wait_for_timeout(1800)
                 except Exception:
                     pass
 
@@ -97,12 +115,44 @@ def render_official_page(
                 except Exception:
                     pass
 
-            final_url = page.url
+            captured_pdf_url = next(
+                (
+                    candidate
+                    for candidate in circular_download_urls + circular_request_urls
+                    if safe_teletalk_notice_pdf_url(candidate)
+                ),
+                None,
+            )
+            final_url = captured_pdf_url or page.url
             parsed = urlparse(final_url)
             host = (parsed.hostname or "").lower().rstrip(".")
-            if parsed.scheme != "https" or host not in allowed_hosts:
+            is_approved_pdf = safe_teletalk_notice_pdf_url(final_url)
+            if parsed.scheme != "https" or (host not in allowed_hosts and not is_approved_pdf):
                 raise ValueError("Rendered careers page redirected outside the approved HTTPS host")
-            html = page.content()
+            try:
+                html = page.content()
+            except Exception as page_content_error:
+                # Chromium's built-in PDF viewer may not expose page HTML. Keep
+                # the validated final URL so the caller can fetch the PDF itself.
+                html = ""
+                if not is_approved_pdf:
+                    raise page_content_error
+
+            if click_text and not is_approved_pdf and not circular_download_urls and not circular_request_urls and not popup_pages:
+                try:
+                    control_texts = page.locator("button, a, [role='button']").all_inner_texts()
+                    body_text = clean(page.locator("body").inner_text(timeout=3000))[:900]
+                    diagnostics = {
+                        "title": page.title()[:160],
+                        "controls": [clean(value)[:100] for value in control_texts[:20]],
+                        "body": body_text,
+                    }
+                    html += "\\n<!-- CHAKRI-RENDER-DEBUG:" + json.dumps(
+                        diagnostics, ensure_ascii=False
+                    ) + " -->"
+                except Exception:
+                    pass
+
             return html, final_url
         finally:
             browser.close()
@@ -2460,6 +2510,13 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
                 browser_error = None
             if not pdf_url:
                 detail = f"; browser render failed: {browser_error}" if browser_error else ""
+                debug_match = re.search(
+                    r"<!-- CHAKRI-RENDER-DEBUG:(.*?) -->",
+                    rendered_html,
+                    re.S,
+                )
+                if debug_match:
+                    detail += "; browser page: " + debug_match.group(1)[:700]
                 raise ValueError(
                     "official notice page did not expose a PDF circular link "
                     "after browser rendering" + detail
