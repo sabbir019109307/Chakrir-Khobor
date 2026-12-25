@@ -1,4 +1,5 @@
 import tempfile
+from datetime import datetime, timezone
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -41,6 +42,42 @@ class SEOArchiveTests(unittest.TestCase):
     def test_category_archive_refuses_thin_content(self):
         with self.assertRaises(ValueError):
             generate_job_pages.render_category_archive(self.jobs[:4], "government")
+
+
+    def test_homepage_renders_trusted_jobs_in_initial_html(self):
+        homepage = (
+            '<span class="priority-chip" id="deadlineChip">৫টি পর্যন্ত</span>'
+            '<div class="priority-empty" id="deadlineEmpty">Empty deadlines</div>'
+            '<div class="priority-list" id="deadlineList" hidden></div></div></details>'
+            '<span class="priority-chip" id="newJobsChip">০টি নতুন চাকরি</span>'
+            '<div class="priority-empty" id="newJobsEmpty">Empty recent jobs</div>'
+            '<div class="priority-list" id="newJobsList" hidden></div></div></details>'
+        )
+        jobs = [
+            {
+                "id": "teletalk-1", "title": "অফিস সহায়ক",
+                "organization": "বন অধিদপ্তর", "category": "government",
+                "source_url": "https://ccffd.teletalk.com.bd/",
+                "published_at": "2026-12-24", "deadline": "2027-01-14",
+            },
+            {
+                "id": "fake-1", "title": "Unverified listing",
+                "source_url": "https://unknown.example/jobs",
+                "published_at": "2026-12-25", "deadline": "2027-01-10",
+            },
+        ]
+        rendered = generate_job_pages.render_homepage_job_sections(
+            homepage, jobs, datetime(2026, 12, 25, tzinfo=timezone.utc)
+        )
+        self.assertIn('href="/jobs/teletalk-1/"', rendered)
+        self.assertIn("অফিস সহায়ক", rendered)
+        self.assertNotIn("Unverified listing", rendered)
+        self.assertNotIn('id="deadlineList" hidden', rendered)
+        self.assertNotIn('id="newJobsList" hidden', rendered)
+        self.assertIn('id="deadlineEmpty" hidden', rendered)
+        self.assertIn('id="newJobsEmpty" hidden', rendered)
+        self.assertIn('id="deadlineChip">1টি চাকরি</span>', rendered)
+        self.assertIn('id="newJobsChip">1টি নতুন চাকরি</span>', rendered)
 
     def test_sitemap_includes_category_pages_and_only_indexable_job_details(self):
         with tempfile.TemporaryDirectory() as tmp:
