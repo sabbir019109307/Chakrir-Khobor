@@ -522,8 +522,26 @@ def render_homepage_job_sections(
         [job for job in trusted if str(job.get("deadline") or "")[:10] > today],
         key=lambda job: str(job.get("deadline") or "9999-12-31"),
     )[:5]
+    def parsed_timestamp(value: object) -> datetime | None:
+        raw = str(value or "").strip()
+        if not raw:
+            return None
+        try:
+            parsed = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+            return parsed.replace(tzinfo=timezone.utc) if parsed.tzinfo is None else parsed
+        except ValueError:
+            return None
+
+    recent_candidates = []
+    for job in trusted:
+        published_at = parsed_timestamp(job.get("published_at"))
+        new_until = parsed_timestamp(job.get("new_until"))
+        if (new_until and new_until > instant) or (
+            published_at and instant - published_at < timedelta(days=14)
+        ):
+            recent_candidates.append(job)
     recent = sorted(
-        trusted,
+        recent_candidates,
         key=lambda job: str(job.get("published_at") or job.get("first_seen") or job.get("collected_at") or ""),
         reverse=True,
     )[:6]
