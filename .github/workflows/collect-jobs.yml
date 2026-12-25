@@ -79,11 +79,11 @@ jobs:
             # Validate the actual post-collection output before publishing it.
             python -m unittest discover -s tests -v
             python scripts/validate_pages.py
-            if git diff --quiet -- jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html; then
+            if git diff --quiet -- jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html index.html; then
               echo "No job-data changes."
               exit 0
             fi
-            git add jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html
+            git add jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html index.html
             git commit -m "Update automatically collected job notices and sitemap"
             if git push origin HEAD:main; then
               exit 0
