@@ -25,6 +25,7 @@ def render_official_page(
     url: str,
     allowed_hosts: set[str],
     load_more_text: str | None = None,
+    click_text: str | None = None,
 ) -> tuple[str, str]:
     """Render a first-party careers page when its vacancy list is JavaScript-driven.
 
@@ -73,6 +74,29 @@ def render_official_page(
                         page.wait_for_timeout(900)
                     except Exception:
                         break
+            popup_pages = []
+            if click_text:
+                # Some Alljobs notice pages expose "View Circular" as a
+                # JavaScript button rather than an href. Clicking it may open
+                # the official PDF in a new tab or reveal it in the current DOM.
+                page.on("popup", lambda popup: popup_pages.append(popup))
+                try:
+                    circular = page.get_by_text(
+                        re.compile(re.escape(click_text), re.I)
+                    )
+                    if circular.count():
+                        circular.first.click(timeout=5000)
+                        page.wait_for_timeout(2500)
+                except Exception:
+                    pass
+
+            if popup_pages:
+                page = popup_pages[0]
+                try:
+                    page.wait_for_load_state("domcontentloaded", timeout=10000)
+                except Exception:
+                    pass
+
             final_url = page.url
             parsed = urlparse(final_url)
             host = (parsed.hostname or "").lower().rstrip(".")
@@ -2417,8 +2441,12 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
                 rendered_html, rendered_page_url = render_official_page(
                     final_page_url,
                     {"alljobs.teletalk.com.bd"},
+                    click_text="View Circular",
                 )
-                if safe_teletalk_notice_page_url(rendered_page_url):
+                if safe_teletalk_notice_pdf_url(rendered_page_url):
+                    # "View Circular" may open the PDF itself in a new tab.
+                    pdf_url = rendered_page_url
+                elif safe_teletalk_notice_page_url(rendered_page_url):
                     final_page_url = rendered_page_url
                     pdf_url = teletalk_notice_pdf_from_html(
                         rendered_html,
