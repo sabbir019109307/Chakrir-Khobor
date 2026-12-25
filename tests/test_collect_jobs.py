@@ -1148,5 +1148,37 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertEqual(mocked_get.call_count, 2)
 
 
+    @patch("scripts.collect_jobs.fetch_teletalk_notice_group")
+    def test_verified_teletalk_pdf_is_kept_when_text_extraction_is_unavailable(self, mocked_fetch):
+        page_url = "https://alljobs.teletalk.com.bd/exam-notices/15873"
+        pdf_url = (
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/"
+            "advertisement-1798017729192.pdf"
+        )
+        mocked_fetch.return_value = (
+            page_url,
+            pdf_url,
+            None,
+            "official circular has no selectable text; scanned PDFs are not OCR-processed",
+        )
+        jobs = [{
+            "id": "teletalk-15873",
+            "job_code": "15873",
+            "title": "অফিস সহায়ক",
+            "organization": "বন অধিদপ্তর",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://ccffd.teletalk.com.bd/",
+            "deadline": "2027-01-14",
+        }]
+
+        summary = collect_jobs.enrich_teletalk_job_details(jobs)
+
+        self.assertEqual(summary["pdfs_found"], 1)
+        self.assertEqual(summary["jobs_enriched"], 0)
+        self.assertEqual(summary["failed"], 1)
+        self.assertEqual(jobs[0]["official_notice_pdf_url"], pdf_url)
+        self.assertNotIn("official_notice_verified", jobs[0])
+
+
 if __name__ == "__main__":
     unittest.main()
