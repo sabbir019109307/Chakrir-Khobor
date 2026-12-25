@@ -84,7 +84,7 @@ def update_sitemap() -> bool:
         page_html = page.read_text(encoding="utf-8")
         if 'name="robots" content="noindex,follow"' in page_html:
             continue
-        entries.append(f"  <url><loc>{SITE}/jobs/{quote(page.parent.name)}/</loc></url>")
+        entries.append(f"  <url><loc>{SITE}/jobs/{quote(page.parent.name)}/</loc><lastmod>{lastmod}</lastmod></url>")
 
     block = "\n" + "\n".join(entries) + "\n" if entries else "\n"
     updated = re.sub(r"</urlset>\s*$", block + "</urlset>\n", updated)
