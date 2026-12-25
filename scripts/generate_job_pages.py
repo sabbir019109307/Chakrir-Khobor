@@ -10,6 +10,7 @@ import html
 import json
 import re
 import shutil
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -452,6 +453,121 @@ def render_category_archive(jobs: list[dict], category_key: str) -> str:
 </body></html>
 """
 
+
+def trusted_home_job(job: dict) -> bool:
+    """Match the homepage's client-side source allowlist before server rendering."""
+    source_url = safe_url(job.get("source_url"))
+    if not source_url:
+        return False
+    parsed = urlparse(source_url)
+    host = (parsed.hostname or "").lower().rstrip(".")
+    official_government = (
+        host == "teletalk.com.bd" or host.endswith(".teletalk.com.bd")
+        or host in {"erecruitment.bcc.gov.bd", "bcc.gov.bd"}
+    )
+    official_employers = any(
+        host == domain or host.endswith("." + domain)
+        for domain in (
+            "pulsetechltd.com", "brac.net", "rsc-bd.org",
+            "anfintbd.com", "career.fakirgroup.com",
+        )
+    )
+    official_documents = (
+        host == "datum.bd"
+        and parsed.path.startswith("/ESDO/erp/HR/PDF/VacancyAnnouncement/")
+        and parsed.path.lower().endswith(".pdf")
+    )
+    esdo_application = host == "datum.bd" and parsed.path.rstrip("/") == "/ESDO/career"
+    return bool(
+        parsed.scheme == "https"
+        and (official_government or official_employers or official_documents
+             or esdo_application or job.get("verified_company") is True)
+    )
+
+
+def render_home_job_card(job: dict, show_deadline: bool = False) -> str:
+    title = esc(job.get("title") or "চাকরির বিজ্ঞপ্তি")
+    organization = esc(job.get("organization") or job.get("source_name") or "প্রতিষ্ঠানের নাম পাওয়া যায়নি")
+    category = "সরকারি চাকরি" if job.get("category") == "government" else "বেসরকারি চাকরি"
+    published = esc(job.get("published_at") or "")
+    deadline = esc(job.get("deadline") or "")
+    location = esc(job.get("location") or job.get("workplace") or job.get("district") or "কর্মস্থল বিজ্ঞপ্তিতে নির্দিষ্ট নয়")
+    source_url = safe_url(job.get("source_url"))
+    source_link = (
+        f'<a class="viewall" href="{esc(source_url)}" target="_blank" rel="noopener noreferrer">মূল বিজ্ঞপ্তি দেখুন ↗</a>'
+        if source_url else ""
+    )
+    details = []
+    if published:
+        details.append(f"<small>প্রকাশ: {published}</small>")
+    details.append(f"<small>📍 {location}</small>")
+    if deadline:
+        details.append(f"<div class=\"countdown\">শেষ তারিখ: {deadline}</div>")
+    return (
+        f'<article class="priority-job"><span class="new-tag">{category}</span>'
+        f'<strong><a href="/jobs/{slug_for(job)}/" style="color:inherit;text-decoration:none">{title}</a></strong>'
+        f'<small>{organization}</small>{"".join(details)}'
+        f'<div style="margin-top:9px">{source_link}</div></article>'
+    )
+
+
+def render_homepage_job_sections(
+    homepage: str, jobs: list[dict], now: datetime | None = None
+) -> str:
+    """Put real job links in the initial HTML so crawlers see listings without JavaScript."""
+    instant = now or datetime.now(timezone.utc)
+    today = instant.date().isoformat()
+    trusted = [job for job in jobs if isinstance(job, dict) and job.get("title") and trusted_home_job(job)]
+    upcoming = sorted(
+        [job for job in trusted if str(job.get("deadline") or "")[:10] > today],
+        key=lambda job: str(job.get("deadline") or "9999-12-31"),
+    )[:5]
+    recent = sorted(
+        trusted,
+        key=lambda job: str(job.get("published_at") or job.get("first_seen") or job.get("collected_at") or ""),
+        reverse=True,
+    )[:6]
+
+    if upcoming:
+        deadline_cards = "".join(render_home_job_card(job, True) for job in upcoming)
+        homepage, count = re.subn(
+            r'(<div class="priority-list" id="deadlineList")[^>]*>.*?</div>',
+            lambda match: match.group(1) + ">" + deadline_cards + "</div>",
+            homepage, count=1, flags=re.S,
+        )
+        if count != 1:
+            raise ValueError("Homepage deadline list container was not found")
+        homepage = homepage.replace(
+            '<div class="priority-empty" id="deadlineEmpty">',
+            '<div class="priority-empty" id="deadlineEmpty" hidden>', 1
+        )
+        homepage = re.sub(
+            r'(<span class="priority-chip" id="deadlineChip">).*?(</span>)',
+            lambda match: match.group(1) + str(len(upcoming)) + "টি চাকরি" + match.group(2),
+            homepage, count=1, flags=re.S,
+        )
+
+    if recent:
+        recent_cards = "".join(render_home_job_card(job, False) for job in recent)
+        homepage, count = re.subn(
+            r'(<div class="priority-list" id="newJobsList")[^>]*>.*?</div>',
+            lambda match: match.group(1) + ">" + recent_cards + "</div>",
+            homepage, count=1, flags=re.S,
+        )
+        if count != 1:
+            raise ValueError("Homepage recent jobs list container was not found")
+        homepage = homepage.replace(
+            '<div class="priority-empty" id="newJobsEmpty">',
+            '<div class="priority-empty" id="newJobsEmpty" hidden>', 1
+        )
+        homepage = re.sub(
+            r'(<span class="priority-chip" id="newJobsChip">).*?(</span>)',
+            lambda match: match.group(1) + str(len(recent)) + "টি নতুন চাকরি" + match.group(2),
+            homepage, count=1, flags=re.S,
+        )
+    return homepage
+
+
 def generate() -> int:
     data = json.loads(FEED.read_text(encoding="utf-8"))
     jobs = data.get("jobs", [])
@@ -475,6 +591,13 @@ def generate() -> int:
     archive_content = render_archive(archive_jobs)
     if not ARCHIVE_PATH.exists() or ARCHIVE_PATH.read_text(encoding="utf-8") != archive_content:
         ARCHIVE_PATH.write_text(archive_content, encoding="utf-8")
+
+    homepage_path = ROOT / "index.html"
+    if homepage_path.exists():
+        homepage = homepage_path.read_text(encoding="utf-8")
+        updated_homepage = render_homepage_job_sections(homepage, archive_jobs)
+        if updated_homepage != homepage:
+            homepage_path.write_text(updated_homepage, encoding="utf-8")
 
     # Create focused public landing pages only when each category has enough listings.
     for category_key in ("government", "private"):
