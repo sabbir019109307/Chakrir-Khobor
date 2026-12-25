@@ -193,14 +193,22 @@ def render_detail_sections(job: dict) -> str:
 def render_official_notice_excerpt(job: dict) -> str:
     excerpt = str(job.get("official_notice_text") or "").strip()[:7000]
     pdf_url = safe_teletalk_notice_pdf_url(job.get("official_notice_pdf_url"))
-    if not excerpt or not pdf_url or job.get("official_notice_verified") is not True:
+    if not pdf_url:
         return ""
-    lines = [line.strip() for line in excerpt.splitlines() if line.strip()]
-    body = "".join(f"<p>{esc(line)}</p>" for line in lines)
     pdf_link = (
         f'<p><a class="button secondary" href="{esc(pdf_url)}" target="_blank" rel="noopener noreferrer">'
         'মূল সরকারি নিয়োগ বিজ্ঞপ্তি (PDF) দেখুন ↗</a></p>'
     )
+    if not excerpt or job.get("official_notice_verified") is not True:
+        return (
+            '<section class="extra-section official-notice">'
+            '<h2>মূল সরকারি নিয়োগ বিজ্ঞপ্তি</h2>'
+            '<p>অফিসিয়াল Teletalk PDF পাওয়া গেছে। এই PDF থেকে পদের বিস্তারিত লেখা স্বয়ংক্রিয়ভাবে পড়া যায়নি; '
+            'যোগ্যতা, বয়সসীমা, বেতন ও আবেদনের শর্ত মূল বিজ্ঞপ্তিতে যাচাই করুন।</p>'
+            f'{pdf_link}</section>'
+        )
+    lines = [line.strip() for line in excerpt.splitlines() if line.strip()]
+    body = "".join(f"<p>{esc(line)}</p>" for line in lines)
     return (
         '<section class="extra-section official-notice">'
         '<h2>সরকারি মূল বিজ্ঞপ্তি থেকে সংগৃহীত তথ্য</h2>'
