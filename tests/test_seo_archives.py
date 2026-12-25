@@ -75,6 +75,7 @@ class SEOArchiveTests(unittest.TestCase):
             self.assertIn("https://chakrir-khobor.pages.dev/private-jobs", result)
             self.assertIn("<lastmod>2026-12-23</lastmod>", result)
             self.assertIn("/jobs/visible-job/", result)
+            self.assertIn("<loc>https://chakrir-khobor.pages.dev/jobs/visible-job/</loc><lastmod>2026-12-23</lastmod>", result)
             self.assertNotIn("/jobs/hidden-job/", result)
 
 
