@@ -202,6 +202,29 @@ class TeletalkOfficialCircularTests(unittest.TestCase):
 
 
 
+    def test_official_pdf_link_is_rendered_even_when_pdf_text_is_unavailable(self):
+        from scripts.generate_job_pages import render
+
+        pdf_url = (
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/"
+            "advertisement-123.pdf"
+        )
+        job = {
+            "id": "teletalk-15436",
+            "title": "Office Assistant",
+            "organization": "Example Government Office",
+            "category": "government",
+            "source_name": "Teletalk Alljobs",
+            "source_url": "https://pmgcc.teletalk.com.bd/",
+            "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15436",
+            "official_notice_pdf_url": pdf_url,
+        }
+        page = render(job, "teletalk-15436")
+        self.assertIn(pdf_url, page)
+        self.assertIn("অফিসিয়াল Teletalk PDF পাওয়া গেছে", page)
+        self.assertIn('name="robots" content="noindex,follow"', page)
+
+
 
 if __name__ == "__main__":
     unittest.main()
