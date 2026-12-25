@@ -1119,7 +1119,7 @@ class CollectorSafetyTests(unittest.TestCase):
     ):
         page_url = "https://alljobs.teletalk.com.bd/exam-notices/15873"
         pdf_url = "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-1798017729192.pdf"
-        rendered_html = f'<a href="{pdf_url}">View Circular</a>'
+        rendered_html = ""
 
         class PdfResponse:
             url = pdf_url
@@ -1130,14 +1130,20 @@ class CollectorSafetyTests(unittest.TestCase):
                 return None
 
         mocked_get.side_effect = [FakeResponse("<html><div id='app'></div></html>"), PdfResponse()]
-        mocked_render.return_value = (rendered_html, page_url)
+        # The browser opens the official PDF in a separate tab after the
+        # JavaScript-only "View Circular" button is clicked.
+        mocked_render.return_value = (rendered_html, pdf_url)
         result = collect_jobs.fetch_teletalk_notice_group([{
             "job_code": "15873",
             "official_notice_page": page_url,
         }])
 
         self.assertEqual(result, (page_url, pdf_url, "যোগ্যতা " * 100, None))
-        mocked_render.assert_called_once_with(page_url, {"alljobs.teletalk.com.bd"})
+        mocked_render.assert_called_once_with(
+            page_url,
+            {"alljobs.teletalk.com.bd"},
+            click_text="View Circular",
+        )
         mocked_extract.assert_called_once_with(b"%PDF-1.4 fake test PDF bytes")
         self.assertEqual(mocked_get.call_count, 2)
 
