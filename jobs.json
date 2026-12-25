@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T11:56:39.034973+00:00",
+  "updated_at": "2026-12-25T12:03:32.034572+00:00",
   "source": "https://alljobs.teletalk.com.bd/api/v1/published-jobs/search",
   "source_name": "Teletalk Alljobs",
   "count": 162,
@@ -21,7 +21,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15873",
       "job_code": "15873",
       "vacancy": "220",
-      "collected_at": "2026-12-25T11:56:53.920120+00:00",
+      "collected_at": "2026-12-25T12:03:45.089606+00:00",
       "first_seen": "2026-12-23T10:12:50.083283+00:00",
       "new_until": "2026-12-30T10:12:50.083283+00:00"
     },
@@ -42,7 +42,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15873",
       "job_code": "15872",
       "vacancy": "94",
-      "collected_at": "2026-12-25T11:56:53.920551+00:00",
+      "collected_at": "2026-12-25T12:03:45.089904+00:00",
       "first_seen": "2026-12-23T10:12:50.083283+00:00",
       "new_until": "2026-12-30T10:12:50.083283+00:00"
     },
@@ -63,7 +63,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15873",
       "job_code": "15871",
       "vacancy": "08",
-      "collected_at": "2026-12-25T11:56:53.920859+00:00",
+      "collected_at": "2026-12-25T12:03:45.090129+00:00",
       "first_seen": "2026-12-23T10:12:50.083283+00:00",
       "new_until": "2026-12-30T10:12:50.083283+00:00"
     },
@@ -84,7 +84,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15873",
       "job_code": "15870",
       "vacancy": "07",
-      "collected_at": "2026-12-25T11:56:53.921248+00:00",
+      "collected_at": "2026-12-25T12:03:45.090384+00:00",
       "first_seen": "2026-12-23T10:12:50.083283+00:00",
       "new_until": "2026-12-30T10:12:50.083283+00:00"
     },
@@ -105,7 +105,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15873",
       "job_code": "15869",
       "vacancy": "16",
-      "collected_at": "2026-12-25T11:56:53.921627+00:00",
+      "collected_at": "2026-12-25T12:03:45.090651+00:00",
       "first_seen": "2026-12-23T10:12:50.083283+00:00",
       "new_until": "2026-12-30T10:12:50.083283+00:00"
     },
@@ -128,7 +128,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15866",
       "job_code": "15866",
       "vacancy": "05",
-      "collected_at": "2026-12-25T11:56:53.967549+00:00",
+      "collected_at": "2026-12-25T12:03:45.124627+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -151,7 +151,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15866",
       "job_code": "15865",
       "vacancy": "16",
-      "collected_at": "2026-12-25T11:56:53.967893+00:00",
+      "collected_at": "2026-12-25T12:03:45.124893+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -166,7 +166,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/center-manager-brac-health-programme-bhp-3249?bulk=false",
       "location": "Field Office, Anywhere in Bangladesh",
-      "collected_at": "2026-12-25T11:57:18.240962+00:00",
+      "collected_at": "2026-12-25T12:04:04.976560+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-23T19:03:09.362964+00:00",
@@ -191,7 +191,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15868",
       "job_code": "15868",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.959424+00:00",
+      "collected_at": "2026-12-25T12:03:45.118345+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -214,7 +214,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15868",
       "job_code": "15867",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.959768+00:00",
+      "collected_at": "2026-12-25T12:03:45.118625+00:00",
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
       "new_until": "2026-12-30T08:58:11.179332+00:00"
     },
@@ -229,7 +229,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/assistant-manager-operations-brac-learning-center-blc-3245?bulk=false",
       "location": "BRAC Field Office",
-      "collected_at": "2026-12-25T11:57:18.241152+00:00",
+      "collected_at": "2026-12-25T12:04:04.976704+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-23T08:58:11.179332+00:00",
@@ -246,7 +246,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/lead-legal-aid-and-policy-advocacy-social-empowerment-and-legal-protection-programme-3242?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:18.241270+00:00",
+      "collected_at": "2026-12-25T12:04:04.976789+00:00",
       "districts": [
         "dhaka"
       ],
@@ -271,7 +271,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15864",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.923651+00:00",
+      "collected_at": "2026-12-25T12:03:45.092102+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -292,7 +292,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15863",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.924013+00:00",
+      "collected_at": "2026-12-25T12:03:45.092360+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -313,7 +313,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15862",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.924413+00:00",
+      "collected_at": "2026-12-25T12:03:45.092619+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -334,7 +334,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15861",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.924779+00:00",
+      "collected_at": "2026-12-25T12:03:45.092882+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -355,7 +355,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15860",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.925112+00:00",
+      "collected_at": "2026-12-25T12:03:45.093115+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -376,7 +376,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15859",
       "vacancy": "19",
-      "collected_at": "2026-12-25T11:56:53.925430+00:00",
+      "collected_at": "2026-12-25T12:03:45.093346+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -397,7 +397,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15858",
       "vacancy": "22",
-      "collected_at": "2026-12-25T11:56:53.925780+00:00",
+      "collected_at": "2026-12-25T12:03:45.093588+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -418,7 +418,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15857",
       "vacancy": "21",
-      "collected_at": "2026-12-25T11:56:53.926109+00:00",
+      "collected_at": "2026-12-25T12:03:45.093823+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -439,7 +439,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15856",
       "vacancy": "18",
-      "collected_at": "2026-12-25T11:56:53.926422+00:00",
+      "collected_at": "2026-12-25T12:03:45.094053+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -460,7 +460,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15855",
       "vacancy": "34",
-      "collected_at": "2026-12-25T11:56:53.926745+00:00",
+      "collected_at": "2026-12-25T12:03:45.094286+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -481,7 +481,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15864",
       "job_code": "15854",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.927033+00:00",
+      "collected_at": "2026-12-25T12:03:45.094520+00:00",
       "first_seen": "2026-12-21T10:43:33.762731+00:00",
       "new_until": "2026-12-28T10:43:33.762731+00:00"
     },
@@ -504,7 +504,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15737",
       "job_code": "15737",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.958120+00:00",
+      "collected_at": "2026-12-25T12:03:45.117319+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -527,7 +527,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15832",
       "job_code": "15832",
       "vacancy": "06",
-      "collected_at": "2026-12-25T11:56:53.965349+00:00",
+      "collected_at": "2026-12-25T12:03:45.122968+00:00",
       "first_seen": "2026-12-20T12:27:06.320670+00:00",
       "new_until": "2026-12-27T12:27:06.320670+00:00"
     },
@@ -542,7 +542,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/senior-officer-content-development-brac-education-programme-3238?bulk=false",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:18.241369+00:00",
+      "collected_at": "2026-12-25T12:04:04.976862+00:00",
       "districts": [
         "dhaka"
       ],
@@ -561,7 +561,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/divisional-manager-brac-education-programme-3237?bulk=false",
       "location": "Field Office",
-      "collected_at": "2026-12-25T11:57:18.241466+00:00",
+      "collected_at": "2026-12-25T12:04:04.976937+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
@@ -586,7 +586,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15780",
       "job_code": "15780",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.949935+00:00",
+      "collected_at": "2026-12-25T12:03:45.111168+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -609,7 +609,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15780",
       "job_code": "15779",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.950318+00:00",
+      "collected_at": "2026-12-25T12:03:45.111446+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -632,7 +632,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15702",
       "job_code": "15702",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.953762+00:00",
+      "collected_at": "2026-12-25T12:03:45.114075+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -655,7 +655,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15732",
       "job_code": "15732",
       "vacancy": "06",
-      "collected_at": "2026-12-25T11:56:53.956895+00:00",
+      "collected_at": "2026-12-25T12:03:45.116418+00:00",
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
       "new_until": "2026-12-22T10:03:14.379949+00:00"
     },
@@ -678,7 +678,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15827",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.960184+00:00",
+      "collected_at": "2026-12-25T12:03:45.118924+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -701,7 +701,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15826",
       "vacancy": "171",
-      "collected_at": "2026-12-25T11:56:53.960494+00:00",
+      "collected_at": "2026-12-25T12:03:45.119170+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -724,7 +724,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15825",
       "vacancy": "07",
-      "collected_at": "2026-12-25T11:56:53.960788+00:00",
+      "collected_at": "2026-12-25T12:03:45.119405+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -747,7 +747,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15824",
       "vacancy": "06",
-      "collected_at": "2026-12-25T11:56:53.961149+00:00",
+      "collected_at": "2026-12-25T12:03:45.119687+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -770,7 +770,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15823",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.961463+00:00",
+      "collected_at": "2026-12-25T12:03:45.119935+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -793,7 +793,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15822",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.961777+00:00",
+      "collected_at": "2026-12-25T12:03:45.120182+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -816,7 +816,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15821",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.962089+00:00",
+      "collected_at": "2026-12-25T12:03:45.120419+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -839,7 +839,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15820",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.962435+00:00",
+      "collected_at": "2026-12-25T12:03:45.120696+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -862,7 +862,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15827",
       "job_code": "15819",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.962737+00:00",
+      "collected_at": "2026-12-25T12:03:45.120937+00:00",
       "first_seen": "2026-12-17T09:57:14.436259+00:00",
       "new_until": "2026-12-24T09:57:14.436259+00:00"
     },
@@ -877,13 +877,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/15-dec-26/head-of-operations-one-pharmacy/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.278707+00:00",
+      "collected_at": "2026-12-25T12:04:05.836460+00:00",
       "responsibilities": "Oversee day-to-day operations across owned and franchised outlets, ensuring adherence to pharmaceutical regulations, licensing requirements, SOPs, quality standards, health, and safety protocols.\nLead flagship and franchise operations strategy across all pharmacy outlets, aligning operational plans with business growth, revenue, productivity and profitability objectives.\nDevelop and manage the franchise operating model, covering franchisee onboarding, operational readiness, training, ongoing support, performance monitoring, audits, and compliance.\nDrive franchise network expansion in partnership with Business Development, including building and managing the franchise lead pipeline from initial inquiry through outlet launch/signing.\nBuild strong franchisee relationships to ensure alignment with brand standards, operational requirements, performance expectations, and long-term partner retention.\nPartner with Supply Chain and Commercial teams to optimize inventory availability, stock replenishment, product assortment, stock turns, expiry, shrinkage, wastage, and stockout reduction.\nMonitor franchise outlet performance and implement corrective action plans where needed.\nLead, mentor and develop a high-performing operations team capable of managing multiple retail formats and supporting business growth.\nPrepare and present operational performance reports, budgets, forecasts, and business reviews to leadership, highlighting performance trends, risks, opportunities, and required actions.",
       "requirements": "Master’s / Bachelor’s degree in Business Administration or a related field. Required\n10+ years of progressive experience in retail sector/pharmacy operations. Required\nAt least 5 years in a senior operations leadership role managing multiple outlets or a distributed retail network. Required\nProven experience managing company-owned and/or franchise operations. Required\nDemonstrated experience in scaling multi-location businesses while maintaining operational and service standards. Required",
       "benefits": "Competitive Salary Package\nFestival Bonuses\nProvident Fund\nHealth Insurance Coverage\nPartially Subsidized Lunch Facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/15-dec-26/head-of-operations-one-pharmacy/",
-      "details_checked_at": "2026-12-25T11:58:00.536834+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805450+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -903,7 +903,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/etp-operator-brac-dairy-and-food-project-3232?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur",
-      "collected_at": "2026-12-25T11:57:18.241567+00:00",
+      "collected_at": "2026-12-25T12:04:04.977010+00:00",
       "districts": [
         "gazipur"
       ],
@@ -922,7 +922,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-sales-brac-fisheries-3231?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-25T11:57:18.241656+00:00",
+      "collected_at": "2026-12-25T12:04:04.977077+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-15T10:03:14.379949+00:00",
@@ -947,7 +947,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15701",
       "job_code": "15701",
       "vacancy": "07",
-      "collected_at": "2026-12-25T11:56:53.950680+00:00",
+      "collected_at": "2026-12-25T12:03:45.111727+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -970,7 +970,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15701",
       "job_code": "15700",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.950980+00:00",
+      "collected_at": "2026-12-25T12:03:45.111960+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -993,7 +993,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15701",
       "job_code": "15699",
       "vacancy": "10",
-      "collected_at": "2026-12-25T11:56:53.951284+00:00",
+      "collected_at": "2026-12-25T12:03:45.112187+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1016,7 +1016,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15701",
       "job_code": "15698",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.951583+00:00",
+      "collected_at": "2026-12-25T12:03:45.112411+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1039,7 +1039,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15701",
       "job_code": "15697",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.951926+00:00",
+      "collected_at": "2026-12-25T12:03:45.112678+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1062,7 +1062,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15701",
       "job_code": "15696",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.952229+00:00",
+      "collected_at": "2026-12-25T12:03:45.112906+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1085,7 +1085,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15688",
       "job_code": "15688",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.957347+00:00",
+      "collected_at": "2026-12-25T12:03:45.116740+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1108,7 +1108,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15688",
       "job_code": "15687",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.957681+00:00",
+      "collected_at": "2026-12-25T12:03:45.117001+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1131,7 +1131,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15707",
       "job_code": "15707",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.963750+00:00",
+      "collected_at": "2026-12-25T12:03:45.121718+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1154,7 +1154,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15707",
       "job_code": "15706",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.964081+00:00",
+      "collected_at": "2026-12-25T12:03:45.121973+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1177,7 +1177,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15707",
       "job_code": "15705",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.964384+00:00",
+      "collected_at": "2026-12-25T12:03:45.122207+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1200,7 +1200,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15707",
       "job_code": "15704",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.964694+00:00",
+      "collected_at": "2026-12-25T12:03:45.122458+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1223,7 +1223,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15707",
       "job_code": "15703",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.964999+00:00",
+      "collected_at": "2026-12-25T12:03:45.122710+00:00",
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
       "new_until": "2026-12-21T07:51:03.102783+00:00"
     },
@@ -1238,7 +1238,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/junior-sector-specialist-pds-brac-seed-and-agro-enterprise-3226?bulk=false",
       "location": "Anywhere in Bangladesh",
-      "collected_at": "2026-12-25T11:57:18.241747+00:00",
+      "collected_at": "2026-12-25T12:04:04.977144+00:00",
       "districts": [],
       "district": null,
       "first_seen": "2026-12-14T07:51:03.102783+00:00",
@@ -1255,7 +1255,7 @@
       "source_name": "BRAC Careers (official)",
       "source_url": "https://careers.brac.net/jobs/officer-procurement-brac-dairy-and-food-project-3218?bulk=false",
       "location": "BDFP Factory, Gazipur Sadar, Gazipur, Dhaka",
-      "collected_at": "2026-12-25T11:57:18.241838+00:00",
+      "collected_at": "2026-12-25T12:04:04.977215+00:00",
       "districts": [
         "gazipur",
         "dhaka"
@@ -1283,7 +1283,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15686",
       "job_code": "15686",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.953038+00:00",
+      "collected_at": "2026-12-25T12:03:45.113503+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1306,7 +1306,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15686",
       "job_code": "15685",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.953365+00:00",
+      "collected_at": "2026-12-25T12:03:45.113772+00:00",
       "first_seen": "2026-12-13T13:23:37.945570+00:00",
       "new_until": "2026-12-20T13:23:37.945570+00:00"
     },
@@ -1329,7 +1329,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15683",
       "job_code": "15683",
       "vacancy": "12",
-      "collected_at": "2026-12-25T11:56:53.956501+00:00",
+      "collected_at": "2026-12-25T12:03:45.116128+00:00",
       "first_seen": "2026-12-10T14:26:47.262694+00:00",
       "new_until": "2026-12-17T14:26:47.262694+00:00"
     },
@@ -1352,7 +1352,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15453",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.944474+00:00",
+      "collected_at": "2026-12-25T12:03:45.107053+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -1367,13 +1367,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/10-dec-26/software-engineer-mid-level/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.278914+00:00",
+      "collected_at": "2026-12-25T12:04:05.836650+00:00",
       "responsibilities": "Develop, maintain, and enhance full-stack web applications and RESTful APIs.\nBuild responsive and user-friendly interfaces using modern frontend technologies.\nDesign and optimize database structures, queries, and data management systems.\nIntegrate AI/ML APIs and leverage AI-assisted tools to improve development efficiency.\nEnsure code quality through testing, Git/GitHub workflows, and peer code reviews.\nCollaborate with the technical team to deliver reliable and scalable software solutions.",
       "requirements": "3+ years of professional software development experience building and shipping production web applications. Required\nBackend: PHP (Laravel), Python, Express.js. Required\nFrontend: JavaScript (ES6+), TypeScript, Angular 20+, React. Required\nUI Frameworks: TailwindCSS, NG-ZORRO, PrimeNG. Required\nDatabase: MySQL, PostgreSQL. Required\nAI & Development Tools: Claude Code, Gemini CLI, and practical exposure to AI/ML integrations. Required\nVersion Control: Git & GitHub. Required",
       "benefits": "Competitive Salary Package\nFestival Bonuses\nProvident Fund\nHealth Insurance Coverage\nPartially Subsidized Lunch Facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/10-dec-26/software-engineer-mid-level/",
-      "details_checked_at": "2026-12-25T11:58:00.536856+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805474+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -1393,7 +1393,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram",
-      "collected_at": "2026-12-25T11:57:29.577361+00:00",
+      "collected_at": "2026-12-25T12:04:15.924978+00:00",
       "districts": [
         "chattogram"
       ],
@@ -1420,7 +1420,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15661",
       "job_code": "15661",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.952632+00:00",
+      "collected_at": "2026-12-25T12:03:45.113203+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1443,7 +1443,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15660",
       "job_code": "15660",
       "vacancy": "27",
-      "collected_at": "2026-12-25T11:56:53.965734+00:00",
+      "collected_at": "2026-12-25T12:03:45.123236+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1466,7 +1466,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15660",
       "job_code": "15659",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.966092+00:00",
+      "collected_at": "2026-12-25T12:03:45.123499+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1489,7 +1489,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15660",
       "job_code": "15658",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.966438+00:00",
+      "collected_at": "2026-12-25T12:03:45.123768+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1512,7 +1512,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15660",
       "job_code": "15657",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.966773+00:00",
+      "collected_at": "2026-12-25T12:03:45.124032+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1535,7 +1535,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15656",
       "job_code": "15656",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.967096+00:00",
+      "collected_at": "2026-12-25T12:03:45.124282+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1558,7 +1558,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15655",
       "job_code": "15655",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.971839+00:00",
+      "collected_at": "2026-12-25T12:03:45.127807+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1581,7 +1581,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15655",
       "job_code": "15654",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.972165+00:00",
+      "collected_at": "2026-12-25T12:03:45.128052+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1596,7 +1596,7 @@
       "source_name": "RSC Careers (official)",
       "source_url": "https://rsc-bd.org/career/",
       "location": "Chattogram, Dhaka",
-      "collected_at": "2026-12-25T11:57:29.576250+00:00",
+      "collected_at": "2026-12-25T12:04:15.924093+00:00",
       "districts": [
         "chattogram",
         "dhaka"
@@ -1624,7 +1624,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15644",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.954152+00:00",
+      "collected_at": "2026-12-25T12:03:45.114364+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1647,7 +1647,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15643",
       "vacancy": "10",
-      "collected_at": "2026-12-25T11:56:53.954465+00:00",
+      "collected_at": "2026-12-25T12:03:45.114609+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1670,7 +1670,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15642",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.954780+00:00",
+      "collected_at": "2026-12-25T12:03:45.114854+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1693,7 +1693,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15641",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.955107+00:00",
+      "collected_at": "2026-12-25T12:03:45.115091+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1716,7 +1716,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15640",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.955476+00:00",
+      "collected_at": "2026-12-25T12:03:45.115359+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1739,7 +1739,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15639",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.955787+00:00",
+      "collected_at": "2026-12-25T12:03:45.115606+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1762,7 +1762,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15644",
       "job_code": "15638",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.956154+00:00",
+      "collected_at": "2026-12-25T12:03:45.115868+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1785,7 +1785,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15647",
       "job_code": "15647",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.958440+00:00",
+      "collected_at": "2026-12-25T12:03:45.117583+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1808,7 +1808,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15647",
       "job_code": "15646",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.958742+00:00",
+      "collected_at": "2026-12-25T12:03:45.117821+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1831,7 +1831,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15647",
       "job_code": "15645",
       "vacancy": "07",
-      "collected_at": "2026-12-25T11:56:53.959099+00:00",
+      "collected_at": "2026-12-25T12:03:45.118092+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -1846,13 +1846,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.279118+00:00",
+      "collected_at": "2026-12-25T12:04:05.836805+00:00",
       "responsibilities": "Maintain daily accounting records and transactions\nPrepare vouchers (payment, receipt, journal) and ensure proper documentation\nAssist in accounts payable and receivable management\nPerform bank reconciliation and ledger maintenance\nSupport monthly, quarterly, and yearly financial closing\nMaintain cash and petty cash records\nAssist in preparing financial statements and reports\nEnsure compliance with company policies and accounting standards\nCoordinate with internal departments regarding financial matter",
       "requirements": "Bachelor’s degree in Accounting / Finance (BBA/MBA in Accounting preferred) Required\nMinimum 1–2 years of relevant experience in the Accounts Department Required\nGood knowledge of accounting principles and financial reporting Required\nProficiency in MS Office (especially Excel) and accounting software Required\nStrong analytical and numerical skills Required\nGood communication and interpersonal skills Required\nAbility to work independently and meet deadlines Required",
       "benefits": "Competitive salary package\nFestival bonuses\nProvident Fund\nHealth insurance coverage\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-finance-accounts/",
-      "details_checked_at": "2026-12-25T11:58:00.536863+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805482+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -1872,13 +1872,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.279289+00:00",
+      "collected_at": "2026-12-25T12:04:05.836939+00:00",
       "responsibilities": "Handle recruitment, CV screening, interview scheduling, and candidate communication.\nPrepare offer letters, appointment letters, and other HR-related documents.\nMaintain employee records, attendance, leave, and HR databases.\nCoordinate employee onboarding, orientation, and exit formalities.\nAssist with payroll processing and HR administrative activities.\nAddress employee queries and maintain positive employee relations.\nOrganize employee engagement activities, training programs, and corporate events.\nImplement HR policies and ensure compliance with labor laws and organizational guidelines.\nCoordinate performance appraisals and maintain relevant records.\nManage day-to-day administrative activities, office facilities, and general documentation.\nEnsure confidentiality and accuracy of all employee and administrative records.",
       "requirements": "3 required, 1 nice to have\nBachelor's degree in Human Resource Management, Business Administration, Management, or a related discipline. Required\nCandidates with a specialization in HRM will be given preference. Required\n1–2 years of relevant experience in Human Resources. Nice to have\nFresh graduates with strong communication, organizational, and interpersonal skills may also apply. Required\nAbility to work under pressure Required\nPeople management mind set Required\nGood knowledge about Bangladesh Labor Law & HR Compliance. Required\nStrong Communication, Coordination & Interpersonal Skills. Required\nProficiency in MS Office, Excel & Google Workspace. Required\nEffective Time Management, Multitasking & Problem-Solving. Required\nConfidentiality, Accuracy & Attention to Detail. Required",
       "benefits": "Competitive salary package\nFestival bonuses\nProvident Fund\nHealth insurance coverage\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-hr-admin/",
-      "details_checked_at": "2026-12-25T11:58:00.536870+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805489+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -1898,13 +1898,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
       "location": "Anywhere in Dhaka",
-      "collected_at": "2026-12-25T11:57:19.279463+00:00",
+      "collected_at": "2026-12-25T12:04:05.837077+00:00",
       "responsibilities": "Achieve assigned sales targets within the territory\nManage and develop relationships with distributors, wholesalers, and retailers\nEnsure product availability, proper stock levels, and visibility across all outlets\nExpand distribution network by identifying and onboarding new outlets\nExecute trade promotions, merchandising standards, and in-store branding activities\nMonitor market trends, competitor activities, and customer feedback\nEnsure timely collection of receivables and maintain credit discipline (DA Collaboration)\nPlan and execute daily route visits to maximize outlet coverage\nMaintain accurate sales data, reports, and territory performance updates\nCoordinate with internal teams for smooth operations",
       "requirements": "Bachelor’s degree in Business Administration, Marketing, or related discipline Required\n1–3 years of field marketing experience in sales (FMCG/Pharmaceuticals experience preferred) Required\nStrong interpersonal and communication skills Required\nNegotiation and influencing ability Required\nTarget-driven and result-oriented mindset Required\nBasic analytical and reporting skills Required\nAbility to work independently and under pressure Required\nProficiency in MS Office (especially Excel) Required",
       "benefits": "Competitive salary package\nIncentives\nProvident Fund (PF)\nHealth Insurance Coverage\nMobile Bill Allowance\nYearly Festival Bonuses",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/territory-sales-officer-tso/",
-      "details_checked_at": "2026-12-25T11:58:00.536876+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805496+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -1924,13 +1924,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.279623+00:00",
+      "collected_at": "2026-12-25T12:04:05.837199+00:00",
       "responsibilities": "Configure, manage, and troubleshoot **MikroTik routers and switches.\nInstall, configure, and maintain LAN, WAN, and wireless networks.\nMonitor network performance and ensure high availability and reliability.\nImplement firewall rules, VPN configurations, bandwidth management, and network security policies.\nDiagnose and resolve hardware, software, and network connectivity issues.\nPerform routine network maintenance and system upgrades.\nMaintain proper documentation of network configurations and changes.\nProvide technical support to internal teams and clients when required.",
       "requirements": "Bachelor’s degree in Computer Science, IT, or related field. Required\n2–4 years of proven experience as a Network Engineer or similar role. Required\nStrong hands-on experience with **MikroTik Router OS configuration. Required\nSolid understanding of TCP/IP, DNS, DHCP, VLAN, VPN, NAT, Firewall, and Routing protocols. Required\nExperience in troubleshooting network issues in ISP or corporate environments. Required\nBasic knowledge of network security best practices. Required\nAbility to work independently and under pressure. Required\nExperience with fiber network configuration and wireless link setup. Required",
       "benefits": "Competitive salary package\nFestival bonuses\nProvident Fund\nHealth insurance coverage\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-it/",
-      "details_checked_at": "2026-12-25T11:58:00.536883+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805502+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -1950,13 +1950,13 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.279786+00:00",
+      "collected_at": "2026-12-25T12:04:05.837328+00:00",
       "responsibilities": "Handle inbound and outbound calls professionally.\nProvide accurate information to customers regarding products or services.\nRespond to customer inquiries, complaints, and requests in a timely manner.\nMaintain proper records of customer interactions and transactions.\nFollow up with customers when necessary to ensure issue resolution.\nMaintain a high level of customer satisfaction through effective communication.\nAchieve daily and monthly call targets set by the management.",
       "requirements": "Minimum Bachelor’s degree from a recognized institution. Required\nGood communication skills in Bangla (English will be an added advantage). Required\nBasic computer knowledge (MS Office, data entry, etc.). Required\nAbility to work under pressure and meet targets. Required\nPrevious call center or customer service experience will be preferred. Required\nStrong communication and interpersonal skills Required\nProblem-solving ability Required\nGood listening skills Required\nTeamwork and positive attitude Required",
       "benefits": "Competitive salary package\nFestival bonuses\nProvident Fund\nHealth insurance coverage\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/executive-customer-experiences/",
-      "details_checked_at": "2026-12-25T11:58:00.536889+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805509+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -1976,12 +1976,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.279942+00:00",
+      "collected_at": "2026-12-25T12:04:05.837454+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nTeamwork, ownership, and the habit of asking questions early",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-for-all-departments/",
-      "details_checked_at": "2026-12-25T11:58:00.536897+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805528+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2001,12 +2001,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.280098+00:00",
+      "collected_at": "2026-12-25T12:04:05.837579+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-it/",
-      "details_checked_at": "2026-12-25T11:58:00.536904+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805535+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2026,12 +2026,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.280263+00:00",
+      "collected_at": "2026-12-25T12:04:05.837707+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nBasic Git and GitHub/GitLab usage (not required for UI/UX)\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-devops-engineer/",
-      "details_checked_at": "2026-12-25T11:58:00.536909+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805544+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2051,12 +2051,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.280422+00:00",
+      "collected_at": "2026-12-25T12:04:05.837833+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nBasic Git and GitHub/GitLab usage (not required for UI/UX)\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-ui-ux-designer/",
-      "details_checked_at": "2026-12-25T11:58:00.536915+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805552+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2076,12 +2076,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.280584+00:00",
+      "collected_at": "2026-12-25T12:04:05.837962+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nBasic Git and GitHub/GitLab usage (not required for UI/UX)\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-qa-engineer/",
-      "details_checked_at": "2026-12-25T11:58:00.536921+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805560+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2101,12 +2101,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.280748+00:00",
+      "collected_at": "2026-12-25T12:04:05.838094+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nBasic Git and GitHub/GitLab usage (not required for UI/UX)\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-mobile-app-engineer/",
-      "details_checked_at": "2026-12-25T11:58:00.536927+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805568+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2126,12 +2126,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.280911+00:00",
+      "collected_at": "2026-12-25T12:04:05.838223+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nBasic Git and GitHub/GitLab usage (not required for UI/UX)\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-frontend-engineer/",
-      "details_checked_at": "2026-12-25T11:58:00.536932+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805576+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2151,12 +2151,12 @@
       "source_name": "PulseTech Careers (official)",
       "source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
       "location": "Head Office, Dhaka",
-      "collected_at": "2026-12-25T11:57:19.281073+00:00",
+      "collected_at": "2026-12-25T12:04:05.838348+00:00",
       "requirements": "Strong basics in your field and the drive to learn fast\nProblem-solving and logical thinking\nGood written and spoken communication in English and Bangla\nBasic Git and GitHub/GitLab usage (not required for UI/UX)\nTeamwork, ownership, and the habit of asking questions early\nAt least one personal, academic or open-source project you can show us",
       "benefits": "Competitive salary package\nPartially subsidized lunch facility",
       "how_to_apply": "1 Applicant Information\n2 Experience And CV\n3 Review And Submit\nHave your CV ready as a PDF, up to 10 MB. It takes about two minutes.",
       "detail_source_url": "https://pulsetechltd.com/careers/26-nov-26/intern-backend-engineer/",
-      "details_checked_at": "2026-12-25T11:58:00.536937+00:00",
+      "details_checked_at": "2026-12-25T12:06:15.805584+00:00",
       "details_verified": true,
       "districts": [
         "dhaka"
@@ -2184,7 +2184,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15637",
       "job_code": "15637",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.968278+00:00",
+      "collected_at": "2026-12-25T12:03:45.125185+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2207,7 +2207,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15637",
       "job_code": "15636",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.968608+00:00",
+      "collected_at": "2026-12-25T12:03:45.125442+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2230,7 +2230,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15618",
       "job_code": "15618",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.963048+00:00",
+      "collected_at": "2026-12-25T12:03:45.121184+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2253,7 +2253,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15618",
       "job_code": "15617",
       "vacancy": "42",
-      "collected_at": "2026-12-25T11:56:53.963389+00:00",
+      "collected_at": "2026-12-25T12:03:45.121421+00:00",
       "first_seen": "2026-12-12T00:34:32.036000+00:00",
       "new_until": "2026-12-19T00:34:32.036000+00:00"
     },
@@ -2276,7 +2276,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15497",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.927624+00:00",
+      "collected_at": "2026-12-25T12:03:45.094906+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2297,7 +2297,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15493",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.928041+00:00",
+      "collected_at": "2026-12-25T12:03:45.095200+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2320,7 +2320,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15491",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.928450+00:00",
+      "collected_at": "2026-12-25T12:03:45.095481+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2341,7 +2341,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15488",
       "vacancy": "20",
-      "collected_at": "2026-12-25T11:56:53.928814+00:00",
+      "collected_at": "2026-12-25T12:03:45.095761+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2362,7 +2362,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15483",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.929290+00:00",
+      "collected_at": "2026-12-25T12:03:45.096060+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2383,7 +2383,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15472",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.929733+00:00",
+      "collected_at": "2026-12-25T12:03:45.096363+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2404,7 +2404,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15470",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.930177+00:00",
+      "collected_at": "2026-12-25T12:03:45.096656+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2427,7 +2427,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15467",
       "vacancy": "07",
-      "collected_at": "2026-12-25T11:56:53.930569+00:00",
+      "collected_at": "2026-12-25T12:03:45.096933+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2448,7 +2448,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15464",
       "vacancy": "10",
-      "collected_at": "2026-12-25T11:56:53.930968+00:00",
+      "collected_at": "2026-12-25T12:03:45.097206+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2469,7 +2469,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15460",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.931389+00:00",
+      "collected_at": "2026-12-25T12:03:45.097496+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2490,7 +2490,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15455",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.931811+00:00",
+      "collected_at": "2026-12-25T12:03:45.097779+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2511,7 +2511,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15448",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.932272+00:00",
+      "collected_at": "2026-12-25T12:03:45.098093+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2534,7 +2534,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15441",
       "vacancy": "12",
-      "collected_at": "2026-12-25T11:56:53.932671+00:00",
+      "collected_at": "2026-12-25T12:03:45.098382+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2555,7 +2555,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15437",
       "vacancy": "15",
-      "collected_at": "2026-12-25T11:56:53.933072+00:00",
+      "collected_at": "2026-12-25T12:03:45.098673+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2576,7 +2576,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15432",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.933554+00:00",
+      "collected_at": "2026-12-25T12:03:45.099013+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2599,7 +2599,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15499",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.934109+00:00",
+      "collected_at": "2026-12-25T12:03:45.099364+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2620,7 +2620,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15490",
       "vacancy": "09",
-      "collected_at": "2026-12-25T11:56:53.934482+00:00",
+      "collected_at": "2026-12-25T12:03:45.099642+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2643,7 +2643,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15486",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.934867+00:00",
+      "collected_at": "2026-12-25T12:03:45.099939+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2666,7 +2666,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15480",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.935272+00:00",
+      "collected_at": "2026-12-25T12:03:45.100223+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2687,7 +2687,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15477",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.935678+00:00",
+      "collected_at": "2026-12-25T12:03:45.100505+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2708,7 +2708,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15473",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.936092+00:00",
+      "collected_at": "2026-12-25T12:03:45.100811+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2731,7 +2731,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15468",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.936461+00:00",
+      "collected_at": "2026-12-25T12:03:45.101086+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2752,7 +2752,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15466",
       "vacancy": "08",
-      "collected_at": "2026-12-25T11:56:53.936814+00:00",
+      "collected_at": "2026-12-25T12:03:45.101356+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2773,7 +2773,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15457",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.937184+00:00",
+      "collected_at": "2026-12-25T12:03:45.101637+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2794,7 +2794,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15450",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.937598+00:00",
+      "collected_at": "2026-12-25T12:03:45.101955+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2815,7 +2815,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15447",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.937976+00:00",
+      "collected_at": "2026-12-25T12:03:45.102239+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2838,7 +2838,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15443",
       "vacancy": "05",
-      "collected_at": "2026-12-25T11:56:53.938369+00:00",
+      "collected_at": "2026-12-25T12:03:45.102532+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2859,7 +2859,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15439",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.938743+00:00",
+      "collected_at": "2026-12-25T12:03:45.102814+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2882,7 +2882,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15498",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.939223+00:00",
+      "collected_at": "2026-12-25T12:03:45.103160+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2903,7 +2903,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15494",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.939611+00:00",
+      "collected_at": "2026-12-25T12:03:45.103444+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2924,7 +2924,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15489",
       "vacancy": "7",
-      "collected_at": "2026-12-25T11:56:53.939970+00:00",
+      "collected_at": "2026-12-25T12:03:45.103722+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2945,7 +2945,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15484",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.940368+00:00",
+      "collected_at": "2026-12-25T12:03:45.104019+00:00",
       "first_seen": "2026-12-08T09:23:09.791854+00:00",
       "new_until": "2026-12-15T09:23:09.791854+00:00"
     },
@@ -2966,7 +2966,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15465",
       "vacancy": "05",
-      "collected_at": "2026-12-25T11:56:53.940742+00:00",
+      "collected_at": "2026-12-25T12:03:45.104291+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -2987,7 +2987,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15456",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.941123+00:00",
+      "collected_at": "2026-12-25T12:03:45.104577+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3008,7 +3008,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15449",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.941541+00:00",
+      "collected_at": "2026-12-25T12:03:45.104889+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3031,7 +3031,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15442",
       "vacancy": "05",
-      "collected_at": "2026-12-25T11:56:53.941926+00:00",
+      "collected_at": "2026-12-25T12:03:45.105177+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3052,7 +3052,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15438",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.942316+00:00",
+      "collected_at": "2026-12-25T12:03:45.105458+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3073,7 +3073,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15433",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.942772+00:00",
+      "collected_at": "2026-12-25T12:03:45.105802+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3094,7 +3094,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15495",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.943228+00:00",
+      "collected_at": "2026-12-25T12:03:45.106132+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3115,7 +3115,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15478",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.943609+00:00",
+      "collected_at": "2026-12-25T12:03:45.106418+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3138,7 +3138,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15474",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.944021+00:00",
+      "collected_at": "2026-12-25T12:03:45.106728+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3159,7 +3159,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15452",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.944910+00:00",
+      "collected_at": "2026-12-25T12:03:45.107372+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3182,7 +3182,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15444",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.945307+00:00",
+      "collected_at": "2026-12-25T12:03:45.107666+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3203,7 +3203,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15440",
       "vacancy": "08",
-      "collected_at": "2026-12-25T11:56:53.945718+00:00",
+      "collected_at": "2026-12-25T12:03:45.107954+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3224,7 +3224,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15492",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.946184+00:00",
+      "collected_at": "2026-12-25T12:03:45.108277+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3245,7 +3245,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15487",
       "job_code": "15487",
       "vacancy": "90",
-      "collected_at": "2026-12-25T11:56:53.946558+00:00",
+      "collected_at": "2026-12-25T12:03:45.108561+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3266,7 +3266,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15482",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.946946+00:00",
+      "collected_at": "2026-12-25T12:03:45.108854+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3287,7 +3287,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15476",
       "vacancy": "03",
-      "collected_at": "2026-12-25T11:56:53.947328+00:00",
+      "collected_at": "2026-12-25T12:03:45.109188+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3308,7 +3308,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15471",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.947728+00:00",
+      "collected_at": "2026-12-25T12:03:45.109488+00:00",
       "first_seen": "2026-12-20T19:22:25.504936+00:00",
       "new_until": "2026-12-27T19:22:25.504936+00:00"
     },
@@ -3329,7 +3329,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15463",
       "vacancy": "24",
-      "collected_at": "2026-12-25T11:56:53.948081+00:00",
+      "collected_at": "2026-12-25T12:03:45.109770+00:00",
       "first_seen": "2026-12-20T19:22:25.504936+00:00",
       "new_until": "2026-12-27T19:22:25.504936+00:00"
     },
@@ -3350,7 +3350,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15459",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.948449+00:00",
+      "collected_at": "2026-12-25T12:03:45.110046+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3371,7 +3371,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15454",
       "vacancy": "08",
-      "collected_at": "2026-12-25T11:56:53.948802+00:00",
+      "collected_at": "2026-12-25T12:03:45.110312+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3392,7 +3392,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15446",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.949178+00:00",
+      "collected_at": "2026-12-25T12:03:45.110599+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3413,7 +3413,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15497",
       "job_code": "15436",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.949547+00:00",
+      "collected_at": "2026-12-25T12:03:45.110876+00:00",
       "first_seen": "2026-12-21T21:07:00.208873+00:00",
       "new_until": "2026-12-28T21:07:00.208873+00:00"
     },
@@ -3436,7 +3436,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15424",
       "vacancy": "07",
-      "collected_at": "2026-12-25T11:56:53.968927+00:00",
+      "collected_at": "2026-12-25T12:03:45.125702+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3459,7 +3459,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15423",
       "vacancy": "155",
-      "collected_at": "2026-12-25T11:56:53.969253+00:00",
+      "collected_at": "2026-12-25T12:03:45.125951+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3482,7 +3482,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15422",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.969554+00:00",
+      "collected_at": "2026-12-25T12:03:45.126190+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3505,7 +3505,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15421",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.969853+00:00",
+      "collected_at": "2026-12-25T12:03:45.126434+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3528,7 +3528,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15420",
       "vacancy": "02",
-      "collected_at": "2026-12-25T11:56:53.970222+00:00",
+      "collected_at": "2026-12-25T12:03:45.126710+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3551,7 +3551,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15419",
       "vacancy": "01",
-      "collected_at": "2026-12-25T11:56:53.970594+00:00",
+      "collected_at": "2026-12-25T12:03:45.126965+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3574,7 +3574,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15418",
       "vacancy": "04",
-      "collected_at": "2026-12-25T11:56:53.971004+00:00",
+      "collected_at": "2026-12-25T12:03:45.127239+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     },
@@ -3597,7 +3597,7 @@
       "official_notice_page": "https://alljobs.teletalk.com.bd/exam-notices/15424",
       "job_code": "15417",
       "vacancy": "06",
-      "collected_at": "2026-12-25T11:56:53.971414+00:00",
+      "collected_at": "2026-12-25T12:03:45.127477+00:00",
       "first_seen": "2026-12-12T00:40:51.961116+00:00",
       "new_until": "2026-12-19T00:40:51.961116+00:00"
     }
@@ -3903,42 +3903,42 @@
         {
           "organization": "বন অধিদপ্তর",
           "job_code": "15873",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "জেলা পরিষদ, নওগাঁ",
           "job_code": "15868",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "DC Office SYLHET (DCSYLHET)",
           "job_code": "15866",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
           "job_code": "15864",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
           "job_code": "15497",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
           "job_code": "15487",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "পুলিশ সুপারের কার্যালয় মানিকগঞ্জ",
           "job_code": "15780",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         },
         {
           "organization": "শরীয়তপুর জেলা",
           "job_code": "15701",
-          "error": "ValueError: official notice page did not expose a PDF circular link"
+          "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
         }
       ]
     },
@@ -3961,42 +3961,42 @@
           {
             "organization": "বন অধিদপ্তর",
             "job_code": "15873",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "জেলা পরিষদ, নওগাঁ",
             "job_code": "15868",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "DC Office SYLHET (DCSYLHET)",
             "job_code": "15866",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "বাংলাদেশ অভ্যন্তরীণ নৌ-পরিবহন কর্তৃপক্ষ",
             "job_code": "15864",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
             "job_code": "15497",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "বাংলাদেশ ডাক বিভাগ পোস্টমাস্টার জেনারেল এর কার্যালয়",
             "job_code": "15487",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "পুলিশ সুপারের কার্যালয় মানিকগঞ্জ",
             "job_code": "15780",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           },
           {
             "organization": "শরীয়তপুর জেলা",
             "job_code": "15701",
-            "error": "ValueError: official notice page did not expose a PDF circular link"
+            "error": "ValueError: official notice page did not expose a PDF circular link after browser rendering"
           }
         ]
       }
