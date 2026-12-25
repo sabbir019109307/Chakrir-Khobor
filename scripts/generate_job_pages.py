@@ -531,7 +531,7 @@ def render_homepage_job_sections(
     if upcoming:
         deadline_cards = "".join(render_home_job_card(job, True) for job in upcoming)
         homepage, count = re.subn(
-            r'(<div class="priority-list" id="deadlineList")[^>]*>.*?</div>',
+            r'(<div class="priority-list" id="deadlineList")[^>]*>.*?(</div></div></details>)',
             lambda match: match.group(1) + ">" + deadline_cards + match.group(2),
             homepage, count=1, flags=re.S,
         )
@@ -550,7 +550,7 @@ def render_homepage_job_sections(
     if recent:
         recent_cards = "".join(render_home_job_card(job, False) for job in recent)
         homepage, count = re.subn(
-            r'(<div class="priority-list" id="newJobsList")[^>]*>.*?</div>',
+            r'(<div class="priority-list" id="newJobsList")[^>]*>.*?(</div></div></details>)',
             lambda match: match.group(1) + ">" + recent_cards + match.group(2),
             homepage, count=1, flags=re.S,
         )
