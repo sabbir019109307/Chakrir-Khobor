@@ -2286,21 +2286,38 @@ def safe_teletalk_notice_pdf_url(value: str) -> bool:
 
 
 def teletalk_notice_pdf_from_html(page_html: str, page_url: str) -> str | None:
-    """Find a PDF linked by the official Teletalk notice page."""
-    soup = BeautifulSoup(page_html or "", "html.parser")
+    """Find a PDF linked by the official Teletalk notice page, including JS-rendered markup."""
+    source = str(page_html or "").replace("\\\\/", "/").replace("\\u002F", "/")
+    soup = BeautifulSoup(source, "html.parser")
     candidates = []
-    for anchor in soup.find_all("a", href=True):
-        href = urljoin(page_url, str(anchor.get("href") or "").strip())
-        if safe_teletalk_notice_pdf_url(href):
-            label = clean(anchor.get_text(" ", strip=True)).casefold()
-            priority = 0 if any(term in label for term in ("download notice", "view circular", "notice")) else 1
-            candidates.append((priority, href))
-    for node in soup.find_all(["iframe", "embed", "object"]):
-        raw = node.get("src") or node.get("data")
-        if raw:
-            href = urljoin(page_url, str(raw).strip())
+
+    # The circular can be attached to a normal link, an embedded document, or a
+    # data attribute used by a JavaScript click handler. Only exact allowlisted
+    # Teletalk hosts and official circular folders are accepted.
+    for node in soup.find_all(True):
+        label = clean(node.get_text(" ", strip=True)).casefold() if node.name == "a" else ""
+        priority = 0 if any(term in label for term in ("download notice", "view circular", "notice", "circular")) else 1
+        for attribute in ("href", "src", "data", "data-href", "data-url", "data-pdf"):
+            raw = node.get(attribute)
+            if not raw or not isinstance(raw, str):
+                continue
+            href = urljoin(page_url, raw.strip())
             if safe_teletalk_notice_pdf_url(href):
-                candidates.append((0, href))
+                candidates.append((priority, href))
+
+    # Some Alljobs builds put the circular URL inside an inline script or an
+    # onclick handler instead of an href. Decode escaped slashes, then scan
+    # candidate PDF strings and pass every result through the same strict URL
+    # allowlist before accepting it.
+    pdf_pattern = re.compile(
+        r"""(?:(?:https?:)?//|/)[^"'<>\\s]+?\\.pdf(?:\\?[^"'<>\\s]*)?""",
+        re.I,
+    )
+    for raw in pdf_pattern.findall(source):
+        candidate = urljoin(page_url, raw.rstrip("),;"))
+        if safe_teletalk_notice_pdf_url(candidate):
+            candidates.append((0, candidate))
+
     if not candidates:
         return None
     return sorted(set(candidates), key=lambda item: (item[0], item[1]))[0][1]
@@ -2392,7 +2409,31 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
 
         pdf_url = teletalk_notice_pdf_from_html(page_response.text, final_page_url)
         if not pdf_url:
-            raise ValueError("official notice page did not expose a PDF circular link")
+            # Alljobs currently serves a small JavaScript shell to non-browser
+            # clients on some notice routes. Render the official notice page as
+            # a normal browser would, then inspect the hydrated DOM for its
+            # "View Circular" PDF. Redirects are still restricted to Alljobs.
+            try:
+                rendered_html, rendered_page_url = render_official_page(
+                    final_page_url,
+                    {"alljobs.teletalk.com.bd"},
+                )
+                if safe_teletalk_notice_page_url(rendered_page_url):
+                    final_page_url = rendered_page_url
+                    pdf_url = teletalk_notice_pdf_from_html(
+                        rendered_html,
+                        final_page_url,
+                    )
+            except Exception as browser_exc:
+                browser_error = f"{type(browser_exc).__name__}: {browser_exc}"
+            else:
+                browser_error = None
+            if not pdf_url:
+                detail = f"; browser render failed: {browser_error}" if browser_error else ""
+                raise ValueError(
+                    "official notice page did not expose a PDF circular link "
+                    "after browser rendering" + detail
+                )
 
         pdf_response = requests.get(
             pdf_url,
