@@ -2420,6 +2420,8 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
     if not safe_teletalk_notice_page_url(page_url):
         return "", None, None, "notice page is outside the official Alljobs route"
 
+    final_page_url = page_url
+    verified_pdf_url = None
     try:
         page_response = requests.get(
             page_url,
@@ -2474,12 +2476,23 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
             raise ValueError("circular PDF redirected outside the approved official folder")
         if "pdf" not in str(pdf_response.headers.get("content-type", "")).casefold() and not pdf_response.content.startswith(b"%PDF"):
             raise ValueError("official circular response was not a PDF")
+        verified_pdf_url = final_pdf_url
         pdf_text = extract_teletalk_pdf_text(pdf_response.content)
         if len(pdf_text) < 350:
-            raise ValueError("official circular has no selectable text; scanned PDFs are not OCR-processed")
-        return final_page_url, final_pdf_url, pdf_text, None
+            return (
+                final_page_url,
+                verified_pdf_url,
+                None,
+                "official circular has no selectable text; scanned PDFs are not OCR-processed",
+            )
+        return final_page_url, verified_pdf_url, pdf_text, None
     except Exception as exc:
-        return page_url, None, None, f"{type(exc).__name__}: {exc}"
+        return (
+            final_page_url or page_url,
+            verified_pdf_url,
+            None,
+            f"{type(exc).__name__}: {exc}",
+        )
 
 
 def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
@@ -2515,8 +2528,17 @@ def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
         results = list(pool.map(fetch_teletalk_notice_group, group_items))
 
     for group_jobs, (page_url, pdf_url, pdf_text, error) in zip(group_items, results):
+        checked_at = datetime.now(timezone.utc).isoformat()
         for job in group_jobs:
             job["official_notice_page"] = page_url or job.get("official_notice_page")
+            if pdf_url:
+                # Preserve a validated official PDF even when its scanned text
+                # cannot be extracted or its post title does not match exactly.
+                job["official_notice_pdf_url"] = pdf_url
+                job["official_notice_pdf_checked_at"] = checked_at
+
+        if pdf_url:
+            pdfs_found += 1
         if error or not pdf_url or not pdf_text:
             failed += 1
             if error and len(failure_samples) < 8:
@@ -2526,16 +2548,14 @@ def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
                     "error": error[:300],
                 })
             continue
-        pdfs_found += 1
 
         for job in group_jobs:
             excerpt = extract_job_specific_notice_excerpt(pdf_text, job)
             if not excerpt:
                 continue
-            job["official_notice_pdf_url"] = pdf_url
             job["official_notice_text"] = excerpt
             job["official_notice_verified"] = True
-            job["official_notice_checked_at"] = datetime.now(timezone.utc).isoformat()
+            job["official_notice_checked_at"] = checked_at
             jobs_enriched += 1
 
     summary = {
