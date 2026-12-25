@@ -2287,7 +2287,7 @@ def safe_teletalk_notice_pdf_url(value: str) -> bool:
 
 def teletalk_notice_pdf_from_html(page_html: str, page_url: str) -> str | None:
     """Find a PDF linked by the official Teletalk notice page, including JS-rendered markup."""
-    source = str(page_html or "").replace("\\\\/", "/").replace("\\u002F", "/")
+    source = str(page_html or "").replace(r"\/", "/").replace(r"\u002F", "/")
     soup = BeautifulSoup(source, "html.parser")
     candidates = []
 
@@ -2310,7 +2310,7 @@ def teletalk_notice_pdf_from_html(page_html: str, page_url: str) -> str | None:
     # candidate PDF strings and pass every result through the same strict URL
     # allowlist before accepting it.
     pdf_pattern = re.compile(
-        r"""(?:(?:https?:)?//|/)[^"'<>\\s]+?\\.pdf(?:\\?[^"'<>\\s]*)?""",
+        r"""(?:(?:https?:)?//|/)[^"'<> \t\r\n]+?\.pdf(?:\?[^"'<> \t\r\n]*)?""",
         re.I,
     )
     for raw in pdf_pattern.findall(source):
