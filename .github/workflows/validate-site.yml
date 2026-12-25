@@ -43,9 +43,11 @@ jobs:
           python-version: '3.12'
 
       - name: Install browser test dependencies
+        timeout-minutes: 8
         run: |
           python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium
+          # Use the preinstalled Ubuntu browser libraries; avoid slow apt-based --with-deps setup.
+          python -m playwright install chromium
 
       - name: Validate inline JavaScript, shared language helper and sitemap
         run: python scripts/validate_pages.py
