@@ -1071,5 +1071,76 @@ class CollectorSafetyTests(unittest.TestCase):
         self.assertNotIn("অíফস", found["esdo-office-assistant"]["location"])
 
 
+    def test_teletalk_notice_pdf_url_allowlist_accepts_only_official_circular_paths(self):
+        self.assertTrue(collect_jobs.safe_teletalk_notice_pdf_url(
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-1798017729192.pdf"
+        ))
+        self.assertTrue(collect_jobs.safe_teletalk_notice_pdf_url(
+            "https://ccffd.teletalk.com.bd/docs/circular.pdf"
+        ))
+        self.assertFalse(collect_jobs.safe_teletalk_notice_pdf_url(
+            "https://alljobs.teletalk.com.bd.attacker.example/media/public/uploads/governments/jobs/a.pdf"
+        ))
+        self.assertFalse(collect_jobs.safe_teletalk_notice_pdf_url(
+            "https://alljobs.teletalk.com.bd/uploads/other/a.pdf"
+        ))
+        self.assertFalse(collect_jobs.safe_teletalk_notice_pdf_url(
+            "http://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/a.pdf"
+        ))
+
+    def test_teletalk_notice_pdf_parser_finds_data_attributes_and_js_urls(self):
+        page_url = "https://alljobs.teletalk.com.bd/exam-notices/15873"
+        html = """
+        <html><body>
+          <button data-url="/media/public/uploads/governments/jobs/advertisement-1798017729192.pdf">
+            View Circular
+          </button>
+        </body></html>
+        """
+        self.assertEqual(
+            collect_jobs.teletalk_notice_pdf_from_html(html, page_url),
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-1798017729192.pdf",
+        )
+        escaped_script = r'''
+          <script>
+            window.open("https:\/\/alljobs.teletalk.com.bd\/media\/public\/uploads\/governments\/jobs\/notice.pdf");
+          </script>
+        '''
+        self.assertEqual(
+            collect_jobs.teletalk_notice_pdf_from_html(escaped_script, page_url),
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/notice.pdf",
+        )
+
+    @patch("scripts.collect_jobs.requests.get")
+    @patch("scripts.collect_jobs.render_official_page")
+    @patch("scripts.collect_jobs.extract_teletalk_pdf_text", return_value=("যোগ্যতা " * 100))
+    def test_teletalk_notice_fetch_renders_javascript_shell_before_giving_up(
+        self, mocked_extract, mocked_render, mocked_get
+    ):
+        page_url = "https://alljobs.teletalk.com.bd/exam-notices/15873"
+        pdf_url = "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/advertisement-1798017729192.pdf"
+        rendered_html = f'<a href="{pdf_url}">View Circular</a>'
+
+        class PdfResponse:
+            url = pdf_url
+            headers = {"content-type": "application/pdf"}
+            content = b"%PDF-1.4 fake test PDF bytes"
+
+            def raise_for_status(self):
+                return None
+
+        mocked_get.side_effect = [FakeResponse("<html><div id='app'></div></html>"), PdfResponse()]
+        mocked_render.return_value = (rendered_html, page_url)
+        result = collect_jobs.fetch_teletalk_notice_group([{
+            "job_code": "15873",
+            "official_notice_page": page_url,
+        }])
+
+        self.assertEqual(result, (page_url, pdf_url, "যোগ্যতা " * 100, None))
+        mocked_render.assert_called_once_with(page_url, {"alljobs.teletalk.com.bd"})
+        mocked_extract.assert_called_once_with(b"%PDF-1.4 fake test PDF bytes")
+        self.assertEqual(mocked_get.call_count, 2)
+
+
 if __name__ == "__main__":
     unittest.main()
