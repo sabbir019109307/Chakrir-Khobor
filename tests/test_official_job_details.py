@@ -6,6 +6,7 @@ from scripts.collect_jobs import (
     parse_official_job_detail_sections,
     safe_teletalk_notice_page_url,
     safe_teletalk_notice_pdf_url,
+    teletalk_application_portal_pdf_from_html,
     teletalk_notice_pdf_from_html,
 )
 from scripts.generate_job_pages import has_substantive_details
@@ -141,6 +142,37 @@ class TeletalkOfficialCircularTests(unittest.TestCase):
         self.assertFalse(safe_teletalk_notice_pdf_url(
             "https://teletalk.com.bd/docs/circular.pdf"
         ))
+
+    def test_application_portal_pdf_prefers_one_same_host_docs_circular(self):
+        html = """
+        <html><body>
+          <a href="/docs/20261213.pdf">4714/E circular</a>
+          <a href="https://evil.example/docs/fake.pdf">Other link</a>
+        </body></html>
+        """
+        self.assertEqual(
+            teletalk_application_portal_pdf_from_html(
+                html, "https://spmanikganj.teletalk.com.bd/circulars.php"
+            ),
+            "https://spmanikganj.teletalk.com.bd/docs/20261213.pdf",
+        )
+
+        multiple = """
+        <html><body>
+          <a href="/docs/old.pdf">Old</a>
+          <a href="/docs/current.pdf">Current</a>
+        </body></html>
+        """
+        self.assertIsNone(
+            teletalk_application_portal_pdf_from_html(
+                multiple, "https://spmanikganj.teletalk.com.bd/circulars.php"
+            )
+        )
+        self.assertIsNone(
+            teletalk_application_portal_pdf_from_html(
+                html, "https://example.com/circulars.php"
+            )
+        )
 
     def test_notice_page_parser_uses_only_official_government_pdf_links(self):
         html = """
