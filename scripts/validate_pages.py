@@ -100,7 +100,7 @@ def main():
         failures.append("candidate.html: Bengali job collection/CV matching schedule copy is incorrect")
     if expected_en_schedule not in candidate_page:
         failures.append("candidate.html: English job collection/CV matching schedule copy is incorrect")
-    if "chakrir-khobor-shell-v81" not in shell:
+    if "chakrir-khobor-shell-v82" not in shell:
         failures.append("sw.js: cache version was not refreshed after the PWA update improvements")
     homepage = Path("index.html").read_text(encoding="utf-8") if Path("index.html").exists() else ""
     if "আপডেট পরীক্ষা" not in homepage or "registration.update()" not in homepage:
