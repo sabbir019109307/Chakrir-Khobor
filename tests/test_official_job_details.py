@@ -1,7 +1,9 @@
 import unittest
+from unittest.mock import Mock, patch
 
 from scripts.collect_jobs import (
     extract_job_specific_notice_excerpt,
+    fetch_teletalk_notice_group,
     is_approved_job_detail_url,
     parse_official_job_detail_sections,
     safe_teletalk_notice_page_url,
@@ -188,6 +190,58 @@ class TeletalkOfficialCircularTests(unittest.TestCase):
             found,
             "https://acc.teletalk.com.bd/docs/ACC20261210.pdf",
         )
+
+    def test_broken_application_portal_pdf_falls_back_to_official_alljobs_copy(self):
+        notice_url = "https://alljobs.teletalk.com.bd/exam-notices/15686"
+        portal_url = "https://spbandarban.teletalk.com.bd/circulars.php"
+        broken_portal_pdf = "https://spbandarban.teletalk.com.bd/docs/20261213.pdf"
+        alljobs_pdf = (
+            "https://alljobs.teletalk.com.bd/media/public/uploads/governments/jobs/"
+            "advertisement-15686.pdf"
+        )
+
+        notice_response = Mock()
+        notice_response.url = notice_url
+        notice_response.text = f'<a href="{alljobs_pdf}">View Circular</a>'
+        notice_response.raise_for_status.return_value = None
+
+        portal_response = Mock()
+        portal_response.url = portal_url
+        portal_response.text = f'<a href="{broken_portal_pdf}">Circular</a>'
+        portal_response.raise_for_status.return_value = None
+
+        broken_response = Mock()
+        broken_response.url = broken_portal_pdf
+        broken_response.raise_for_status.side_effect = RuntimeError("404 Not Found")
+
+        mirror_response = Mock()
+        mirror_response.url = alljobs_pdf
+        mirror_response.headers = {"content-type": "application/pdf"}
+        mirror_response.content = b"%PDF-1.4 test document"
+        mirror_response.raise_for_status.return_value = None
+
+        with patch(
+            "scripts.collect_jobs.requests.get",
+            side_effect=[
+                notice_response,
+                portal_response,
+                broken_response,
+                mirror_response,
+            ],
+        ), patch(
+            "scripts.collect_jobs.extract_teletalk_pdf_text",
+            return_value="অফিসিয়াল নিয়োগ বিজ্ঞপ্তির বিস্তারিত " * 30,
+        ):
+            page_url, pdf_url, pdf_text, error = fetch_teletalk_notice_group([{
+                "job_code": "15686",
+                "official_notice_page": notice_url,
+                "source_url": "https://spbandarban.teletalk.com.bd/index.php",
+            }])
+
+        self.assertEqual(page_url, notice_url)
+        self.assertEqual(pdf_url, alljobs_pdf)
+        self.assertTrue(pdf_text)
+        self.assertIsNone(error)
 
     def test_post_specific_excerpt_requires_matching_title_and_real_conditions(self):
         long_text = (
