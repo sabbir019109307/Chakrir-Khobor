@@ -2555,13 +2555,13 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
             if candidate and candidate not in pdf_candidates:
                 pdf_candidates.append(candidate)
 
+        rendered_html = ""
+        browser_error = None
+        browser_render_attempted = False
         if not pdf_candidates:
             # Alljobs may hydrate its circular link only after browser rendering.
-            # If that link opens a PDF directly, accept only the official Teletalk
-            # PDF URL; otherwise inspect the rendered official notice page.
-            rendered_html = ""
-            browser_error = None
             try:
+                browser_render_attempted = True
                 rendered_html, rendered_page_url = render_official_page(
                     final_page_url,
                     {"alljobs.teletalk.com.bd"},
@@ -2579,62 +2579,84 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
                         pdf_candidates.append(rendered_pdf)
             except Exception as browser_exc:
                 browser_error = f"{type(browser_exc).__name__}: {browser_exc}"
-            else:
-                browser_error = None
 
-            if not pdf_candidates:
-                detail = f"; browser render failed: {browser_error}" if browser_error else ""
-                debug_match = re.search(
-                    r"<!-- CHAKRI-RENDER-DEBUG:(.*?) -->",
-                    rendered_html,
-                    re.S,
-                )
-                if debug_match:
-                    detail += "; browser page: " + debug_match.group(1)[:700]
-                raise ValueError(
-                    "official notice page did not expose a PDF circular link "
-                    "after browser rendering" + detail
-                )
-
-        # Try the application portal's own PDF first, but fall back to the
-        # same notice's official Alljobs mirror if that URL is broken. A valid
-        # scanned PDF is retained even when its text cannot be extracted.
         pdf_errors = []
-        for pdf_candidate in pdf_candidates:
-            try:
-                pdf_response = requests.get(
-                    pdf_candidate,
-                    headers={**HEADERS, "Accept": "application/pdf,*/*"},
-                    timeout=25,
-                )
-                pdf_response.raise_for_status()
-                final_pdf_url = getattr(pdf_response, "url", None) or pdf_candidate
-                if not safe_teletalk_notice_pdf_url(final_pdf_url):
-                    raise ValueError("circular PDF redirected outside the approved official folder")
-                if (
-                    "pdf" not in str(pdf_response.headers.get("content-type", "")).casefold()
-                    and not pdf_response.content.startswith(b"%PDF")
-                ):
-                    raise ValueError("official circular response was not a PDF")
 
-                verified_pdf_url = final_pdf_url
-                pdf_text = extract_teletalk_pdf_text(pdf_response.content)
+        def download_verified_pdf(candidate_url: str) -> tuple[str, str]:
+            response = requests.get(
+                candidate_url,
+                headers={**HEADERS, "Accept": "application/pdf,*/*"},
+                timeout=25,
+            )
+            response.raise_for_status()
+            final_url = getattr(response, "url", None) or candidate_url
+            if not safe_teletalk_notice_pdf_url(final_url):
+                raise ValueError("circular PDF redirected outside the approved official folder")
+            if (
+                "pdf" not in str(response.headers.get("content-type", "")).casefold()
+                and not response.content.startswith(b"%PDF")
+            ):
+                raise ValueError("official circular response was not a PDF")
+            return final_url, extract_teletalk_pdf_text(response.content)
+
+        # Try the application portal's own PDF first, then the same notice's
+        # official Alljobs mirror. A valid scanned PDF is still retained.
+        for candidate in pdf_candidates:
+            try:
+                final_pdf_url, pdf_text = download_verified_pdf(candidate)
                 if len(pdf_text) < 350:
                     return (
                         final_page_url,
-                        verified_pdf_url,
+                        final_pdf_url,
                         None,
                         "official circular has no selectable text; scanned PDFs are not OCR-processed",
                     )
-                return final_page_url, verified_pdf_url, pdf_text, None
+                return final_page_url, final_pdf_url, pdf_text, None
             except Exception as pdf_exc:
                 pdf_errors.append(
-                    f"{pdf_candidate}: {type(pdf_exc).__name__}: {pdf_exc}"
+                    f"{candidate}: {type(pdf_exc).__name__}: {pdf_exc}"
                 )
 
+        # If a previously discovered portal/mirror URL was broken, render the
+        # Alljobs notice page once before giving up; its live "View Circular"
+        # control may reveal a working official PDF that static HTML omits.
+        if not browser_render_attempted:
+            try:
+                browser_render_attempted = True
+                rendered_html, rendered_page_url = render_official_page(
+                    final_page_url,
+                    {"alljobs.teletalk.com.bd"},
+                    click_text="View Circular",
+                )
+                rendered_candidate = None
+                if safe_teletalk_notice_pdf_url(rendered_page_url):
+                    rendered_candidate = rendered_page_url
+                elif safe_teletalk_notice_page_url(rendered_page_url):
+                    final_page_url = rendered_page_url
+                    rendered_candidate = teletalk_notice_pdf_from_html(
+                        rendered_html,
+                        final_page_url,
+                    )
+                if rendered_candidate and rendered_candidate not in pdf_candidates:
+                    final_pdf_url, pdf_text = download_verified_pdf(rendered_candidate)
+                    if len(pdf_text) < 350:
+                        return (
+                            final_page_url,
+                            final_pdf_url,
+                            None,
+                            "official circular has no selectable text; scanned PDFs are not OCR-processed",
+                        )
+                    return final_page_url, final_pdf_url, pdf_text, None
+            except Exception as browser_exc:
+                pdf_errors.append(
+                    f"browser-rendered official PDF: {type(browser_exc).__name__}: {browser_exc}"
+                )
+
+        if not pdf_candidates and browser_error:
+            pdf_errors.append(f"browser render failed: {browser_error}")
         raise ValueError(
             "all official circular PDF candidates failed: "
-            + " | ".join(pdf_errors[:2])[:1200]
+            + (" | ".join(pdf_errors[:3]) if pdf_errors else "no official PDF link was found")[:1200]
         )
     except Exception as exc:
         return (
