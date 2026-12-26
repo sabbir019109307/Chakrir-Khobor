@@ -102,6 +102,10 @@ def main():
         failures.append("candidate.html: English job collection/CV matching schedule copy is incorrect")
     if "chakrir-khobor-shell-v81" not in shell:
         failures.append("sw.js: cache version was not refreshed after the PWA update improvements")
+    homepage = Path("index.html").read_text(encoding="utf-8") if Path("index.html").exists() else ""
+    if "আপডেট পরীক্ষা" not in homepage or "registration.update()" not in homepage:
+        failures.append("index.html: installed PWA manual update control is missing")
+
     report_page = Path("report.html").read_text(encoding="utf-8") if Path("report.html").exists() else ""
     if 'id="reportGuidance"' not in report_page or "মূল নিয়োগদাতা বা অফিসিয়াল বিজ্ঞপ্তির সঙ্গে" not in report_page:
         failures.append("report.html: guidance for submitting useful and safe reports is missing")
