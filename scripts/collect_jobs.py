@@ -2359,6 +2359,40 @@ def safe_teletalk_notice_pdf_url(value: str) -> bool:
         return False
 
 
+def teletalk_application_portal_pdf_from_html(page_html: str, page_url: str) -> str | None:
+    """Use a single circular PDF from the job's own Teletalk application portal."""
+    try:
+        parsed_page = urlparse(page_url)
+    except ValueError:
+        return None
+    host = (parsed_page.hostname or "").lower().rstrip(".")
+    if (
+        parsed_page.scheme != "https"
+        or not host.endswith(".teletalk.com.bd")
+        or host in {"teletalk.com.bd", "alljobs.teletalk.com.bd"}
+    ):
+        return None
+
+    soup = BeautifulSoup(str(page_html or ""), "html.parser")
+    candidates = set()
+    for node in soup.find_all(["a", "iframe", "embed", "object"]):
+        raw = node.get("href") or node.get("src") or node.get("data")
+        if not isinstance(raw, str) or not raw.strip():
+            continue
+        candidate = urljoin(page_url, raw.strip())
+        if not safe_teletalk_notice_pdf_url(candidate):
+            continue
+        parsed_candidate = urlparse(candidate)
+        if (
+            (parsed_candidate.hostname or "").lower().rstrip(".") == host
+            and (parsed_candidate.path or "").startswith("/docs/")
+        ):
+            candidates.add(candidate)
+
+    # Do not guess when the portal exposes more than one circular.
+    return next(iter(candidates)) if len(candidates) == 1 else None
+
+
 def teletalk_notice_pdf_from_html(page_html: str, page_url: str) -> str | None:
     """Find a PDF linked by the official Teletalk notice page, including JS-rendered markup."""
     source = str(page_html or "").replace(r"\/", "/").replace(r"\u002F", "/")
@@ -2483,7 +2517,39 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
         if not safe_teletalk_notice_page_url(final_page_url):
             raise ValueError("Teletalk notice page redirected outside the official route")
 
-        pdf_url = teletalk_notice_pdf_from_html(page_response.text, final_page_url)
+        # Prefer the application portal's own circular when it exposes exactly
+        # one current PDF. Alljobs mirror copies can occasionally disagree with
+        # the live application portal on dates or other circular details.
+        application_portal_pdf = None
+        application_source_url = str(representative.get("source_url") or "").strip()
+        try:
+            source_parsed = urlparse(application_source_url)
+            source_host = (source_parsed.hostname or "").lower().rstrip(".")
+            if (
+                source_parsed.scheme == "https"
+                and source_host.endswith(".teletalk.com.bd")
+                and source_host not in {"teletalk.com.bd", "alljobs.teletalk.com.bd"}
+            ):
+                circulars_url = f"https://{source_host}/circulars.php"
+                circulars_response = requests.get(
+                    circulars_url,
+                    headers={**HEADERS, "Accept": "text/html,application/xhtml+xml"},
+                    timeout=12,
+                )
+                circulars_response.raise_for_status()
+                application_portal_pdf = teletalk_application_portal_pdf_from_html(
+                    circulars_response.text,
+                    circulars_url,
+                )
+        except Exception:
+            # Keep the established Alljobs fallback for portals that do not
+            # expose a simple, unique circular link.
+            application_portal_pdf = None
+
+        pdf_url = application_portal_pdf or teletalk_notice_pdf_from_html(
+            page_response.text,
+            final_page_url,
+        )
         if not pdf_url:
             # Alljobs currently serves a small JavaScript shell to non-browser
             # clients on some notice routes. Render the official notice page as
