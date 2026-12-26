@@ -857,7 +857,9 @@ function localizedJobText(value){const text=String(value??'');if(language!=='en'
       const updateText=document.getElementById('appUpdateText');
       const applyUpdate=document.getElementById('applyAppUpdate');
       const showUpdate=()=>{
-        if(updateBar){updateText.textContent=language==='bn'?'নতুন আপডেট প্রস্তুত। আপনার তথ্য অক্ষত রেখেই আপডেট করুন।':'A new update is ready. Update without losing your data.';updateBar.classList.add('show');}
+        if(updateText)updateText.textContent=language==='bn'?'নতুন আপডেট প্রস্তুত। আপনার তথ্য অক্ষত রেখেই আপডেট করুন।':'A new update is ready. Update without losing your data.';
+        if(applyUpdate)applyUpdate.disabled=false;
+        if(updateBar)updateBar.classList.add('show');
       };
       const hideUpdate=()=>updateBar&&updateBar.classList.remove('show');
       navigator.serviceWorker.addEventListener('controllerchange',()=>{
