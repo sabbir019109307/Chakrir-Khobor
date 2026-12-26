@@ -70,24 +70,40 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Collect upstream data only once. A push conflict must not force
+          # another slow round of API, employer and PDF requests.
+          python scripts/collect_jobs.py
+          collected_dir="$RUNNER_TEMP/chakrir-khobor-collected"
+          mkdir -p "$collected_dir"
+          cp jobs.json "$collected_dir/jobs.json"
+          cp updates.json "$collected_dir/updates.json"
+
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python scripts/collect_jobs.py
+
+            # Re-apply the same verified feed to the newest main commit.
+            cp "$collected_dir/jobs.json" jobs.json
+            cp "$collected_dir/updates.json" updates.json
             python scripts/generate_job_pages.py
             python scripts/update_sitemap.py
-            # Validate the actual post-collection output before publishing it.
+
+            # Validate the exact output that is about to be published.
             python -m unittest discover -s tests -v
             python scripts/validate_pages.py
+
             if git diff --quiet -- jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html index.html; then
               echo "No job-data changes."
               exit 0
             fi
+
             git add jobs.json updates.json sitemap.xml jobs/ all-jobs.html government-jobs.html private-jobs.html index.html
             git commit -m "Update automatically collected job notices and sitemap"
             if git push origin HEAD:main; then
+              echo "Collected notices and generated pages published successfully."
               exit 0
             fi
-            echo "Push attempt $attempt failed; refreshing data from latest main."
+            echo "Push attempt $attempt failed; refreshing main and reusing the collected feed."
           done
           exit 1
