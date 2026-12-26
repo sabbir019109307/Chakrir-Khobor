@@ -2559,6 +2559,8 @@ def fetch_teletalk_notice_group(group_jobs: list[dict]) -> tuple[str, str | None
             # Alljobs may hydrate its circular link only after browser rendering.
             # If that link opens a PDF directly, accept only the official Teletalk
             # PDF URL; otherwise inspect the rendered official notice page.
+            rendered_html = ""
+            browser_error = None
             try:
                 rendered_html, rendered_page_url = render_official_page(
                     final_page_url,
