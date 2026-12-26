@@ -133,7 +133,7 @@ def has_substantive_details(job: dict) -> bool:
     description = field_text(job, ("description", "job_description", "job_summary", "summary", "overview"))
     if len(description) >= 180:
         return True
-    return len(meaningful) >= 2 and sum(len(value) for value in meaningful) >= 200
+    # Do not index short listings that only repeat generic internship requirements.\n    # Keep a page indexable when its verified sections contain substantial job-specific detail.\n    return len(meaningful) >= 2 and sum(len(value) for value in meaningful) >= 700
 
 
 def truncate_text(value: str, limit: int) -> str:
