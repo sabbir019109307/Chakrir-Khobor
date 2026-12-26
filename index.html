@@ -778,14 +778,59 @@ function localizedJobText(value){const text=String(value??'');if(language!=='en'
       contentWatcher.observe(root, { childList: true, subtree: true });
     })();
 
-    // Installable app support. The existing notification worker is preserved.
+    // Installable app support. Installed users can manually check for a new app version.
     let deferredInstallPrompt=null;
     const installAppBtn=document.getElementById('installAppBtn');
     const isAppMode=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+    const updateInstallButton=()=>{
+      if(!installAppBtn)return;
+      const installed=isAppMode();
+      const label=installAppBtn.querySelector('span[data-bn]');
+      const icon=installAppBtn.querySelector('.install-icon');
+      installAppBtn.style.display='inline-flex';
+      installAppBtn.setAttribute('aria-label',installed?(language==='bn'?'অ্যাপ আপডেট পরীক্ষা করুন':'Check for app updates'):(language==='bn'?'অ্যাপ ইনস্টল করুন':'Install app'));
+      if(label){
+        label.dataset.bn=installed?'আপডেট পরীক্ষা':'অ্যাপ ইনস্টল';
+        label.dataset.en=installed?'Check for updates':'Install app';
+        label.textContent=language==='bn'?label.dataset.bn:label.dataset.en;
+      }
+      if(icon)icon.textContent=installed?'↻':'↓';
+    };
     if(installAppBtn){
-      installAppBtn.style.display=isAppMode()?'none':'inline-flex';
-      window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installAppBtn.style.display='inline-flex';});
+      updateInstallButton();
+      window.addEventListener('beforeinstallprompt',event=>{
+        event.preventDefault();
+        deferredInstallPrompt=event;
+        if(!isAppMode())updateInstallButton();
+      });
       installAppBtn.addEventListener('click',async()=>{
+        if(isAppMode()){
+          try{
+            const registration=await navigator.serviceWorker.getRegistration('./');
+            if(!registration){
+              alert(language==='bn'?'অ্যাপ আপডেট পরীক্ষা করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।':'Could not check for app updates. Check your internet connection.');
+              return;
+            }
+            await registration.update();
+            const bar=document.getElementById('appUpdateBar');
+            const text=document.getElementById('appUpdateText');
+            const applyButton=document.getElementById('applyAppUpdate');
+            if(registration.waiting&&navigator.serviceWorker.controller){
+              if(text)text.textContent=language==='bn'?'নতুন আপডেট প্রস্তুত। আপনার তথ্য অক্ষত রেখেই আপডেট করুন।':'A new update is ready. Update without losing your data.';
+              if(bar)bar.classList.add('show');
+              if(applyButton)applyButton.disabled=false;
+            }else if(registration.installing){
+              if(text)text.textContent=language==='bn'?'নতুন সংস্করণ পাওয়া গেছে; প্রস্তুত হচ্ছে…':'A new version was found and is preparing…';
+              if(bar)bar.classList.add('show');
+              if(applyButton)applyButton.disabled=true;
+            }else{
+              alert(language==='bn'?'আপনার অ্যাপটি সর্বশেষ সংস্করণে আছে।':'Your app is already up to date.');
+            }
+          }catch(error){
+            alert(language==='bn'?'এখন আপডেট পরীক্ষা করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':'Updates cannot be checked right now. Check your internet connection and try again.');
+          }
+          return;
+        }
         if(!deferredInstallPrompt){
           const ua=navigator.userAgent||'';
           const isIOS=/iPad|iPhone|iPod/.test(ua);
