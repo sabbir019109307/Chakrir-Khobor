@@ -46,7 +46,7 @@ class SiteDiscoveryTests(unittest.TestCase):
 
     def test_public_information_pages_use_canonical_extensionless_internal_links(self):
         alias_pattern = re.compile(
-            r'href=["\\'](?:\\./)?(?:about|contact|privacy|terms|report|career-guide|company-jobs|candidate)\\.html(?:[?#][^"\\']*)?["\\']',
+            r"""href=["'](?:\./)?(?:about|contact|privacy|terms|report|career-guide|company-jobs|candidate)\.html(?:[?#][^"']*)?["']""",
             re.I,
         )
         pages = (
