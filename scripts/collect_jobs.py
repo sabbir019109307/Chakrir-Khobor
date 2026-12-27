@@ -2474,11 +2474,11 @@ def align_extracted_notice_deadline_to_feed(
         return text_value
 
     pattern = re.compile(
-        r"(শেষ\\s*হবে\\s*)([০-৯0-9]{1,2}\\s*[/.-]\\s*[০-৯0-9]{1,2}\\s*[/.-]\\s*[০-৯0-9]{4})"
+        r"(শেষ\s*হবে\s*)([০-৯0-9]{1,2}\s*[/.-]\s*[০-৯0-9]{1,2}\s*[/.-]\s*[০-৯0-9]{4})"
     )
 
     def replace_date(match: re.Match) -> str:
-        parts = re.split(r"\\s*[/.-]\\s*", match.group(2))
+        parts = re.split(r"\s*[/.-]\s*", match.group(2))
         try:
             day, month, year = (
                 int(part.translate(BANGLA_DIGITS))
