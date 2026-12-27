@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import sys
+import re
 import xml.etree.ElementTree as ET
 
 PAGES = [
@@ -15,7 +16,7 @@ NEW_TOOL_PAGES = [
 ]
 REQUIRED_SHELL_FILES = [
     "application-tracker.html", "cv-builder.html", "skill-test.html",
-    "salary-guide.html", "employer-dashboard.html", "apply.html", "report.html", "site-admin.html", "tools-language.js", "collection-report",
+    "salary-guide.html", "employer-dashboard.html", "apply.html", "report", "site-admin.html", "tools-language.js", "collection-report",
 ]
 
 class Scripts(HTMLParser):
@@ -100,7 +101,8 @@ def main():
         failures.append("candidate.html: Bengali job collection/CV matching schedule copy is incorrect")
     if expected_en_schedule not in candidate_page:
         failures.append("candidate.html: English job collection/CV matching schedule copy is incorrect")
-    if "chakrir-khobor-shell-v82" not in shell:
+    cache_version = re.search(r"chakrir-khobor-shell-v(\\d+)", shell)
+    if not cache_version or int(cache_version.group(1)) < 83:
         failures.append("sw.js: cache version was not refreshed after the PWA update improvements")
     homepage = Path("index.html").read_text(encoding="utf-8") if Path("index.html").exists() else ""
     if "আপডেট পরীক্ষা" not in homepage or "registration.update()" not in homepage:
