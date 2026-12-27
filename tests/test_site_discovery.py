@@ -73,8 +73,11 @@ class SiteDiscoveryTests(unittest.TestCase):
                 local = ROOT / local_name
             self.assertTrue(local.is_file(), f"Sitemap URL has no matching file: {url} -> {local}")
 
-    def test_job_detail_pages_stay_noindex_until_real_description_is_available(self):
-        from scripts.generate_job_pages import has_substantive_details
+    def test_job_detail_pages_use_verified_indexability_and_jobposting_rules(self):
+        from scripts.generate_job_pages import (
+            build_job_posting_jsonld,
+            has_substantive_details,
+        )
 
         feed = json.loads((ROOT / "jobs.json").read_text(encoding="utf-8"))
         jobs = feed.get("jobs", [])
@@ -92,12 +95,25 @@ class SiteDiscoveryTests(unittest.TestCase):
             else:
                 self.assertIn("মূল উৎসে সম্পূর্ণ বিজ্ঞপ্তি দেখুন", page_html)
             self.assertIn('<a href="/all-jobs">সব চাকরি</a>', page_html)
-            self.assertNotIn('"@type":"JobPosting"', page_html.replace(" ", ""))
             if has_substantive_details(job):
                 current_indexable += 1
                 self.assertIn('<meta name="robots" content="index,follow">', page_html)
             else:
                 self.assertIn('<meta name="robots" content="noindex,follow">', page_html)
+
+            expected_jsonld = build_job_posting_jsonld(job, slug)
+            if expected_jsonld is None:
+                self.assertNotIn('"@type":"JobPosting"', page_html.replace(" ", ""))
+            else:
+                match = re.search(
+                    r'<script type="application/ld\+json">(.*?)</script>',
+                    page_html,
+                    flags=re.S,
+                )
+                self.assertIsNotNone(match, f"Verified JobPosting schema missing: {slug}")
+                actual_jsonld = json.loads(match.group(1))
+                self.assertEqual(actual_jsonld, json.loads(expected_jsonld))
+                self.assertEqual(actual_jsonld["@type"], "JobPosting")
 
     def test_substantive_job_details_can_become_indexable(self):
         from scripts.generate_job_pages import has_substantive_details
