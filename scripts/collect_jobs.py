@@ -2454,6 +2454,49 @@ def extract_teletalk_pdf_text(pdf_bytes: bytes) -> str:
     return text_value.strip()[:24000]
 
 
+def align_extracted_notice_deadline_to_feed(
+    notice_text: str | None,
+    official_deadline: object,
+) -> str | None:
+    """Correct a misread deadline year only when day/month match Teletalk's feed.
+
+    Some official PDFs contain selectable text whose embedded font mapping makes
+    pypdf read the year incorrectly. Keep the original text unless the explicit
+    'শেষ হবে' date has the same day and month as the independently collected
+    official Teletalk deadline; in that narrow case, align only the year.
+    """
+    if notice_text is None:
+        return None
+    text_value = str(notice_text)
+    try:
+        target = datetime.strptime(str(official_deadline or "").strip(), "%Y-%m-%d").date()
+    except ValueError:
+        return text_value
+
+    pattern = re.compile(
+        r"(শেষ\s*হবে\s*)([০-৯0-9]{1,2}\s*[/.-]\s*[০-৯0-9]{1,2}\s*[/.-]\s*[০-৯0-9]{4})"
+    )
+
+    def replace_date(match: re.Match) -> str:
+        parts = re.split(r"\s*[/.-]\s*", match.group(2))
+        try:
+            day, month, year = (
+                int(part.translate(BANGLA_DIGITS))
+                for part in parts
+            )
+        except (TypeError, ValueError):
+            return match.group(0)
+        if day != target.day or month != target.month or year == target.year:
+            return match.group(0)
+        corrected = (
+            f"{target.day:02d}/{target.month:02d}/{target.year:04d}"
+            .translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+        )
+        return match.group(1) + corrected
+
+    return pattern.sub(replace_date, text_value, count=1)
+
+
 def extract_job_specific_notice_excerpt(pdf_text: str, job: dict) -> str | None:
     """Return text near this post's actual title, not a guessed or unrelated summary."""
     source_text = re.sub(r"\s+", " ", str(pdf_text or "")).strip()
@@ -2723,6 +2766,10 @@ def enrich_teletalk_job_details(jobs: list[dict]) -> dict[str, int]:
 
         for job in group_jobs:
             excerpt = extract_job_specific_notice_excerpt(pdf_text, job)
+            excerpt = align_extracted_notice_deadline_to_feed(
+                excerpt,
+                job.get("deadline"),
+            )
             if not excerpt:
                 continue
             job["official_notice_text"] = excerpt

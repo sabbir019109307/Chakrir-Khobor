@@ -44,6 +44,31 @@ class SiteDiscoveryTests(unittest.TestCase):
             self.assertEqual(parsed.netloc, "chakrir-khobor.pages.dev")
             self.assertNotIn("?", parsed.query)
 
+    def test_public_information_pages_use_canonical_extensionless_internal_links(self):
+        alias_pattern = re.compile(
+            r"""href=["'](?:\./)?(?:about|contact|privacy|terms|report|career-guide|company-jobs|candidate)\.html(?:[?#][^"']*)?["']""",
+            re.I,
+        )
+        pages = (
+            "index.html",
+            "about.html",
+            "contact.html",
+            "privacy.html",
+            "terms.html",
+            "report.html",
+            "career-guide.html",
+            "company-jobs.html",
+            "candidate.html",
+            "admin-reports.html",
+            "employer-dashboard.html",
+        )
+        for page_name in pages:
+            page_html = (ROOT / page_name).read_text(encoding="utf-8")
+            self.assertIsNone(
+                alias_pattern.search(page_html),
+                f"{page_name} contains an internal link to a redirect alias",
+            )
+
     def test_every_sitemap_page_exists_in_repository(self):
         sitemap = ET.parse(ROOT / "sitemap.xml")
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}

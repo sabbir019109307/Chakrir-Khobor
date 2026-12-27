@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from scripts.collect_jobs import (
+    align_extracted_notice_deadline_to_feed,
     extract_job_specific_notice_excerpt,
     fetch_teletalk_notice_group,
     is_approved_job_detail_url,
@@ -242,6 +243,34 @@ class TeletalkOfficialCircularTests(unittest.TestCase):
         self.assertEqual(pdf_url, alljobs_pdf)
         self.assertTrue(pdf_text)
         self.assertIsNone(error)
+
+    def test_extracted_deadline_year_is_aligned_to_official_teletalk_feed(self):
+        raw = (
+            "অনলাইনে আবেদন শুরু হবে ১৭/১২/২০২৬ এবং শেষ হবে "
+            "১৬/০১/২০২৬ তারিখ বিকাল ৫:০০টায়।"
+        )
+        corrected = align_extracted_notice_deadline_to_feed(raw, "2027-01-16")
+        self.assertIn("শেষ হবে ১৬/০১/২০২৭", corrected)
+        self.assertNotIn("শেষ হবে ১৬/০১/২০২৬", corrected)
+
+    def test_deadline_alignment_only_changes_year_when_day_and_month_match(self):
+        already_correct = "শেষ হবে ১৬/০১/২০২৭ তারিখ বিকাল ৫:০০টায়।"
+        different_day = "শেষ হবে ১৫/০১/২০২৬ তারিখ বিকাল ৫:০০টায়।"
+        self.assertEqual(
+            align_extracted_notice_deadline_to_feed(already_correct, "2027-01-16"),
+            already_correct,
+        )
+        self.assertEqual(
+            align_extracted_notice_deadline_to_feed(different_day, "2027-01-16"),
+            different_day,
+        )
+        self.assertEqual(
+            align_extracted_notice_deadline_to_feed("কোন শেষ তারিখ নেই", "2027-01-16"),
+            "কোন শেষ তারিখ নেই",
+        )
+        self.assertIsNone(
+            align_extracted_notice_deadline_to_feed(None, "2027-01-16")
+        )
 
     def test_post_specific_excerpt_requires_matching_title_and_real_conditions(self):
         long_text = (
