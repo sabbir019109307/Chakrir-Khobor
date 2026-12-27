@@ -58,6 +58,7 @@ class SiteDiscoveryTests(unittest.TestCase):
             "report.html",
             "career-guide.html",
             "company-jobs.html",
+            "candidate.html",
         )
         for page_name in pages:
             page_html = (ROOT / page_name).read_text(encoding="utf-8")
