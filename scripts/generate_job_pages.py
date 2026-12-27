@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate factual, crawlable detail pages for collected vacancies.
 
-These pages intentionally omit JobPosting structured data until the official
-source provides a complete job description and the required facts.
+JobPosting structured data is emitted only when an official, complete notice
+and all Google-required facts (including date, location and an apply route)
+are available.
 """
 from __future__ import annotations
 
@@ -224,6 +225,102 @@ def render_official_notice_excerpt(job: dict) -> str:
     )
 
 
+
+def iso_date(value: object) -> str | None:
+    """Accept only an exact calendar date in ISO YYYY-MM-DD format."""
+    raw = str(value or "").strip()
+    try:
+        parsed = datetime.strptime(raw, "%Y-%m-%d")
+    except ValueError:
+        return None
+    return raw if parsed.strftime("%Y-%m-%d") == raw else None
+
+
+def build_job_posting_jsonld(job: dict, slug: str) -> str | None:
+    """Build Google JobPosting JSON-LD only from a complete verified notice."""
+    if not has_substantive_details(job):
+        return None
+    if job.get("official_notice_verified") is not True:
+        return None
+    if not safe_teletalk_notice_pdf_url(job.get("official_notice_pdf_url")):
+        return None
+
+    title = str(job.get("title") or "").strip()
+    organization = str(job.get("organization") or "").strip()
+    date_posted = iso_date(job.get("published_at"))
+    valid_through = iso_date(job.get("deadline"))
+    location = str(job.get("location") or "").strip()
+    notice_text = str(job.get("official_notice_text") or "").strip()
+    if (
+        not title
+        or not organization
+        or not date_posted
+        or not valid_through
+        or not location
+        or len(notice_text) < 450
+    ):
+        return None
+
+    # The visible page links to the same official Teletalk application portal.
+    apply_url = safe_url(job.get("application_url"))
+    if not apply_url:
+        candidate = safe_url(job.get("source_url"))
+        host = (urlparse(candidate).hostname or "").lower().rstrip(".") if candidate else ""
+        if (
+            not candidate
+            or not str(job.get("source_name") or "").startswith("Teletalk Alljobs")
+            or not host.endswith(".teletalk.com.bd")
+            or host == "teletalk.com.bd"
+        ):
+            return None
+        apply_url = candidate
+
+    # The description is taken from the verified official PDF and is escaped
+    # before being embedded as HTML in the structured-data property.
+    chunks = [
+        part.strip()
+        for part in re.split(r"(?<=[।.!?])\s+|\n+", notice_text)
+        if part.strip()
+    ]
+    if not chunks:
+        return None
+    description_html = "".join(f"<p>{esc(part)}</p>" for part in chunks)
+
+    job_code = str(job.get("job_code") or job.get("id") or "").strip()
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": title,
+        "description": description_html,
+        "datePosted": date_posted,
+        "validThrough": valid_through,
+        "hiringOrganization": {
+            "@type": "Organization",
+            "name": organization,
+        },
+        "jobLocation": {
+            "@type": "Place",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": location,
+                "addressCountry": "BD",
+            },
+        },
+        "url": f"{SITE}/jobs/{slug}/",
+    }
+    if job_code:
+        payload["identifier"] = {
+            "@type": "PropertyValue",
+            "name": organization,
+            "value": job_code,
+        }
+
+    # Prevent untrusted source text from terminating the JSON-LD script.
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    ).replace(">", "\\u003e").replace("&", "\\u0026")
+
+
 def render(job: dict, slug: str) -> str:
     title_raw = str(job.get("title") or "চাকরির বিজ্ঞপ্তি").strip()
     organization_raw = str(job.get("organization") or "প্রতিষ্ঠানের নাম মূল বিজ্ঞপ্তিতে যাচাই করুন").strip()
@@ -281,6 +378,11 @@ def render(job: dict, slug: str) -> str:
     robots = "index,follow" if has_substantive_details(job) else "noindex,follow"
     extra_sections = render_detail_sections(job)
     official_notice_section = render_official_notice_excerpt(job)
+    job_posting_jsonld = build_job_posting_jsonld(job, slug)
+    job_posting_script = (
+        f'<script type="application/ld+json">{job_posting_jsonld}</script>'
+        if job_posting_jsonld else ""
+    )
     warning_note = (
         ""
         if has_substantive_details(job)
@@ -299,6 +401,7 @@ def render(job: dict, slug: str) -> str:
 <meta property="og:title" content="{title} — {organization}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
+{job_posting_script}
 <style>
 :root{{color-scheme:light;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f4f8f5;color:#183b2b}}
 *{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;color:#fff;padding:16px 20px}}header a{{color:#fff;text-decoration:none;font-weight:800}}main{{max-width:820px;margin:28px auto;padding:0 16px}}.card{{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:22px;box-shadow:0 8px 28px #163c2410}}.tag{{display:inline-block;background:#e8f5ed;color:#087b55;padding:4px 10px;border-radius:30px;font-size:13px;font-weight:700}}h1{{font-size:clamp(24px,5vw,34px);line-height:1.3;margin:14px 0 8px}}.org{{color:#52685a;font-weight:650}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:22px 0}}.item{{padding:12px;background:#f5faf6;border-radius:10px;display:flex;flex-direction:column;gap:3px}}.item span{{font-size:13px;color:#607367}}.item strong{{overflow-wrap:anywhere}}.notice{{border-left:4px solid #d89b27;background:#fff8e9;padding:14px;border-radius:8px;margin:20px 0}}.official-text{{white-space:pre-line;overflow-wrap:anywhere;background:#f8fbf9;border:1px solid #e3ece5;border-radius:10px;padding:14px;max-height:680px;overflow:auto}}.official-text p{{margin:0 0 8px}}.extra-section{{border-top:1px solid #e3ece5;margin-top:18px;padding-top:12px}}.extra-section h2{{font-size:19px;margin:0 0 8px}}.extra-section p{{margin:7px 0}}.actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}}.button{{display:inline-block;background:#087b55;color:#fff;text-decoration:none;padding:11px 16px;border-radius:9px;font-weight:700}}.secondary{{background:#e8f5ed;color:#087b55}}footer{{text-align:center;color:#6b7b70;font-size:13px;padding:26px}}@media(max-width:520px){{.card{{padding:17px}}}}
