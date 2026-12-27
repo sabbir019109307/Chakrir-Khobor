@@ -50,6 +50,7 @@ class SiteDiscoveryTests(unittest.TestCase):
             re.I,
         )
         pages = (
+            "index.html",
             "about.html",
             "contact.html",
             "privacy.html",
