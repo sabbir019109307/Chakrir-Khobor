@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'assets/**'
+      - 'functions/**'
       - 'sw.js'
       - 'manifest.json'
       - 'scripts/validate_pages.py'
