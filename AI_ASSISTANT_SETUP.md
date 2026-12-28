@@ -10,12 +10,13 @@
 4. **Add** → **Workers AI** নির্বাচন করুন।
 5. Variable name লিখুন: `AI`
 6. Save করে Pages project-টি **Redeploy** করুন।
+7. প্রকাশ শেষ হলে এই ঠিকানাটি খুলে সংযোগ যাচাই করুন: https://chakrir-khobor.pages.dev/api/assistant । `status` যদি `ready` দেখায়, binding কাজ করছে।
 
 এই binding অবশ্যই **chakrir-khobor** Pages project-এ যোগ করতে হবে। অন্য কোনো Cloudflare project-এ `AI` binding থাকলেই এই সাইট সেটি ব্যবহার করতে পারবে না।
 
 ## খরচ ও সীমা
 
-বর্তমান Cloudflare Workers AI নীতিতে Free plan-এ প্রতিদিন মোট 10,000 Neurons পর্যন্ত বিনামূল্যে ব্যবহার করা যায়। Free plan-এ দৈনিক সীমা শেষ হলে পরের reset পর্যন্ত AI অনুরোধ কাজ নাও করতে পারে। Paid plan নিলে বিনামূল্যের সীমার অতিরিক্ত ব্যবহারে খরচ হতে পারে। অপ্রত্যাশিত খরচ এড়াতে Workers Free plan-এই থাকুন এবং dashboard-এর AI usage দেখুন।
+বর্তমান Cloudflare Workers AI নীতিতে Free plan-এ প্রতিদিন মোট 10,000 Neurons পর্যন্ত বিনামূল্যে ব্যবহার করা যায়। Free plan-এ দৈনিক সীমা শেষ হলে পরের reset পর্যন্ত AI অনুরোধ কাজ নাও করতে পারে। Paid plan নিলে বিনামূল্যের সীমার অতিরিক্ত ব্যবহারে খরচ হতে পারে। অপ্রত্যাশিত খরচ এড়াতে Workers Free plan-এই থাকুন এবং dashboard-এর AI usage দেখুন। Free allocation ছাড়ালে Workers Free plan-এ অনুরোধ ব্যর্থ হবে; Paid plan-এ অতিরিক্ত ব্যবহার বিল হতে পারে।
 
 ## গোপনীয়তা ও ব্যবহার
 
