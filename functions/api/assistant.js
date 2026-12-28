@@ -129,6 +129,24 @@ async function findRelevantJobs(requestUrl, question) {
   }
 }
 
+export async function onRequestGet({ env }) {
+  const ready = Boolean(env && env.AI && typeof env.AI.run === "function");
+  return new Response(JSON.stringify({
+    status: ready ? "ready" : "not_configured",
+    model: MODEL,
+    message: ready
+      ? "Workers AI binding is available."
+      : "Add a Workers AI binding named AI to this Pages project and redeploy."
+  }), {
+    status: ready ? 200 : 503,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store, max-age=0",
+      "x-content-type-options": "nosniff"
+    }
+  });
+}
+
 export async function onRequestOptions({ request }) {
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) {
