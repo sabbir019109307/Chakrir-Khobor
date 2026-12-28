@@ -17,7 +17,10 @@
   color: #fff;
   background: linear-gradient(135deg, #0a9567, #075b41);
   box-shadow: 0 10px 28px rgba(5, 70, 45, .3);
-  font: 700 15px/1.2 inherit;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
 }
 .ck-ai-launcher:hover { transform: translateY(-2px); }
