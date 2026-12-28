@@ -66,8 +66,21 @@ class DailySiteMonitorTests(unittest.TestCase):
                 page = context.new_page()
                 page_errors: list[str] = []
                 page.on("pageerror", lambda error, target=page_errors: target.append(str(error)))
+                # Keep this local smoke test deterministic: the company submission
+                # page loads Supabase from a third-party CDN synchronously. The form
+                # integration itself is exercised elsewhere; mock only the CDN
+                # bootstrap here so a blocked CI network cannot stall DOMContentLoaded.
+                if path == "company-jobs.html":
+                    page.route(
+                        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0",
+                        lambda route: route.fulfill(
+                            status=200,
+                            content_type="application/javascript",
+                            body="window.supabase = { createClient: () => ({ from: () => ({ insert: async () => ({ error: null }) }) }) };",
+                        ),
+                    )
                 try:
-                    response = page.goto(f"{self.base_url}/{path}", wait_until="domcontentloaded", timeout=20000)
+                    response = page.goto(f"{self.base_url}/{path}", wait_until="domcontentloaded", timeout=30000)
                     if response is None or response.status != 200:
                         failures.append(f"{path}: HTTP {response.status if response else 'no response'}")
                     title = page.title().strip()
