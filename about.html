@@ -20,6 +20,7 @@
     footer{color:var(--muted);text-align:center;padding:18px 8px;font-size:14px}footer a{margin:0 5px}
     :focus-visible{outline:3px solid #e6a23c;outline-offset:3px}
   </style>
+  <link rel="stylesheet" href="./assets/ai-assistant.css">
 </head>
 <body>
   <div class="wrap">
@@ -70,5 +71,6 @@
     }
     let current='bn';try{current=localStorage.getItem(key)==='en'?'en':'bn'}catch{}setLang(current);btn.addEventListener('click',()=>setLang(document.documentElement.lang==='bn'?'en':'bn'));})();
   </script>
+  <script src="./assets/ai-assistant.js" defer></script>
 </body>
 </html>
