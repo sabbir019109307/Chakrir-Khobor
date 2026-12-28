@@ -6,33 +6,43 @@
     language = localStorage.getItem("chakri-language") === "en" ? "en" : "bn";
   } catch (_) {}
 
-  const copy = language === "en" ? {
-    launcher: "AI assistant",
-    title: "Chakrir Khobor AI",
-    subtitle: "Bangladesh jobs and career help",
-    welcome: "Hello! I can help you find jobs, understand circulars, prepare a CV and get ready for interviews. What would you like to know?",
-    placeholder: "Write your question...",
-    send: "Send",
-    note: "AI answers can be wrong. Verify every job detail with the employer's official notice.",
-    suggestions: ["Latest government jobs", "Private jobs", "How do I prepare a CV?"],
-    waiting: "Thinking...",
-    genericError: "The assistant could not reply. Please try again.",
-    sources: "Job sources",
-    close: "Close AI assistant"
-  } : {
-    launcher: "AI সহকারী",
-    title: "চাকরির খবর AI সহকারী",
-    subtitle: "বাংলাদেশের চাকরি ও ক্যারিয়ার সহায়তা",
-    welcome: "আসসালামু আলাইকুম! আমি চাকরি খোঁজা, নিয়োগ বিজ্ঞপ্তি বোঝা, CV তৈরি ও ইন্টারভিউ প্রস্তুতিতে সাহায্য করতে পারি। কী জানতে চান?",
-    placeholder: "আপনার প্রশ্ন লিখুন...",
-    send: "পাঠান",
-    note: "AI-এর উত্তরে ভুল থাকতে পারে। আবেদন করার আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।",
-    suggestions: ["আজকের সরকারি চাকরি", "বেসরকারি চাকরি", "CV কীভাবে তৈরি করব?"],
-    waiting: "উত্তর তৈরি হচ্ছে...",
-    genericError: "এখন উত্তর দেওয়া যাচ্ছে না। আবার চেষ্টা করুন।",
-    sources: "চাকরির সূত্র",
-    close: "AI সহকারী বন্ধ করুন"
+  const translations = {
+    en: {
+      launcher: "AI assistant",
+      title: "Chakrir Khobor AI",
+      subtitle: "Bangladesh jobs and career help",
+      welcome: "Hello! I can help you find jobs, understand circulars, prepare a CV and get ready for interviews. What would you like to know?",
+      placeholder: "Write your question...",
+      send: "Send",
+      note: "AI answers can be wrong. Verify every job detail with the employer's official notice.",
+      suggestions: ["Latest government jobs", "Private jobs", "How do I prepare a CV?"],
+      waiting: "Thinking...",
+      genericError: "The assistant could not reply. Please try again.",
+      bindingError: "AI is not enabled yet. The site owner needs to add the Workers AI binding in Cloudflare Pages.",
+      busyError: "The AI service is busy or its free daily limit has been reached. Please try again later.",
+      rateError: "Too many questions were sent. Please try again in a few minutes.",
+      sources: "Job sources",
+      close: "Close AI assistant"
+    },
+    bn: {
+      launcher: "AI সহকারী",
+      title: "চাকরির খবর AI সহকারী",
+      subtitle: "বাংলাদেশের চাকরি ও ক্যারিয়ার সহায়তা",
+      welcome: "আসসালামু আলাইকুম! আমি চাকরি খোঁজা, নিয়োগ বিজ্ঞপ্তি বোঝা, CV তৈরি ও ইন্টারভিউ প্রস্তুতিতে সাহায্য করতে পারি। কী জানতে চান?",
+      placeholder: "আপনার প্রশ্ন লিখুন...",
+      send: "পাঠান",
+      note: "AI-এর উত্তরে ভুল থাকতে পারে। আবেদন করার আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।",
+      suggestions: ["আজকের সরকারি চাকরি", "বেসরকারি চাকরি", "CV কীভাবে তৈরি করব?"],
+      waiting: "উত্তর তৈরি হচ্ছে...",
+      genericError: "এখন উত্তর দেওয়া যাচ্ছে না। আবার চেষ্টা করুন।",
+      bindingError: "AI সংযোগ এখনো চালু হয়নি। Cloudflare Pages-এ Workers AI binding যোগ করতে হবে।",
+      busyError: "AI সার্ভার ব্যস্ত অথবা আজকের বিনামূল্যের সীমা শেষ হয়েছে। পরে আবার চেষ্টা করুন।",
+      rateError: "অনেক দ্রুত প্রশ্ন পাঠানো হয়েছে। কয়েক মিনিট পর আবার চেষ্টা করুন।",
+      sources: "চাকরির সূত্র",
+      close: "AI সহকারী বন্ধ করুন"
+    }
   };
+  let copy = translations[language];
 
   const root = document.createElement("div");
   root.id = "ckAiRoot";
@@ -127,6 +137,42 @@
     });
   }
 
+  let welcomeMessage = null;
+
+  function applyLanguage(nextLanguage) {
+    const next = nextLanguage === "en" ? "en" : "bn";
+    if (next === language) return;
+    language = next;
+    copy = translations[language];
+
+    launcher.querySelector("span:last-child").textContent = copy.launcher;
+    panel.setAttribute("aria-label", copy.title);
+    root.querySelector(".ck-ai-heading strong").textContent = copy.title;
+    root.querySelector(".ck-ai-heading span").textContent = copy.subtitle;
+    closeButton.setAttribute("aria-label", copy.close);
+    input.setAttribute("aria-label", copy.placeholder);
+    input.placeholder = copy.placeholder;
+    sendButton.setAttribute("aria-label", copy.send);
+    root.querySelector(".ck-ai-note").textContent = copy.note;
+    messageBox.querySelectorAll(".ck-ai-sources > span").forEach((label) => {
+      label.textContent = copy.sources + ":";
+    });
+
+    suggestions.replaceChildren();
+    showSuggestions();
+    if (welcomeMessage && conversation.length === 0) {
+      const bubble = welcomeMessage.querySelector(".ck-ai-bubble");
+      if (bubble) bubble.textContent = copy.welcome;
+    }
+  }
+
+  new MutationObserver(() => {
+    applyLanguage(document.documentElement.lang || "bn");
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+
   async function sendQuestion(value) {
     const question = String(value || "").trim();
     if (!question || busy) return;
@@ -158,6 +204,11 @@
       const data = await response.json().catch(() => ({}));
       typing.remove();
       if (!response.ok) {
+        if (language === "en") {
+          if (data.code === "AI_BINDING_NOT_CONFIGURED") throw new Error(copy.bindingError);
+          if (response.status === 429) throw new Error(copy.rateError);
+          if (data.code === "AI_TEMPORARILY_UNAVAILABLE") throw new Error(copy.busyError);
+        }
         throw new Error(data.error || copy.genericError);
       }
       const answer = String(data.answer || "").trim();
@@ -195,6 +246,6 @@
     if (event.key === "Escape" && !panel.hidden) closePanel();
   });
 
-  addMessage("assistant", copy.welcome);
+  welcomeMessage = addMessage("assistant", copy.welcome);
   showSuggestions();
 })();
