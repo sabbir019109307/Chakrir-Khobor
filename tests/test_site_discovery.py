@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import unittest
@@ -28,6 +29,28 @@ class SiteDiscoveryTests(unittest.TestCase):
         self.assertTrue(any(icon.get("src") == "./app-icon-192.png" and icon.get("sizes") == "192x192" and icon.get("purpose") == "any" for icon in icons))
         self.assertTrue(any(icon.get("src") == "./app-icon-512.png" and icon.get("sizes") == "512x512" and icon.get("purpose") == "any" for icon in icons))
         self.assertTrue(any(icon.get("src") == "./app-icon-512-maskable.png" and icon.get("sizes") == "512x512" and icon.get("purpose") == "maskable" for icon in icons))
+
+    def test_generated_job_archives_keep_the_ai_assistant(self):
+        spec = importlib.util.spec_from_file_location(
+            "generate_job_pages_for_ai_test", ROOT / "scripts" / "generate_job_pages.py"
+        )
+        self.assertIsNotNone(spec)
+        generator = importlib.util.module_from_spec(spec)
+        self.assertIsNotNone(spec.loader)
+        spec.loader.exec_module(generator)
+
+        jobs = [
+            {"id": f"government-test-{index}", "title": f"পরীক্ষামূলক পদ {index}", "category": "government"}
+            for index in range(5)
+        ]
+        generated_pages = (
+            generator.render_archive(jobs),
+            generator.render_category_archive(jobs, "government"),
+        )
+        for page in generated_pages:
+            self.assertIn('<link rel="stylesheet" href="./assets/ai-assistant.css">', page)
+            self.assertIn('<script src="./assets/ai-assistant.js" defer></script>', page)
+
     def test_sitemap_is_valid_xml_and_uses_only_this_site(self):
         sitemap = ET.parse(ROOT / "sitemap.xml")
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}

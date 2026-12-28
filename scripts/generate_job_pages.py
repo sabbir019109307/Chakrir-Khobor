@@ -477,6 +477,7 @@ def render_archive(jobs: list[dict]) -> str:
 <meta property="og:title" content="সব চাকরির বিজ্ঞপ্তি | চাকরির খবর">
 <meta property="og:description" content="বাংলাদেশের সরকারি ও বেসরকারি চাকরির বিজ্ঞপ্তির তালিকা।">
 <meta property="og:url" content="{SITE}/all-jobs">
+<link rel="stylesheet" href="./assets/ai-assistant.css">
 <style>
 :root{{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#183b2b;background:#f4f8f5}}*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;padding:16px 20px}}header a{{color:white;text-decoration:none;font-weight:800}}main{{max-width:980px;margin:24px auto;padding:0 16px}}.intro,.job{{background:#fff;border:1px solid #dce9df;border-radius:14px;padding:18px;margin:0 0 14px;box-shadow:0 6px 20px #163c240a}}.crumb{{font-size:14px;color:#627367}}.crumb a{{color:#087b55}}h1{{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:12px 0}}h2{{font-size:19px;line-height:1.45;margin:8px 0}}.job h2 a{{color:#087b55;text-decoration:none}}.job h2 a:hover{{text-decoration:underline}}.org{{margin:0 0 9px;color:#53675b;font-weight:650}}.tag{{display:inline-block;font-size:12px;font-weight:700;color:#087b55;background:#e8f5ed;padding:3px 9px;border-radius:30px}}.details{{display:flex;flex-wrap:wrap;gap:8px 16px;color:#596c60;font-size:14px}}.source{{font-size:14px;color:#087b55;font-weight:700}}.count{{color:#64766b;font-size:14px}}footer{{text-align:center;color:#68796e;padding:26px;font-size:13px}}@media(max-width:560px){{.intro,.job{{padding:15px}}h2{{font-size:17px}}}}
 </style>
@@ -490,6 +491,7 @@ def render_archive(jobs: list[dict]) -> str:
 </section>
 </main>
 <footer><a href="/">চাকরির খবরের হোমপেজে ফিরে যান</a> · আবেদন করার আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।</footer>
+<script src="./assets/ai-assistant.js" defer></script>
 </body>
 </html>
 """
@@ -555,6 +557,7 @@ def render_category_archive(jobs: list[dict], category_key: str) -> str:
 <meta property="og:type" content="website"><meta property="og:locale" content="bn_BD">
 <meta property="og:site_name" content="চাকরির খবর"><meta property="og:title" content="{esc(page_title)}">
 <meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{SITE}{route}">
+<link rel="stylesheet" href="./assets/ai-assistant.css">
 <style>
 :root{{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:#183b2b;background:#f4f8f5}}*{{box-sizing:border-box}}body{{margin:0;line-height:1.65}}header{{background:#087b55;padding:14px 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}}header a{{color:#fff;text-decoration:none;font-weight:800}}nav{{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}}main{{max-width:980px;margin:24px auto;padding:0 16px}}.intro,.job{{background:#fff;border:1px solid #dce9df;border-radius:14px;padding:18px;margin:0 0 14px;box-shadow:0 6px 20px #163c240a}}.crumb{{font-size:14px;color:#627367}}.crumb a{{color:#087b55}}h1{{font-size:clamp(25px,5vw,34px);line-height:1.3;margin:12px 0}}h2{{font-size:19px;line-height:1.45;margin:8px 0}}.job h2 a,.source,footer a{{color:#087b55;text-decoration:none;font-weight:700}}.org{{margin:0 0 9px;color:#53675b;font-weight:650}}.tag{{display:inline-block;font-size:12px;font-weight:700;color:#087b55;background:#e8f5ed;padding:3px 9px;border-radius:30px}}.details{{display:flex;flex-wrap:wrap;gap:8px 16px;color:#596c60;font-size:14px}}.count{{color:#64766b;font-size:14px}}footer{{text-align:center;color:#68796e;padding:26px;font-size:13px}}@media(max-width:560px){{.intro,.job{{padding:15px}}h2{{font-size:17px}}}}
 </style>
@@ -567,6 +570,7 @@ def render_category_archive(jobs: list[dict], category_key: str) -> str:
 <section aria-label="{heading}">{"".join(cards)}</section>
 </main>
 <footer><a href="/all-jobs">সব চাকরির তালিকা</a> · <a href="/government-jobs">সরকারি চাকরি</a> · <a href="/private-jobs">বেসরকারি চাকরি</a> · <a href="/">হোম</a><p>আবেদনের আগে নিয়োগদাতার মূল বিজ্ঞপ্তি যাচাই করুন।</p></footer>
+<script src="./assets/ai-assistant.js" defer></script>
 </body></html>
 """
 
