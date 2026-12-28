@@ -173,7 +173,7 @@ def bangladesh_today(current_time: datetime | None = None) -> date:
 
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbir019109307/Chakrir-Khobor)",
+    "User-Agent": "Mozilla/5.0 (compatible; ChakrirKhoborBot/1.0; +https://github.com/sabbirahmedtahir/Chakrir-Khobor)",
     "Accept": "text/html,application/xhtml+xml",
 }
 
