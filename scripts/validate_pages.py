@@ -81,17 +81,32 @@ def main():
                 if result.returncode:
                     failures.append(f"{page} script {index}:\n{result.stderr.strip()}")
 
-        external = Path("tools-language.js")
-        if not external.exists():
-            failures.append("tools-language.js: file not found")
-        else:
+        external_scripts = ["tools-language.js", "assets/ai-assistant.js"]
+        for external_name in external_scripts:
+            external = Path(external_name)
+            if not external.exists():
+                failures.append(f"{external_name}: file not found")
+                continue
             result = subprocess.run(
                 ["node", "--check", str(external)],
                 capture_output=True, text=True
             )
             checked += 1
             if result.returncode:
-                failures.append(f"tools-language.js:\n{result.stderr.strip()}")
+                failures.append(f"{external_name}:\n{result.stderr.strip()}")
+
+        function_dir = Path("functions")
+        if function_dir.exists():
+            for function_script in sorted(function_dir.rglob("*.js")):
+                temp = root / (function_script.stem + "-function.mjs")
+                temp.write_text(function_script.read_text(encoding="utf-8"), encoding="utf-8")
+                result = subprocess.run(
+                    ["node", "--check", str(temp)],
+                    capture_output=True, text=True
+                )
+                checked += 1
+                if result.returncode:
+                    failures.append(f"{function_script}:\n{result.stderr.strip()}")
 
     shell = Path("sw.js").read_text(encoding="utf-8") if Path("sw.js").exists() else ""
     candidate_page = Path("candidate.html").read_text(encoding="utf-8") if Path("candidate.html").exists() else ""

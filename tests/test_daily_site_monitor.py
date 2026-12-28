@@ -20,6 +20,9 @@ MONITOR_SPEC.loader.exec_module(monitor_site)
 PUBLIC_PAGES = [
     "index.html",
     "all-jobs.html",
+    "government-jobs.html",
+    "private-jobs.html",
+    "application-tracker.html",
     "career-guide.html",
     "company-jobs.html",
     "about.html",
@@ -32,6 +35,12 @@ PUBLIC_PAGES = [
     "terms.html",
     "candidate.html",
 ]
+AI_ASSISTANT_PAGES = {
+    "index.html", "all-jobs.html", "government-jobs.html", "private-jobs.html",
+    "application-tracker.html", "candidate.html", "career-guide.html",
+    "company-jobs.html", "about.html", "contact.html", "cv-builder.html",
+    "skill-test.html", "salary-guide.html",
+}
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -87,6 +96,8 @@ class DailySiteMonitorTests(unittest.TestCase):
                     if not title:
                         failures.append(f"{path}: page title is empty")
                     page.wait_for_timeout(350)
+                    if path in AI_ASSISTANT_PAGES and page.locator("#ckAiLauncher").count() != 1:
+                        failures.append(f"{path}: AI assistant launcher is missing")
                     if page_errors:
                         failures.append(f"{path}: JavaScript error: {' | '.join(page_errors)}")
                 except Exception as error:
@@ -118,6 +129,13 @@ class DailySiteMonitorTests(unittest.TestCase):
             page.locator("#filterAll").click()
             page.locator('[data-division="mymensingh"]').click()
             self.assertGreater(page.locator("#resultCount").inner_text().strip(), "")
+            page.locator("#ckAiLauncher").wait_for()
+            page.evaluate("document.documentElement.lang = 'en'")
+            page.wait_for_function("document.querySelector('#ckAiLauncher')?.textContent.includes('AI assistant')")
+            self.assertIn("AI assistant", page.locator("#ckAiLauncher").inner_text())
+            page.evaluate("document.documentElement.lang = 'bn'")
+            page.wait_for_function("document.querySelector('#ckAiLauncher')?.textContent.includes('AI সহকারী')")
+            self.assertIn("AI সহকারী", page.locator("#ckAiLauncher").inner_text())
             self.assertEqual(errors, [], "Homepage JavaScript errors: " + " | ".join(errors))
         finally:
             context.close()

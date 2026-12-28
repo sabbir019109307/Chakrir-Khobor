@@ -6,6 +6,8 @@ on:
     paths:
       - '**.html'
       - 'tools-language.js'
+      - 'assets/**'
+      - 'functions/**'
       - 'sw.js'
       - 'manifest.json'
       - 'sitemap.xml'
